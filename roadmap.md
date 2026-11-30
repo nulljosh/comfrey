@@ -7,3 +7,7 @@
 
 - [ ] **Machaon**: Inspo
   - Screenshots (not yet read): `notes/attachments/2026-11-23/22930-1.png`
+
+## Ingested 2026-11-29
+- [ ] Needs a better name and a general bump
+- [ ] UI simplification
