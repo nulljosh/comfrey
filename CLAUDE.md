@@ -1,14 +1,8 @@
 # Machaon
-v2.4.0
 
 Renamed from Dose 2026-07-01 to Healstack, then Intake (2026-10-04), then Machaon (2026-10-21, because the App Store name Intake belongs to another developer). GitHub repo is nulljosh/machaon, domain machaon.jaybulb.com. Bundle IDs, App Group, and URL scheme (dose://) intentionally left as `dose` to avoid re-provisioning/App Store relinking.
 
-Machaon everywhere: app, store listing (iOS 2.4.0 in review), web, machaon.jaybulb.com, repo, font. Old names kept on purpose: Pages project `healstack`, bundle id and App Group `dose`, URL schemes, the `Healstack` Xcode project and scheme, all storage keys. intake.jaybulb.com keeps serving.
-
-## Shipped (2026-06-28)
-- [x] ToS checkbox required on register tab, `src/pages/Auth.jsx`, `/tos.html`
-- [x] GitHub Sign In button via Supabase OAuth
-- [x] GitHub provider enabled in Supabase (spark project) via management API
+Machaon everywhere: app, store listing, web, machaon.jaybulb.com, repo, font. Old names kept on purpose: Pages project `healstack`, bundle id and App Group `dose`, URL schemes, the `Healstack` Xcode project and scheme, all storage keys. intake.jaybulb.com keeps serving.
 
 ## Rules
 - System font (SF Pro, Helvetica elsewhere), no custom face, clrs.cc blue `#0074D9`, flat, no shadows or gradients. Brand kit: `brand/BRAND.md`
@@ -46,11 +40,9 @@ Migrated from Vercel to Cloudflare Pages 2026-08-06. Direct-upload via `wrangler
 - xcodegen generate && xcodebuild build -scheme Healstack -project Healstack.xcodeproj -destination "platform=iOS Simulator,name=iPhone 17 Pro"
 
 ## Pending
-- .env.local recreated 2026-06-12 (VITE_SUPABASE_* + HEALSTACK_EMAIL/HEALSTACK_PASSWORD), file is gone again as of 2026-06-20, needs recreating.
-- Account recovery: real account email is jatrommel@gmail.com (not trommatic@icloud.com). Reset password to that address rather than chasing the icloud reset email further.
-- Supabase anon key no longer hardcoded in `ios/Services/AuthService.swift`, now read via `infoPlistValue("SUPABASE_ANON_KEY")` from Info.plist (fixed 2026-06-23).
-- Web UI refresh, landing page, and iOS ship are tracked in README Roadmap (Declutter UI, Vibe clone portfolio aesthetic, iOS companion app), not new asks, no changes applied yet.
-- Stripe secrets (STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, real STRIPE_PRICE_ID) not set on Cloudflare, deliberately deferred 2026-08-06 (app is free/personal, $1 CSV-export gate isn't load-bearing). `functions/api/stripe.js`/`stripe-webhook.js` are deployed and respond correctly (400s on missing config, no crashes) but the Pro-unlock flow won't work until these are set.
+- `.env.local` (`VITE_SUPABASE_*`, `HEALSTACK_EMAIL`/`HEALSTACK_PASSWORD`) is gitignored and keeps going missing; recreate it before running locally.
+- Account recovery: the real account is on Joshua's Gmail, not iCloud. Reset the password there rather than chasing the iCloud reset email.
+- Stripe secrets (`STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, real `STRIPE_PRICE_ID`) are deliberately unset on Cloudflare (the app is free; the $1 CSV-export gate isn't load-bearing). The functions are deployed and return 400 on missing config, so Pro unlock won't work until they're set.
 
 ## project.yml generates files, never edit the generated file
 
@@ -62,12 +54,8 @@ behind Sign in with Apple repeatedly "disappearing". Put the key in `project.yml
 then verify against the built artifact, not the source:
 `codesign -d --entitlements - <app>` and the app's `Contents/Info.plist`.
 
-Lexly is the exception: it uses explicit `INFOPLIST_FILE` paths with
-`GENERATE_INFOPLIST_FILE: NO`, so editing those plists directly is correct there.
-
 Also: a duplicate `entitlements:` key in one target silently drops the first block's
-keys (last wins in YAML). That is how litigate briefly lost `app-sandbox` and
-`network.client` on macOS.
+keys (last wins in YAML).
 
 ## Ingested 2026-10-21
 - [ ] [P1] Stale App Store description. It still says Healstack, not Machaon. (notes/attachments/2026-10-21/machaeon-2.png)
