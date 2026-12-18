@@ -29,7 +29,7 @@ jobs:
       - name: iPhone tests and the Machaon Pro screen
         run: |
           SIM=$(xcrun simctl list devices available | grep -oE 'iPhone [0-9]+ Pro Max' | sort -V | tail -1); echo "simulator: $SIM"
-          run() { xcodebuild test -project ios/Healstack.xcodeproj -scheme "$1" -destination "platform=iOS Simulator,name=$SIM" -skipPackagePluginValidation -skipMacroValidation CODE_SIGNING_ALLOWED=NO "${@:2}" > build.log 2>&1 || { grep -E "error:|Test Case.*failed" build.log | sort -u | head -30; tail -20 build.log; return 1; }; grep -E "Executed" build.log | tail -2; }
+          run() { xcodebuild test -project ios/Healstack.xcodeproj -scheme "$1" -destination "platform=iOS Simulator,name=$SIM" -skipPackagePluginValidation -skipMacroValidation CODE_SIGN_IDENTITY=- "${@:2}" > build.log 2>&1 || { grep -E "error:|Test Case.*failed" build.log | sort -u | head -30; tail -20 build.log; return 1; }; grep -E "Executed" build.log | tail -2; }
           run Healstack
           run HealstackUITests -only-testing:HealstackUITests/PaywallTests -resultBundlePath pro.xcresult
       - name: Mac build
