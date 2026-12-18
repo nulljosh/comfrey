@@ -103,8 +103,14 @@ struct LabResultsView: View {
                         .font(.subheadline)
                         .padding()
                 } else {
-                    LabMarkerChartView(history: markerHistory, markerName: selectedMarker)
-                        .padding(.horizontal)
+                    Group {
+                        if MachaonPro.shared.isPro {
+                            LabMarkerChartView(history: markerHistory, markerName: selectedMarker)
+                        } else {
+                            MachaonProCard()
+                        }
+                    }
+                    .padding(.horizontal)
 
                     List(markerHistory.reversed(), id: \.date) { row in
                         HStack {

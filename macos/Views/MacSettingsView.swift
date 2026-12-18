@@ -14,6 +14,12 @@ struct MacSettingsView: View {
 
                 Divider()
 
+                Text("Machaon Pro")
+                    .font(.headline)
+                MachaonProRow()
+
+                Divider()
+
                 Text("Account")
                     .font(.headline)
                 if let email = authService.user?.email {

@@ -7,6 +7,9 @@ import {
 import { useLabResults, PANELS, computeFlag } from '../hooks/useLabResults';
 import { parseLifeLabsPDF, parseGenericLabPDF } from '../utils/parseLifeLabs';
 
+import ProCard from '../components/ProCard';
+import { usePro } from '../hooks/usePro';
+
 ChartJS.register(LineElement, PointElement, LinearScale, CategoryScale, Tooltip, Legend, Filler);
 
 const FLAG_COLORS = {
@@ -315,6 +318,7 @@ function AddResultModal({ onClose, onSave, prefill }) {
 }
 
 export default function LabResults() {
+  const pro = usePro();
   const { results, addResult, deleteResult, getByMarker, allMarkerNames, flaggedCount } = useLabResults();
   const [tab, setTab] = useState('timeline');
   const [showAdd, setShowAdd] = useState(false);
@@ -423,9 +427,10 @@ export default function LabResults() {
               <div className="card-empty">Need at least 2 readings to show a trend.</div>
             ) : (
               <>
-                <div style={{ height: 240, marginBottom: 20 }}>
+                <ProCard pro={pro} />
+                {pro.isPro && <div style={{ height: 240, marginBottom: 20 }}>
                   <MarkerChart data={markerData} name={selectedMarker} />
-                </div>
+                </div>}
                 <div className="section-label">All readings</div>
                 {markerData.slice().reverse().map((d, i) => (
                   <div key={i} style={{

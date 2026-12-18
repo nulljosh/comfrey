@@ -62,7 +62,9 @@ struct HealstackApp: App {
     var body: some Scene {
         WindowGroup {
             Group {
-            if authService.isLoading {
+            if CommandLine.arguments.contains("UITEST_PAYWALL") {
+                MachaonProView()
+            } else if authService.isLoading {
                 SplashView()
             } else if authService.user == nil && !isUITestSnapshot {
                 AuthView(authService: authService)
@@ -152,6 +154,7 @@ struct HealstackApp: App {
             }
             } // end auth check
             } // end Group
+            .tracksPro(account: authService.user?.id)
             .formStyle(.grouped) // macOS defaults to a two-column form that clipped labels in sheets (4, 2.3.5)
             .preferredColorScheme(rawTheme == "dark" ? .dark : rawTheme == "light" ? .light : nil)
             .onboarding(key: "healstack",

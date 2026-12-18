@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { useDoseLog } from '../hooks/useDoseLog';
 import { useSubstances } from '../hooks/useSubstances';
+import ProCard from '../components/ProCard';
+import { usePro } from '../hooks/usePro';
 import ToleranceTracker from '../components/ToleranceTracker';
 import LabResults from './LabResults';
 import Biometrics from './Biometrics';
@@ -40,6 +42,7 @@ export default function Insights() {
   const [subTab, setSubTab] = useState('Insights');
   const { getEntries } = useDoseLog();
   const { getById } = useSubstances();
+  const pro = usePro();
 
   if (subTab === 'Labs') {
     return (
@@ -100,7 +103,8 @@ export default function Insights() {
         </div>
       ) : (
         <>
-          <section style={{ marginBottom: 32 }}>
+          <ProCard pro={pro} />
+          {pro.isPro && <section style={{ marginBottom: 32 }}>
             <div className="section-label">Usage Heatmap, by day &amp; hour</div>
             <div style={{ overflowX: 'auto', paddingBottom: 4 }}>
               <div className="heatmap-grid" style={{ gridTemplateColumns: `auto repeat(24, 1fr)` }}>
@@ -135,9 +139,9 @@ export default function Insights() {
                 ))}
               </div>
             </div>
-          </section>
+          </section>}
 
-          {topSubs.length > 0 && (
+          {pro.isPro && topSubs.length > 0 && (
             <section style={{ marginBottom: 28 }}>
               <div className="section-label">Most Used, last 30 days</div>
               <div className="entry-list" style={{ gap: 8 }}>

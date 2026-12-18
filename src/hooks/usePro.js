@@ -2,41 +2,66 @@ import { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { spark } from '../lib/spark';
 
-// The server derives the user id from this token; it no longer trusts a userId we send.
-async function authHeader() {
+// Machaon Pro through the shared API (jaybulb-api, src/pro.js). The server decides from the session, never from us.
+const API = import.meta.env.VITE_API_URL || 'https://api.jaybulb.com';
+
+async function call(method, action = '', body) {
   const { data } = await spark.auth.getSession();
   const token = data?.session?.access_token;
-  return token ? { Authorization: `Bearer ${token}` } : null;
+  if (!token) throw new Error('Sign in first');
+  const res = await fetch(`${API}/pro/machaon${action}`, {
+    method,
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: body && JSON.stringify(body),
+  });
+  const out = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(out.error || 'Something went wrong, try again');
+  return out;
 }
+
+const wait = ms => new Promise(r => setTimeout(r, ms));
 
 export function usePro() {
   const { user } = useAuth();
-  const [isPro, setIsPro] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState(null); // null until the server answers
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
 
   useEffect(() => {
-    if (!user) return;
-    authHeader()
-      .then(h => (h ? fetch('/api/stripe?action=status', { headers: h }) : null))
-      .then(r => (r && r.ok ? r.json() : null))
-      .then(d => setIsPro(Boolean(d?.isPro)))
-      .catch(() => {});
+    if (!user) return undefined;
+    let gone = false;
+    (async () => {
+      // Back from Stripe: its confirmation can land a few seconds after the person does.
+      const tries = window.location.hash.includes('pro=done') ? 8 : 1;
+      for (let i = 0; i < tries && !gone; i++) {
+        if (i) await wait(1500);
+        const s = await call('GET').catch(() => ({ pro: false, source: null, trial: true }));
+        if (!gone) setStatus(s);
+        if (s.pro) return;
+      }
+    })();
+    return () => { gone = true; };
   }, [user]);
 
-  const unlock = useCallback(async () => {
-    if (!user) return;
-    setLoading(true);
+  const open = useCallback(async (action, body) => {
+    setBusy(true);
+    setError('');
     try {
-      const h = await authHeader();
-      if (!h) return;
-      const res = await fetch('/api/stripe?action=checkout', { method: 'POST', headers: h });
-      if (!res.ok) return;
-      const { url } = await res.json();
-      if (url) window.location.href = url;
-    } finally {
-      setLoading(false);
+      window.location.href = (await call('POST', action, body)).url;
+    } catch (e) {
+      setError(e.message);
+      setBusy(false);
     }
-  }, [user]);
+  }, []);
 
-  return { isPro, loading, unlock };
+  return {
+    loading: status === null,
+    isPro: Boolean(status?.pro),
+    source: status?.source ?? null,
+    trial: status?.trial ?? true,
+    busy,
+    error,
+    buy: plan => open('/checkout', { plan }),
+    manage: () => open('/portal'),
+  };
 }

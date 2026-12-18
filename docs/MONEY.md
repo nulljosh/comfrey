@@ -4,15 +4,15 @@ How Machaon makes money. The company plan is `REVENUE.md` in the Code root; the 
 
 ## Price and rail
 
-Free on the App Store (ASC 6785764864) and free on the web. The CSV export is a $1 one-time unlock on the web through Stripe Checkout (`functions/api/stripe.js`; the webhook writes `pro:<userId>`). A $1 Stripe sale pays about $0.67 after fees.
+Free to download and use. Machaon Pro is $1.99 a month or $14.99 a year (US dollars) with a 3-day free trial: Stripe on the web, the App Store in the apps. One purchase works in both. Accounts and installs from before Pro keep everything.
 
 ## What is actually sold
 
-The CSV export of the dose log. Tracking itself is free. The log is the person's own data, and the export is theirs to take out of the app as a file.
+Patterns: when you log, what you take most, how doses line up with sleep and heart rate, and a chart for every lab marker. Logging, the interaction checker, tolerance, reminders, flagged results and the CSV export are free and stay free: safety and your own data are never sold back to you.
 
 ## Who pays and why
 
-A person who tracks substances and medicines for harm reduction and wants their log as a file. Tracking is free so the habit forms. The export is what a serious user pays for.
+A person who logs every day and wants to see what the log is telling them. Tracking is free so the habit forms.
 
 ## Cost to serve
 
@@ -24,19 +24,20 @@ No paid AI. Stripe takes its fee per sale and nothing else is billed per use. Sy
 - 2026-08-06: Stripe secrets were deliberately left unset on Cloudflare, so the $1 unlock does not work until they are set. Not rechecked since.
 - 2026-09-20: both store builds sat in the 4.3(a) wave.
 - 2026-10-21: renamed to Machaon, because the store name Intake belongs to another developer.
+- 2026-12-18: the $1 export unlock (never switched on) was replaced by Machaon Pro.
 - Revenue: no verified number (the App Store Connect key cannot read sales yet).
 
 ## Role in the company plan
 
-Catalogue. GTM.md lists it as free, with a $1 web unlock. It serves Stage 0 as one more Stripe sale that proves the web checkout works, and under Stage 2 it earns its place or is retired.
+Catalogue. Free with Pro, the same as the other apps; under Stage 2 it earns its place or is retired.
 
 ## Next
 
-Set the Stripe secrets on Cloudflare (`STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_ID`), then test one checkout from start to finish.
+Test one real payment from start to finish, then submit iOS 2.5.0 and Mac 2.4.0 with the two plans.
 
 ## Million, billion, trillion
 
-**A million.** Machaon is the habit log people keep for years, and the export is the one dollar that matters.
+**A million.** Machaon is the habit log people keep for years.
 
 **A billion.** Machaon is the harm reduction log on every Jaybulb device, with the export free for anyone who asks for it.
 

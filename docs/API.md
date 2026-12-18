@@ -29,14 +29,10 @@ curl -X PUT -H "Authorization: Bearer $DOSE_SYNC_TOKEN" \
 `GET` returns the stored blob (`{}` if nothing is stored). `PUT` replaces it
 wholesale — it is not a merge, so read before you write.
 
-### `POST /api/stripe`
+### Machaon Pro
 
-Creates a Stripe Checkout session for the Pro unlock. Returns `{ url }` to
-redirect to.
-
-### `POST /api/stripe-webhook`
-
-Signature-verified inbound endpoint for Stripe. Not for client use.
+Lives on the shared API, not here: `GET https://api.jaybulb.com/pro/machaon` (signed in) returns
+`{ pro, source, trial }`, and `POST .../checkout` with `{ plan }` returns the Stripe Checkout `{ url }`.
 
 Auth for user accounts (sign-in, password reset) goes directly to Supabase from
 the client; see `src/lib/supabase.js`.

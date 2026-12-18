@@ -44,6 +44,7 @@ struct HealstackApp: App {
                     .frame(minWidth: 800, minHeight: 550)
                 }
             }
+            .tracksPro(account: authService.user?.id)
             .preferredColorScheme(rawTheme == "dark" ? .dark : rawTheme == "light" ? .light : nil)
             .onboarding(key: "healstack",
                         signedIn: authService.user != nil,

@@ -5,8 +5,8 @@ options:
     macOS: '14.0'
 settings:
   SWIFT_VERSION: '6.0'
-  MARKETING_VERSION: '2.3.6'
-  CURRENT_PROJECT_VERSION: '202610251236'
+  MARKETING_VERSION: '2.4.0'
+  CURRENT_PROJECT_VERSION: '202612180100'
   DEVELOPMENT_TEAM: QMM486NPYC
   CODE_SIGN_STYLE: Automatic
 targets:
@@ -41,6 +41,8 @@ targets:
       - path: ../ios/Services/AuthService.swift
         group: Shared
       - path: ../ios/Services/API.swift
+        group: Shared
+      - path: ../ios/Services/MachaonPro.swift
         group: Shared
       - path: ../ios/Assets.xcassets
         group: Shared
