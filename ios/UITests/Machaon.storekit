@@ -1,0 +1,76 @@
+{
+  "identifier": "MACHA0N0",
+  "nonRenewingSubscriptions": [],
+  "products": [],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [
+    {
+      "id": "22721954",
+      "localizations": [],
+      "name": "Machaon Pro",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "14.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "6849017842",
+          "introductoryOffer": {
+            "internalID": "68490178421",
+            "paymentMode": "free",
+            "subscriptionPeriod": "P3D"
+          },
+          "localizations": [
+            {
+              "description": "Patterns and lab charts",
+              "displayName": "Machaon Pro Yearly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.heyitsmejosh.dose.pro.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Machaon Pro Yearly",
+          "subscriptionGroupID": "22721954",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "1.99",
+          "familyShareable": false,
+          "groupNumber": 2,
+          "internalID": "6849017944",
+          "introductoryOffer": {
+            "internalID": "68490179441",
+            "paymentMode": "free",
+            "subscriptionPeriod": "P3D"
+          },
+          "localizations": [
+            {
+              "description": "Patterns and lab charts",
+              "displayName": "Machaon Pro Monthly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.heyitsmejosh.dose.pro.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Machaon Pro Monthly",
+          "subscriptionGroupID": "22721954",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}
