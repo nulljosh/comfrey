@@ -19,6 +19,9 @@ async function call(method, action = '', body) {
   return out;
 }
 
+// ?pay=now skips the free days and charges today: how we check that real payments work.
+const payNow = () => new URLSearchParams(window.location.search).get('pay') === 'now';
+
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
 export function usePro() {
@@ -58,10 +61,10 @@ export function usePro() {
     loading: status === null,
     isPro: Boolean(status?.pro),
     source: status?.source ?? null,
-    trial: status?.trial ?? true,
+    trial: (status?.trial ?? true) && !payNow(),
     busy,
     error,
-    buy: plan => open('/checkout', { plan }),
+    buy: plan => open('/checkout', { plan, ...(payNow() && { trial: false }) }),
     manage: () => open('/portal'),
   };
 }
