@@ -20,6 +20,29 @@ jobs:
       - run: npm ci
       - run: npm test
 
+  apps:
+    runs-on: macos-26   # macos-15 has no iPhone simulator for its Xcode
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen && (cd ios && xcodegen generate) && (cd macos && xcodegen generate)
+      - name: iPhone tests and the Machaon Pro screen
+        run: |
+          SIM=$(xcrun simctl list devices available | grep -oE 'iPhone [0-9]+ Pro Max' | sort -V | tail -1); echo "simulator: $SIM"
+          run() { xcodebuild test -project ios/Healstack.xcodeproj -scheme "$1" -destination "platform=iOS Simulator,name=$SIM" -skipPackagePluginValidation -skipMacroValidation CODE_SIGNING_ALLOWED=NO "${@:2}" > build.log 2>&1 || { grep -E "error:|Test Case.*failed" build.log | sort -u | head -30; tail -20 build.log; return 1; }; grep -E "Executed" build.log | tail -2; }
+          run Healstack
+          run HealstackUITests -only-testing:HealstackUITests/PaywallTests -resultBundlePath pro.xcresult
+      - name: Mac build
+        if: always()
+        run: xcodebuild build -quiet -project macos/HealstackMac.xcodeproj -scheme Healstack -destination 'generic/platform=macOS' CODE_SIGNING_ALLOWED=NO
+      - if: always()
+        run: xcrun xcresulttool export attachments --path pro.xcresult --output-path shots || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: shots
+
   docs:
     runs-on: ubuntu-latest
     timeout-minutes: 5

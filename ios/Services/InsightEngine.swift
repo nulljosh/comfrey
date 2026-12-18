@@ -195,12 +195,13 @@ struct InsightEngine {
         doseEntries: [DoseEntry],
         biometrics: [BiometricEntry],
         labResults: [LabResult],
-        getName: (DoseEntry) -> String
+        getName: (DoseEntry) -> String,
+        patterns: Bool = true   // Pro. Warnings about results and readings are always on.
     ) -> [Insight] {
         let all: [Insight] = flaggedLabMarkers(labResults: labResults)
             + labTrends(labResults: labResults)
             + anomalyAlerts(biometrics: biometrics)
-            + correlations(doseEntries: doseEntries, biometrics: biometrics, getName: getName)
+            + (patterns ? correlations(doseEntries: doseEntries, biometrics: biometrics, getName: getName) : [])
 
         let order: [InsightSeverity] = [.urgent, .warning, .info]
         return all.sorted { order.firstIndex(of: $0.severity)! < order.firstIndex(of: $1.severity)! }

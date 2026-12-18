@@ -4,7 +4,7 @@ Machaon helps someone track what they take and how their body is doing. Users lo
 
 ## How it runs
 
-**Web**: User opens the site, signs in with Supabase credentials. Dashboard lists active dose entries from localStorage, checks interactions, renders health metrics. Logging a dose checks the interaction database. Pro features (CSV export, cross-device sync) call Cloudflare Functions endpoints (stripe.js for checkout, sync.js for data push/pull).
+**Web**: User opens the site, signs in with Supabase credentials. Dashboard lists active dose entries from localStorage, checks interactions, renders health metrics. Logging a dose checks the interaction database. Machaon Pro (patterns, lab charts) asks the shared API; `functions/api/sync.js` pushes and pulls data.
 
 **iOS**: Launch `HealstackApp.swift`, which initializes Supabase client from Info.plist, prompts auth if needed. Same UI surfaces the five core tabs: Home (Dashboard), Substances, Journal, Insights, Profile. Dose logging, interaction checking, and biometric tracking work identically to web, using the same hooks/models, backed by device localStorage.
 
@@ -60,7 +60,7 @@ Data syncs via `functions/api/sync.js` only for Pro users; free users stay local
 | `src/hooks/useProfile.js` | User profile: custom substance list, diagnosed conditions, general notes, seeded with example data if new user |
 | `src/hooks/useRoutine.js` | Daily checklist: tracks completed routine items per day, persists to localStorage key `dose:routine:checked`, computes streak, checked-today count |
 | `src/hooks/useSupplements.js` | Supplement stack builder: add/remove/toggle taken-today state, compute adherence (% of stack taken today), SUPPLEMENT_CATEGORIES constant |
-| `src/hooks/usePro.js` | Pro feature unlock: checks `pro:<userId>` KV flag via Stripe checkout or Cloudflare sync endpoint, returns isPro boolean |
+| `src/hooks/usePro.js` | Machaon Pro status, checkout and plan management through `api.jaybulb.com/pro/machaon` |
 | `src/data/substances.js` (1800+L) | Complete substance database: psychedelics, stimulants, depressants, entactogens, cannabinoids, opioids, etc, each with effects, dosage, harm reduction, routes, known interaction pairs, category classification |
 | `src/data/reflexology.js` | Foot and hand zone maps: zone ID/name/organ/system/technique/benefits/referral info, 16 foot zones + 11 hand zones, used by Feet and Hands page components |
 | `src/data/abdomen.js` | Abdominal reflexology zones export: 9+ zones with location, organ, system, technique, duration, benefits, conditions, referral, and zone number |
@@ -123,14 +123,10 @@ Data syncs via `functions/api/sync.js` only for Pro users; free users stay local
 | `scripts/check-auth-live.sh` | Validates Supabase anon key liveness by testing health endpoint and demo account auth, guards against review rejection via auth 500 errors |
 | `scripts/check-signin-config.sh` | Verifies Sign in with Apple/Google configuration in built app binaries (bundle ID, URL scheme, entitlements match Supabase config) |
 | `scripts/simplify.sh` | Ensures standard project folder structure (docs/, scripts/, src/, tests/, assets/) exists |
-| `functions/api/stripe.js` (110L) | Cloudflare Worker: Stripe client init, getStripe() singleton, ALLOWED_ORIGIN check, create Stripe checkout session endpoint, verifies caller's Supabase access token (bearer auth), reads isPro flag from KV, responds with session ID for client redirect |
-| `functions/api/stripe-webhook.js` (41L) | Cloudflare Worker: Stripe webhook receiver, verifies webhook signature using STRIPE_WEBHOOK_SECRET, extracts client_reference_id (Supabase userId), writes `pro:<userId>` flag to DOSE_KV on successful payment |
 | `functions/api/sync.js` (125L) | Cloudflare Worker: authenticated data sync endpoint for Pro users, rate-limited (10 req/min per token), token verified via timing-safe SHA-256 hash comparison against stored hash, accepts POST with dose log JSON, stores/retrieves from DOSE_KV namespace |
 | `supabase/migrations/20260527000000_dose_profiles.sql` | RLS-protected dose_profiles table, one row per user (references auth.users on delete cascade), stores custom profile data as jsonb (substances list, conditions, notes), auto-populated on user signup |
 | `src/index.css` | Full design system: the system font (SF Pro, Helvetica), flat, clrs.cc blue accent, CSS custom properties (--bg, --border, --accent, etc), light/dark mode variables |
 | `src/test/auth.test.jsx` | Vitest: Auth and ResetPassword component rendering, form submission, error handling |
-| `src/test/stripe-auth.test.js` | Vitest: Stripe checkout session creation endpoint, verifies caller's Supabase token before session creation |
-| `src/test/stripe-webhook.test.js` | Vitest: Stripe webhook signature verification, client_reference_id extraction, pro flag KV write |
 | `src/test/useDoseLog.test.js` | Vitest: useDoseLog hook CRUD (add/filter/delete), date filtering, timestamp validation |
 | `src/test/useSubstances.test.js` | Vitest: useSubstances search, getById, custom substance persistence |
 | `src/test/useSupplements.test.js` | Vitest: useSupplements daily adherence tracking, toggle taken-today, day-key computation |
@@ -153,7 +149,7 @@ Data syncs via `functions/api/sync.js` only for Pro users; free users stay local
 
 **Sync** (Pro): User enables cross-device sync → Browser calls `functions/api/sync.js` with current dose log + auth token → Worker verifies token hash against DOSE_KV store, rate-limits to 10 reqs/min, writes/retrieves JSON from KV → next device pulls the same data.
 
-**Stripe checkout** (Pro unlock): User taps Pro → calls `functions/api/stripe.js` → creates Stripe session with Supabase user id in client_reference_id → redirect to Stripe hosted checkout → user pays → Stripe POSTs webhook to `stripe-webhook.js` → Worker verifies signature, reads client_reference_id, writes `pro:<userId>` flag to KV → iOS/web both check this flag on app load to unlock Pro UI.
+**Stripe checkout** (Machaon Pro): tap a plan, the shared API opens Stripe Checkout, Stripe's webhook reaches Epiphany's Worker, which reports the subscription back to the shared API. The apps send App Store purchases to `/pro/machaon/apple`. Web and apps both ask `/pro/machaon`.
 
 ## Data storage
 
@@ -169,7 +165,7 @@ Data syncs via `functions/api/sync.js` only for Pro users; free users stay local
 
 **Cloudflare**: Pages for hosting, Functions for API, KV for data store, custom domain managed via Pages API (not DNS alone).
 
-**Stripe**: Payment processing for Pro tier (CSV export + cross-device sync). Secrets not yet configured (app is free).
+**Stripe**: Machaon Pro on the web, through the shared API. No Stripe key in this project.
 
 **PDF.js CDN** (jsDelivr): Client-side LifeLabs PDF parsing, loaded on demand.
 
@@ -180,6 +176,5 @@ Data syncs via `functions/api/sync.js` only for Pro users; free users stay local
 - Interaction checker searches a static curated list (data/substances.js), not a real pharmacology DB. Misses many real interactions. Must warn user to consult a real pharmacist.
 - Lab result reference ranges are baked in per marker (LabResult model). Different labs have different ranges (LifeLabs vs Quest vs local). PDF parser tries to extract ranges from the PDF itself, but falls back to defaults if parsing fails.
 - localStorage truncates silently at 4KB per key. Dose log heatmaps compress poorly; very active users hit the ceiling. Pro sync is the workaround (pushes to KV). No on-device archiving.
-- Stripe Pro unlock writes a `pro:<userId>` flag but does not revoke it after subscription ends. Deliberate: app is personal-use only, no recurring charge logic yet.
 - iOS app bundle ID and URL scheme are still `dose` (not `healstack`) to avoid App Store re-linking on the 2026-07 rename from Dose.
 - Biometric correlations are statistical only. A dose-sleep correlation doesn't prove causation. insightEngine computes mean and stddev over 7/14/30-day windows; user must reason about causality themselves.

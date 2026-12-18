@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { items as routineItems } from '../data/routine';
 import { useProfile } from '../hooks/useProfile';
 import { useAuth } from '../context/AuthContext';
+import { usePro } from '../hooks/usePro';
+import ProCard from '../components/ProCard';
 
 const STATUS_COLORS = {
   diagnosed: 'var(--accent)',
@@ -62,6 +64,7 @@ export default function Profile() {
   const navigate = useNavigate();
   const { signOut } = useAuth();
   const { profile, saveProfile, profileLoading } = useProfile();
+  const pro = usePro();
   const [editingNotes, setEditingNotes] = useState(false);
   const [notesVal, setNotesVal] = useState('');
 
@@ -104,6 +107,14 @@ export default function Profile() {
         </button>
       </div>
       <p className="page-subtitle">Background, conditions, and pending medical actions.</p>
+
+      <ProCard pro={pro} />
+      {pro.isPro && (
+        <div className="card" style={{ marginBottom: 20, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+          <span>You have Machaon Pro</span>
+          {pro.source === 'stripe' && <button className="btn-ghost" disabled={pro.busy} onClick={pro.manage}>Manage plan</button>}
+        </div>
+      )}
 
       {/* Pending Tests */}
       <div className="section-label" style={{ marginBottom: 10 }}>Pending Tests</div>

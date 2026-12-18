@@ -172,7 +172,7 @@ project (`GET /auth/v1/settings` → `"apple": false`, and `auth.identities` has
 single non-email row). Enable it in the Supabase dashboard with `com.heyitsmejosh.dose` in the
 authorized client IDs, dashboard-only, no API path. Then build + upload.
 
-Source: `asc web review show --app 6785764864 --apple-id trommatic@icloud.com` (needs `asc-login`;
+Source: `asc web review show --app 6785764864 --apple-id info@jaybulb.com` (needs `asc-login`;
 the public API only returns a generic "unresolved issues" wrapper). Submissions frozen
 The freeze lifted 2026-08-18; submission is now gated only on the four in-flight review verdicts.
 
@@ -197,7 +197,7 @@ v1.0 is WAITING_FOR_REVIEW (submitted 2026-07-21). Infrastructure migrated from 
 ## From Merge status.pdf (imported 2026-07-21)
 - [ ] Medical-device declaration app-record deletion, needs Joshua's asc web auth login.
   Re-confirmed 2026-08-10: `asc web auth status` → `{"authenticated":false,"passwordStored":true,
-  "appleId":"trommatic@icloud.com"}`. **Exactly what to do:** run `asc-login` and enter the 2FA
+  "appleId":"info@jaybulb.com"}`. **Exactly what to do:** run `asc-login` and enter the 2FA
   code Apple pushes to your device, then re-run the `asc web` command. The password is already
   in Keychain (`asc-web-password`), nobody needs to type it. The 2FA code is the only reason
   this can't be automated.

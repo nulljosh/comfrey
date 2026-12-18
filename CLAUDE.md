@@ -24,7 +24,7 @@ npm run build     # Production build
 ```
 
 ## Deploy
-Migrated from Vercel to Cloudflare Pages 2026-08-06. Direct-upload via `wrangler pages deploy` (not git-connected, to avoid staleness). Serverless functions ported to Cloudflare Pages Functions (`functions/api/stripe.js`, `functions/api/stripe-webhook.js`, `functions/api/sync.js`). KV namespace binding for sync data (`DOSE_KV`, id `933180aeff6b45e58e39b258b2fbe25b`). Secrets managed via `wrangler pages secret put`; run locally via `wrangler pages dev dist`. Custom domain must be explicitly attached via Pages API (`POST .../pages/projects/healstack/domains`), a DNS CNAME alone is not enough, causes 522 until the domain is registered on the Pages project itself. `DOSE_SYNC_TOKEN` secret set fresh 2026-08-06 (Cloudflare KV was empty pre-migration, Vercel used a separate `@vercel/kv` store, no data migration needed); real app users need this token in their browser's `dose:sync_token` localStorage key. Cloudflare secret updates take ~1-2 min to propagate across all edge PoPs, expect transient 401s on `/api/sync` right after a `wrangler pages secret put`, not a bug.
+Migrated from Vercel to Cloudflare Pages 2026-08-06. Direct-upload via `wrangler pages deploy` (not git-connected, to avoid staleness). Serverless functions ported to Cloudflare Pages Functions (`functions/api/sync.js`). KV namespace binding for sync data (`DOSE_KV`, id `933180aeff6b45e58e39b258b2fbe25b`). Secrets managed via `wrangler pages secret put`; run locally via `wrangler pages dev dist`. Custom domain must be explicitly attached via Pages API (`POST .../pages/projects/healstack/domains`), a DNS CNAME alone is not enough, causes 522 until the domain is registered on the Pages project itself. `DOSE_SYNC_TOKEN` secret set fresh 2026-08-06 (Cloudflare KV was empty pre-migration, Vercel used a separate `@vercel/kv` store, no data migration needed); real app users need this token in their browser's `dose:sync_token` localStorage key. Cloudflare secret updates take ~1-2 min to propagate across all edge PoPs, expect transient 401s on `/api/sync` right after a `wrangler pages secret put`, not a bug.
 
 ## Key Files
 - src/App.jsx: App shell with routing, OS-aware theme (auto dark/light + manual toggle), nav.
@@ -42,7 +42,7 @@ Migrated from Vercel to Cloudflare Pages 2026-08-06. Direct-upload via `wrangler
 ## Pending
 - `.env.local` (`VITE_SUPABASE_*`, `HEALSTACK_EMAIL`/`HEALSTACK_PASSWORD`) is gitignored and keeps going missing; recreate it before running locally.
 - Account recovery: the real account is on Joshua's Gmail, not iCloud. Reset the password there rather than chasing the iCloud reset email.
-- Stripe secrets (`STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, real `STRIPE_PRICE_ID`) are deliberately unset on Cloudflare (the app is free; the $1 CSV-export gate isn't load-bearing). The functions are deployed and return 400 on missing config, so Pro unlock won't work until they're set.
+- Machaon Pro goes through jaybulb-api (`/pro/machaon`) and Epiphany's billing route; no Stripe key here. Safety features and the CSV export are never gated.
 
 ## project.yml generates files, never edit the generated file
 

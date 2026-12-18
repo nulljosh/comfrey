@@ -21,6 +21,8 @@ struct SettingsView: View {
                         .listRowInsets(EdgeInsets(top: 12, leading: 16, bottom: 12, trailing: 16))
                 }
 
+                Section("Machaon Pro") { MachaonProRow() }
+
                 Section("Account") {
                     Text(authService.user?.email ?? "")
                         .foregroundStyle(.secondary)

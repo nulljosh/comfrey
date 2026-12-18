@@ -88,7 +88,8 @@ struct InsightsView: View {
             doseEntries: dataStore.doseEntries,
             biometrics: dataStore.biometricEntries,
             labResults: dataStore.labResults,
-            getName: { dataStore.substanceName(for: $0) }
+            getName: { dataStore.substanceName(for: $0) },
+            patterns: MachaonPro.shared.isPro
         )
     }
 
@@ -100,8 +101,12 @@ struct InsightsView: View {
                         insightCardsSection
                     }
                     statsGrid
-                    top5Section
-                    heatmapSection
+                    if MachaonPro.shared.isPro {
+                        top5Section
+                        heatmapSection
+                    } else {
+                        MachaonProCard()
+                    }
                     toleranceSection
                 }
                 .padding()

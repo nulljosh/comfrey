@@ -135,16 +135,20 @@ struct MacLabResultsView: View {
 
                     let history = dataStore.labResultsByMarker(selectedMarker)
                     if history.count >= 2 {
-                        Chart {
-                            ForEach(history, id: \.date) { row in
-                                LineMark(x: .value("Date", row.date), y: .value("Value", row.marker.value))
-                                    .foregroundStyle(.blue)
-                                PointMark(x: .value("Date", row.date), y: .value("Value", row.marker.value))
-                                    .foregroundStyle(row.marker.flag == .normal ? Color.blue : .orange)
+                        if MachaonPro.shared.isPro {
+                            Chart {
+                                ForEach(history, id: \.date) { row in
+                                    LineMark(x: .value("Date", row.date), y: .value("Value", row.marker.value))
+                                        .foregroundStyle(.blue)
+                                    PointMark(x: .value("Date", row.date), y: .value("Value", row.marker.value))
+                                        .foregroundStyle(row.marker.flag == .normal ? Color.blue : .orange)
+                                }
                             }
+                            .frame(height: 200)
+                            .padding()
+                        } else {
+                            MachaonProCard().padding()
                         }
-                        .frame(height: 200)
-                        .padding()
                     } else {
                         Text("Need at least 2 readings.").foregroundStyle(.secondary).padding()
                     }
