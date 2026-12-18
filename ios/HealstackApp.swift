@@ -64,6 +64,8 @@ struct HealstackApp: App {
             Group {
             if CommandLine.arguments.contains("UITEST_PAYWALL") {
                 MachaonProView()
+            } else if CommandLine.arguments.contains("UITEST_PRO_ROW") {
+                Form { MachaonProRow() }.tracksPro(account: nil)
             } else if authService.isLoading {
                 SplashView()
             } else if authService.user == nil && !isUITestSnapshot {

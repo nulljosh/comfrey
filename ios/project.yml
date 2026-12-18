@@ -74,6 +74,9 @@ targets:
     platform: iOS
     sources:
       - path: UITests
+        excludes: ["*.storekit"]
+      - path: UITests/Machaon.storekit   # the plans PaywallTests buys from
+        buildPhase: resources
     dependencies:
       - target: Healstack
     settings:
