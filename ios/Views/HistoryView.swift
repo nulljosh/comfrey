@@ -27,50 +27,49 @@ struct HistoryView: View {
     }
 
     var body: some View {
-        NavigationStack {
-            List {
-                if groupedEntries.isEmpty {
-                    Text(searchText.isEmpty ? "No history yet." : "No results.")
-                        .foregroundStyle(.secondary)
-                } else {
-                    ForEach(groupedEntries, id: \.date) { group in
-                        Section(group.date.formatted(date: .abbreviated, time: .omitted)) {
-                            ForEach(group.entries) { entry in
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text(dataStore.substanceName(for: entry))
-                                        .font(.headline)
-                                    if !entry.notes.isEmpty {
-                                        Text(entry.notes)
-                                            .font(.subheadline)
-                                            .foregroundStyle(.secondary)
-                                    }
-                                    Text(entry.timestamp, style: .time)
-                                        .font(.caption)
-                                        .foregroundStyle(.tertiary)
+        // Pushed from Summary, which owns the navigation stack.
+        List {
+            if groupedEntries.isEmpty {
+                Text(searchText.isEmpty ? "No history yet." : "No results.")
+                    .foregroundStyle(.secondary)
+            } else {
+                ForEach(groupedEntries, id: \.date) { group in
+                    Section(group.date.formatted(date: .abbreviated, time: .omitted)) {
+                        ForEach(group.entries) { entry in
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(dataStore.substanceName(for: entry))
+                                    .font(.headline)
+                                if !entry.notes.isEmpty {
+                                    Text(entry.notes)
+                                        .font(.subheadline)
+                                        .foregroundStyle(.secondary)
                                 }
+                                Text(entry.timestamp, style: .time)
+                                    .font(.caption)
+                                    .foregroundStyle(.tertiary)
                             }
-                            .onDelete { offsets in
-                                let toDelete = offsets.map { group.entries[$0] }
-                                for entry in toDelete {
-                                    dataStore.deleteDoseEntry(entry)
-                                }
+                        }
+                        .onDelete { offsets in
+                            let toDelete = offsets.map { group.entries[$0] }
+                            for entry in toDelete {
+                                dataStore.deleteDoseEntry(entry)
                             }
                         }
                     }
                 }
             }
-            .navigationTitle("History")
-            .onDisappear { CSVExporter.cleanup() }
-            .searchable(text: $searchText, prompt: "Search doses...")
-            .toolbar {
-                ToolbarItem(placement: .primaryAction) {
-                    if !dataStore.doseEntries.isEmpty {
-                        ShareLink(
-                            item: csvExportURL,
-                            preview: SharePreview("Dose Export", image: Image(systemName: "doc.text"))
-                        ) {
-                            Image(systemName: "square.and.arrow.up")
-                        }
+        }
+        .navigationTitle("History")
+        .onDisappear { CSVExporter.cleanup() }
+        .searchable(text: $searchText, prompt: "Search doses...")
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                if !dataStore.doseEntries.isEmpty {
+                    ShareLink(
+                        item: csvExportURL,
+                        preview: SharePreview("Dose Export", image: Image(systemName: "doc.text"))
+                    ) {
+                        Image(systemName: "square.and.arrow.up")
                     }
                 }
             }

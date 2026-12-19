@@ -1,17 +1,18 @@
 import { Link } from 'react-router-dom';
+import CatIcon from '../components/CatIcon';
 import { BROWSE } from '../data/browse';
 
 export default function Browse() {
   return (
-    <main className="page">
-      <h1 className="page-title">Browse</h1>
-      {BROWSE.map(cat => (
-        <section key={cat.title} style={{ marginBottom: 24 }}>
-          <div className="section-label">{cat.title}</div>
-          <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
-            {cat.items.map(([label, to]) => (
-              <Link key={to} to={to} className="browse-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', minHeight: 48, padding: '0 16px', color: 'inherit', textDecoration: 'none' }}>
-                {label}<span aria-hidden="true" style={{ color: 'var(--text-secondary)' }}>&rsaquo;</span>
+    <main className="page summary">
+      <h1 className="sum-title">Browse</h1>
+      {BROWSE.map(({ title, cat, items }) => (
+        <section key={title} className="sum-section">
+          <div className="sum-head"><h2>{title}</h2></div>
+          <div className="sum-list">
+            {items.map(([label, to]) => (
+              <Link key={to} to={to} className="browse-row">
+                <CatIcon cat={cat} size={22} />{label}<span aria-hidden="true">&rsaquo;</span>
               </Link>
             ))}
           </div>

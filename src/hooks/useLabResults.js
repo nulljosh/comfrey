@@ -1,4 +1,5 @@
 import { useState, useCallback } from 'react';
+import { dayKey } from '../utils/date';
 
 const KEY = 'dose:lab_results';
 
@@ -31,7 +32,7 @@ export function useLabResults() {
   const addResult = useCallback((data) => {
     const entry = {
       id: generateId(),
-      date: data.date || new Date().toISOString().slice(0, 10),
+      date: data.date || dayKey(),
       lab: data.lab || 'Unknown',
       panel: data.panel || 'Custom',
       markers: (data.markers || []).map(m => ({

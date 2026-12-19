@@ -14,7 +14,6 @@
 
 ## Ingested 2026-12-14
 - [ ] (Note "Machaeon") Needs better name (#36)
-- [ ] (Machaon) Better splash screen (before login)
 - [ ] (Machaon) Simplify overall app (#37)
 
 ## Ingested 2026-12-17

@@ -33,6 +33,8 @@
 		B73A0100A135B922E8BA9EBB /* InsightEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79798ECED32B20CCD4C64228 /* InsightEngine.swift */; };
 		BDD96171DBA59225C2C58AB1 /* MacMeridianListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C38FA2B68CA81985C419738 /* MacMeridianListView.swift */; };
 		BFDD38C7C54F2D8BA90DEC5F /* MyMedication.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DD6FE0DA1B63C823E2AA70D /* MyMedication.swift */; };
+		C1215A9ACD25A24E45875C55 /* SummaryCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3859039E872D0DD71AA99104 /* SummaryCard.swift */; };
+		C56C2003FF94074859126F55 /* MachaonPro.swift in Sources */ = {isa = PBXBuildFile; fileRef = 957E53452D381F984E78065C /* MachaonPro.swift */; };
 		C69B46C273ECE38C65526110 /* API.swift in Sources */ = {isa = PBXBuildFile; fileRef = B399E9E3FAEA99E483B2AA9A /* API.swift */; };
 		D2E3CDD64AE83FFCC71BCF37 /* ReflexologyData.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED426C4F55C06E07232ECB52 /* ReflexologyData.swift */; };
 		D9DB3FC83D0EA72652BCE528 /* MacAbdomenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D3339165AE8398D0DE8736D /* MacAbdomenView.swift */; };
@@ -52,6 +54,7 @@
 		1E2FAED24C8D1D1FE97BD02B /* FacemaxxingData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FacemaxxingData.swift; sourceTree = "<group>"; };
 		1E5F24AD34C50114C45F4785 /* MacSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacSettingsView.swift; sourceTree = "<group>"; };
 		1EF5783B0B00DC310DCCB1B2 /* DataStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DataStore.swift; path = ../ios/Services/DataStore.swift; sourceTree = "<group>"; };
+		3859039E872D0DD71AA99104 /* SummaryCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SummaryCard.swift; path = ../ios/Views/SummaryCard.swift; sourceTree = "<group>"; };
 		3C9E40470D7A4D34D9ECE7B0 /* AbdomenData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AbdomenData.swift; sourceTree = "<group>"; };
 		3F5F39D7F3A6909F3A9C7B2D /* Healstack.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Healstack.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		448D318055E1DB4D44E30F88 /* SymptomData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SymptomData.swift; sourceTree = "<group>"; };
@@ -67,6 +70,7 @@
 		7E91993B91B3DD8425DA9479 /* AuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AuthService.swift; path = ../ios/Services/AuthService.swift; sourceTree = "<group>"; };
 		862C12615C05B9A72D1E2530 /* HealthEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = HealthEntry.swift; path = ../ios/Models/HealthEntry.swift; sourceTree = "<group>"; };
 		87BCBE8F17E0B17AB1612899 /* MacLabResultsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacLabResultsView.swift; sourceTree = "<group>"; };
+		957E53452D381F984E78065C /* MachaonPro.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MachaonPro.swift; path = ../ios/Services/MachaonPro.swift; sourceTree = "<group>"; };
 		97F64F26C276CCE98606F69A /* ZoneDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZoneDetailView.swift; sourceTree = "<group>"; };
 		99C5AD714FE8E0F20C1ED32A /* MacSessionHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacSessionHistoryView.swift; sourceTree = "<group>"; };
 		B399E9E3FAEA99E483B2AA9A /* API.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = API.swift; path = ../ios/Services/API.swift; sourceTree = "<group>"; };
@@ -94,9 +98,11 @@
 				862C12615C05B9A72D1E2530 /* HealthEntry.swift */,
 				79798ECED32B20CCD4C64228 /* InsightEngine.swift */,
 				4C4C4114C295D6C30562C4CF /* LabResult.swift */,
+				957E53452D381F984E78065C /* MachaonPro.swift */,
 				4DD6FE0DA1B63C823E2AA70D /* MyMedication.swift */,
 				08CEFDCC3D5BE0B361E3CE8E /* Substance.swift */,
 				F73E58D618BDAACDC9CD751F /* SubstanceDatabase.swift */,
+				3859039E872D0DD71AA99104 /* SummaryCard.swift */,
 			);
 			name = Shared;
 			sourceTree = "<group>";
@@ -250,6 +256,7 @@
 				694B5017C33E6B4AB27E5E68 /* MacSessionHistoryView.swift in Sources */,
 				07497DCAD9BD82992A6D2777 /* MacSettingsView.swift in Sources */,
 				20023396990584B50951B80E /* MacSymptomFinderView.swift in Sources */,
+				C56C2003FF94074859126F55 /* MachaonPro.swift in Sources */,
 				BFDD38C7C54F2D8BA90DEC5F /* MyMedication.swift in Sources */,
 				ECB9F716C223A268947872D9 /* OnboardingSlides.swift in Sources */,
 				00E237CB09D45451BE772056 /* OnboardingView.swift in Sources */,
@@ -257,6 +264,7 @@
 				8746AA5DD7E57AC4BC249614 /* SidebarView.swift in Sources */,
 				72452B64DDC30641BCDC834B /* Substance.swift in Sources */,
 				16843DD4635E2DFA65C8572B /* SubstanceDatabase.swift in Sources */,
+				C1215A9ACD25A24E45875C55 /* SummaryCard.swift in Sources */,
 				ACAE9E85AB2BBB067852951E /* SymptomData.swift in Sources */,
 				B3DA4225DD822CA7A60C696F /* ZoneDetailView.swift in Sources */,
 			);

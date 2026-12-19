@@ -13,7 +13,6 @@ import SubstanceDetail from './pages/SubstanceDetail';
 import Insights from './pages/Insights';
 import Biometrics from './pages/Biometrics';
 import Body from './pages/Body';
-import Bodywork from './pages/Bodywork';
 import Feet from './pages/Feet';
 import Hands from './pages/Hands';
 import Abdomen from './pages/Abdomen';
@@ -27,6 +26,7 @@ import Supplements from './pages/Supplements';
 import Profile from './pages/Profile';
 import Browse from './pages/Browse';
 import Sharing from './pages/Sharing';
+import Splash from './components/Splash';
 import WhatsNew from './components/WhatsNew';
 import { WebMCP } from './lib/webmcp';
 
@@ -65,14 +65,13 @@ function AppShell({ theme, setTheme }) {
     return () => document.removeEventListener('visibilitychange', onVisibility);
   }, [user]);
 
-  if (loading) return null;
+  if (loading) return <Splash hold />;
   if (isPasswordRecovery) return <ResetPassword />;
-  if (!user) return showAuth ? <Auth /> : <Landing onGetStarted={() => setShowAuth(true)} toggle={<ThemeToggle theme={theme} setTheme={setTheme} style={{ position: 'static' }} />} />;
+  if (!user) return showAuth ? <><Auth /><Splash /></> : <Landing onGetStarted={() => setShowAuth(true)} toggle={<ThemeToggle theme={theme} setTheme={setTheme} style={{ position: 'static' }} />} />;
 
   return (
     <SessionProvider key={syncRev}>
       <main style={{ minHeight: '100dvh' }}>
-        <ThemeToggle theme={theme} setTheme={setTheme} />
         <Link to="/profile" className="theme-toggle profile-link" aria-label="Profile">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         </Link>
@@ -87,7 +86,7 @@ function AppShell({ theme, setTheme }) {
           <Route path="/body" element={<Body />} />
           <Route path="/biometrics" element={<Biometrics />} />
           <Route path="/health" element={<Biometrics key="health" defaultTab="health" />} />
-          <Route path="/bodywork" element={<Bodywork />} />
+          <Route path="/bodywork" element={<Body />} />
           <Route path="/feet" element={<Feet />} />
           <Route path="/hands" element={<Hands />} />
           <Route path="/abdomen" element={<Abdomen />} />
@@ -98,7 +97,7 @@ function AppShell({ theme, setTheme }) {
           <Route path="/routine" element={<Routine />} />
           <Route path="/supplements" element={<Supplements />} />
           <Route path="/lab-results" element={<LabResults />} />
-          <Route path="/profile" element={<Profile />} />
+          <Route path="/profile" element={<Profile themeToggle={<ThemeToggle theme={theme} setTheme={setTheme} style={{ position: 'static' }} />} />} />
           <Route path="*" element={<Dashboard />} />
         </Routes>
         <Nav />

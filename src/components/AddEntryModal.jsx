@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react';
 import { useSubstances } from '../hooks/useSubstances';
 import { useDoseLog } from '../hooks/useDoseLog';
 import { findInteractions, severityLabel } from './InteractionChecker';
+import { minuteKey } from '../utils/date';
 
 const ROUTES = ['oral', 'sublingual', 'smoked', 'vaped', 'insufflated', 'topical', 'IV', 'IM'];
 const UNITS = ['mg', 'g', 'mL', 'ug', 'mcg', 'IU', 'drops'];
@@ -14,7 +15,7 @@ export default function AddEntryModal({ onAdd, onClose }) {
     dose: '',
     unit: 'mg',
     route: 'oral',
-    timestamp: new Date().toISOString().slice(0, 16),
+    timestamp: minuteKey(),
     notes: '',
     rating: 0,
   });
@@ -168,7 +169,7 @@ export default function AddEntryModal({ onAdd, onClose }) {
                   aria-label={`Rate ${n} star${n !== 1 ? 's' : ''}`}
                   className={`star-btn ${n <= form.rating ? 'on' : 'off'}`}
                 >
-                  \u2605
+                  {'\u2605'}
                 </button>
               ))}
               {form.rating > 0 && (
