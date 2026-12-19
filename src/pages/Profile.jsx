@@ -5,6 +5,7 @@ import { useProfile } from '../hooks/useProfile';
 import { useAuth } from '../context/AuthContext';
 import { usePro } from '../hooks/usePro';
 import ProCard from '../components/ProCard';
+import { dayKey } from '../utils/date';
 
 const STATUS_COLORS = {
   diagnosed: 'var(--accent)',
@@ -20,7 +21,7 @@ function RoutineSummary() {
   try {
     checked = JSON.parse(localStorage.getItem('dose:routine:checked') || '{}');
   } catch {}
-  const todayKey = new Date().toISOString().slice(0, 10);
+  const todayKey = dayKey();
   const todayChecks = checked[todayKey] || {};
   const visible = routineItems.slice(0, 5);
 
@@ -60,7 +61,7 @@ function RoutineSummary() {
   );
 }
 
-export default function Profile() {
+export default function Profile({ themeToggle }) {
   const navigate = useNavigate();
   const { signOut } = useAuth();
   const { profile, saveProfile, profileLoading } = useProfile();
@@ -107,6 +108,10 @@ export default function Profile() {
         </button>
       </div>
       <p className="page-subtitle">Background, conditions, and pending medical actions.</p>
+
+      <div className="card" style={{ marginBottom: 20, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <span>Appearance</span>{themeToggle}
+      </div>
 
       <ProCard pro={pro} />
       {pro.isPro && (

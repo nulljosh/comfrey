@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
 import { protocols, categories } from '../data/facemaxxing';
+import { dayKey } from '../utils/date';
 
 const STORAGE_KEY = 'dose:facemaxxing:checked';
 
@@ -21,7 +22,7 @@ export default function Facemaxxing() {
     [filter]
   );
 
-  const todayKey = new Date().toISOString().slice(0, 10);
+  const todayKey = dayKey();
   const todayChecks = checked[todayKey] || {};
   const completedToday = Object.values(todayChecks).filter(Boolean).length;
 

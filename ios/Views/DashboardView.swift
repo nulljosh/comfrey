@@ -5,6 +5,7 @@ struct DashboardView: View {
     @Bindable var notificationService: NotificationService
     var syncService: SyncService
     var authService: AuthService
+    let healthKitService: HealthKitService
     @State private var showAddDose = false
     @State private var showReminders = false
     @State private var showSettings = false
@@ -30,31 +31,21 @@ struct DashboardView: View {
         return Int(scores.reduce(0, +) / Double(scores.count))
     }
 
-    private var greeting: String {
-        let hour = Calendar.current.component(.hour, from: Date())
-        let timeGreeting: String
-        if (5...11).contains(hour) {
-            timeGreeting = "Good morning"
-        } else if (12...16).contains(hour) {
-            timeGreeting = "Good afternoon"
-        } else {
-            timeGreeting = "Good evening"
-        }
-        let name = dataStore.userName.trimmingCharacters(in: .whitespacesAndNewlines)
-        return name.isEmpty ? timeGreeting : "\(timeGreeting), \(name)"
+    /// What was taken in the last 24 hours, newest first, each name once.
+    private var activeNames: [String] {
+        var seen = Set<String>()
+        return dataStore.getActive()
+            .sorted { $0.timestamp > $1.timestamp }
+            .map { dataStore.substanceName(for: $0) }
+            .filter { seen.insert($0).inserted }
     }
 
-    private var activePills: [ActivePill] {
-        let grouped = Dictionary(grouping: dataStore.getActive()) { dataStore.substanceName(for: $0) }
-
-        return grouped.compactMap { name, entries in
-            let first = entries.first
-            let builtIn = first.flatMap { SubstanceDatabase.find(id: $0.substanceKey) }
-            let color = builtIn?.category.categoryColor ?? Color.secondary
-            let latest = entries.map(\.timestamp).max() ?? .distantPast
-            return ActivePill(name: name, color: color, count: entries.count, latestTimestamp: latest)
-        }
-        .sorted { $0.latestTimestamp > $1.latestTimestamp }
+    /// The newest readings of one metric, oldest first, for the number and the bars beside it.
+    private func series(_ value: (BiometricEntry) -> Double?) -> [(date: Date, value: Double)] {
+        dataStore.biometricEntries
+            .sorted { $0.date < $1.date }
+            .compactMap { entry in value(entry).map { (entry.date, $0) } }
+            .suffix(7)
     }
 
     private var recentEntries: [DoseEntry] {
@@ -65,143 +56,17 @@ struct DashboardView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
-                    if dataStore.streakCount > 0 {
-                        HStack(spacing: 8) {
-                            Image(systemName: "flame.fill")
-                            Text("\(dataStore.streakCount) day streak")
-                                .glowText()
-                        }
-                        .font(.headline)
-                        .foregroundStyle(.orange)
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 12)
-                        .glassCard()
-                    }
-
-                    // Health score ring
-                    if let score = healthScore {
-                        HStack(spacing: 14) {
-                            ZStack {
-                                Circle()
-                                    .stroke(Color(.systemFill), lineWidth: 5)
-                                Circle()
-                                    .trim(from: 0, to: CGFloat(score) / 100)
-                                    .stroke(
-                                        score >= 80 ? Color.green : score >= 50 ? Color.orange : Color.red,
-                                        style: StrokeStyle(lineWidth: 5, lineCap: .round)
-                                    )
-                                    .rotationEffect(.degrees(-90))
-                                Text("\(score)")
-                                    .font(.system(size: 14, weight: .bold, design: .rounded))
-                            }
-                            .frame(width: 48, height: 48)
-
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("Health Score")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                                    .textCase(.uppercase)
-                                    .kerning(0.8)
-                                Text(score >= 80 ? "Looking good" : score >= 50 ? "Room to improve" : "Needs attention")
-                                    .font(.subheadline.weight(.medium))
-                            }
-                            Spacer()
-                        }
-                        .padding(14)
-                        .glassCard()
-                    }
-
-                    // Top insight card
-                    if let insight = topInsight {
-                        HStack(spacing: 10) {
-                            Image(systemName: insightIcon(insight.type))
-                                .foregroundStyle(insightColor(insight.severity))
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(insight.title)
-                                    .font(.subheadline.weight(.semibold))
-                                Text(insight.detail)
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                            }
-                            Spacer()
-                        }
-                        .padding(14)
-                        .background(insightColor(insight.severity).opacity(0.06))
-                        .overlay(RoundedRectangle(cornerRadius: 14).stroke(insightColor(insight.severity).opacity(0.2), lineWidth: 1))
-                        .clipShape(RoundedRectangle(cornerRadius: 14))
-                    }
-
-                    VStack(alignment: .leading, spacing: 12) {
-                        HStack {
-                            Text("Active stack")
-                                .font(.headline)
-
-                            Spacer()
-
-                            Button("Quick log") {
-                                showAddDose = true
-                            }
-                            .buttonStyle(.borderedProminent)
-                            .tint(.blue.opacity(0.85))
-                        }
-
-                        if activePills.isEmpty {
-                            EmptyState(title: "No Active Substances", message: "Nothing taken in the last 24 hours", size: 40)
-                                .frame(maxHeight: 160)
-                        } else {
-                            ScrollView(.horizontal, showsIndicators: false) {
-                                HStack(spacing: 8) {
-                                    ForEach(activePills) { pill in
-                                        Text(pill.count > 1 ? "\(pill.name) x\(pill.count)" : pill.name)
-                                            .font(.subheadline.weight(.semibold))
-                                            .foregroundStyle(.white)
-                                            .padding(.horizontal, 12)
-                                            .padding(.vertical, 8)
-                                            .background(pill.color)
-                                            .clipShape(Capsule())
-                                    }
-                                }
-                                .padding(.vertical, 2)
-                            }
-                        }
-                    }
-                    .padding(16)
-                    .glassCard()
-
-                    VStack(alignment: .leading, spacing: 12) {
-                        Text("Recent entries")
-                            .font(.headline)
-
-                        if recentEntries.isEmpty {
-                            EmptyState(title: "No Doses Yet", message: "Tap Quick log to log your first dose", size: 40)
-                                .frame(maxHeight: 160)
-                        } else {
-                            ForEach(recentEntries) { entry in
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text(dataStore.substanceName(for: entry))
-                                        .font(.body.weight(.semibold))
-
-                                    if let dose = entry.dose {
-                                        let unit = (entry.unit ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-                                        Text(unit.isEmpty ? "\(dose.formatted())" : "\(dose.formatted()) \(unit)")
-                                            .font(.subheadline)
-                                            .foregroundStyle(.secondary)
-                                    }
-
-                                    Text(entry.timestamp, style: .relative)
-                                        .font(.caption)
-                                        .foregroundStyle(.tertiary)
-                                }
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding(12)
-                                .glassCard()
-                            }
-                        }
-                    }
+                    doses
+                    pinned
+                    highlight
+                    recent
                 }
-                .padding()
+                .frame(maxWidth: 680)
+                .padding(16)
+                .frame(maxWidth: .infinity)
             }
-            .navigationTitle(greeting)
+            .background(Color.groupedBackground)
+            .navigationTitle("Summary")
             .toolbar {
                 ToolbarItem(placement: .navigation) {
                     Button {
@@ -235,28 +100,117 @@ struct DashboardView: View {
         }
     }
 
-    func insightIcon(_ type: InsightType) -> String {
-        switch type {
-        case .labFlag: return "flag.fill"
-        case .anomaly: return "exclamationmark.triangle.fill"
-        case .labTrend: return "chart.line.uptrend.xyaxis"
-        case .correlation: return "waveform.path.ecg"
+    // MARK: Sections
+
+    private var doses: some View {
+        let count = dataStore.getActive().count
+        return SummaryCard(category: .medications, title: "Doses", detail: "Last 24 hours",
+                           value: "\(count)", unit: count == 1 ? "dose" : "doses") {
+            Text(activeNames.isEmpty ? "Nothing logged in the last 24 hours." : activeNames.joined(separator: ", "))
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            if dataStore.streakCount > 1 {
+                Text("\(dataStore.streakCount) days in a row")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+            Button { showAddDose = true } label: {
+                Text("Log a dose")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity, minHeight: 48)
+                    .foregroundStyle(.white)
+                    .background(Color.accentColor, in: Capsule())
+                    .contentShape(Capsule())
+            }
+            .buttonStyle(.plain)
+            .padding(.top, 8)
         }
     }
 
-    func insightColor(_ severity: InsightSeverity) -> Color {
-        switch severity {
-        case .urgent: return .red
-        case .warning: return .orange
-        case .info: return .blue
+    private var pinned: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionTitle("Pinned")
+            metric(.heart, "Heart Rate", "bpm", series { $0.heartRate.map(Double.init) })
+            metric(.sleep, "Sleep", "hr", series { $0.sleepHours })
+            metric(.activity, "Steps", "steps", series { $0.steps.map(Double.init) })
+            if let score = healthScore {
+                SummaryCard(category: .heart, title: "Health Score", value: "\(score)", unit: "of 100")
+            }
+            NavigationLink {
+                BodyView(dataStore: dataStore, healthKitService: healthKitService)
+            } label: {
+                ShowAllRow("Show All Health Data")
+            }
+            .buttonStyle(.plain)
         }
     }
-}
 
-private struct ActivePill: Identifiable {
-    var id: String { name }
-    let name: String
-    let color: Color
-    let count: Int
-    let latestTimestamp: Date
+    private func metric(_ category: HealthCategory, _ title: String, _ unit: String,
+                        _ points: [(date: Date, value: Double)]) -> some View {
+        SummaryCard(category: category, title: title,
+                    detail: points.last.map { $0.date.formatted(.dateTime.month(.abbreviated).day()) },
+                    value: points.last?.value.formatted(.number.precision(.fractionLength(0...1))) ?? "No data",
+                    unit: points.isEmpty ? nil : unit,
+                    bars: points.map(\.value))
+    }
+
+    @ViewBuilder
+    private var highlight: some View {
+        if let insight = topInsight {
+            let lab = insight.type == .labFlag || insight.type == .labTrend
+            VStack(alignment: .leading, spacing: 12) {
+                SectionTitle("Highlights")
+                SummaryCard(category: lab ? .labs : .heart, title: lab ? "Lab Results" : "Trends") {
+                    Text(insight.title).font(.headline)
+                    Text(insight.detail)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+            }
+        }
+    }
+
+    private var recent: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionTitle("Recent Doses")
+            if recentEntries.isEmpty {
+                Text("Nothing logged yet. Your doses will show here.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(16)
+                    .summarySurface()
+            } else {
+                VStack(spacing: 0) {
+                    ForEach(recentEntries) { entry in
+                        if entry.id != recentEntries.first?.id { Divider().padding(.leading, 16) }
+                        HStack(alignment: .firstTextBaseline) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(dataStore.substanceName(for: entry))
+                                if let dose = entry.dose {
+                                    Text("\(dose.formatted()) \(entry.unit ?? "")".trimmingCharacters(in: .whitespaces))
+                                        .font(.subheadline)
+                                        .foregroundStyle(.secondary)
+                                }
+                            }
+                            Spacer()
+                            Text(entry.timestamp.formatted(.relative(presentation: .named)))
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        }
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 12)
+                        .accessibilityElement(children: .combine)
+                    }
+                }
+                .summarySurface()
+                NavigationLink {
+                    HistoryView(dataStore: dataStore)
+                } label: {
+                    ShowAllRow("Show All Doses")
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
 }

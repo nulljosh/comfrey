@@ -1,4 +1,5 @@
 import { useState, useRef } from 'react';
+import { dayKey } from '../utils/date';
 
 const SCREENSHOTS_KEY = 'dose:health_screenshots';
 const METRICS_KEY = 'dose:health_metrics';
@@ -56,7 +57,7 @@ export default function Health({ embedded = false }) {
       const entry = {
         id: generateId(),
         base64: reader.result,
-        date: new Date().toISOString().slice(0, 10),
+        date: dayKey(),
         timestamp: new Date().toISOString(),
       };
       setScreenshots(prev => {
@@ -302,7 +303,7 @@ export default function Health({ embedded = false }) {
 }
 
 function MetricForm({ onSubmit }) {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = dayKey();
   const [date, setDate] = useState(today);
   const [values, setValues] = useState({});
   const [notes, setNotes] = useState('');

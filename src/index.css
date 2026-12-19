@@ -198,7 +198,8 @@ button { user-select: none; font-family: inherit; }
   width: 100%;
   max-width: 680px;
   margin: 0 auto;
-  animation: fadeUp 0.4s ease both;
+  /* backwards, not both: a transform left behind pins every fixed dialog inside the page to the page, off screen */
+  animation: fadeUp 0.4s ease backwards;
 }
 
 @media (max-width: 640px) {
@@ -1620,6 +1621,59 @@ button { user-select: none; font-family: inherit; }
   transform: translateY(-2px);
 }
 
+/* --- Summary and Browse, laid out like Apple Health: grouped cards, one colour per category ---
+   The colours are Apple's accessible system colours, all 4.5:1 or better on the card. */
+.cat-heart { color: #d70015; } .cat-sleep { color: #3634a3; } .cat-activity { color: #b83200; }
+.cat-oxygen { color: #0040dd; } .cat-water { color: #0071a4; } .cat-body { color: #8944ab; }
+.cat-mind { color: #0c7570; } .cat-meds { color: #0066c0; } .cat-labs { color: #1b7a36; }
+[data-theme="dark"] .cat-heart { color: #ff6961; } [data-theme="dark"] .cat-sleep { color: #9a98ff; } [data-theme="dark"] .cat-activity { color: #ffb340; }
+[data-theme="dark"] .cat-oxygen { color: #6cb4ff; } [data-theme="dark"] .cat-water { color: #70d7ff; } [data-theme="dark"] .cat-body { color: #da8fff; }
+[data-theme="dark"] .cat-mind { color: #66d4cf; } [data-theme="dark"] .cat-meds { color: #4da3ec; } [data-theme="dark"] .cat-labs { color: #30db5b; }
+
+.summary { --sum-card: #fff; --sum-sub: #636366; --sum-line: #e5e5ea; max-width: 680px; }
+[data-theme="dark"] .summary { --sum-card: #1c1c1e; --sum-sub: #98989d; --sum-line: #38383a; }
+/* The grouped grey behind the cards has to fill the window, not just the column. */
+body:has(.summary) { background: #f2f2f7; }
+[data-theme="dark"] body:has(.summary) { background: #000; }
+.sum-title { font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: -0.01em; margin: 0 56px 16px 0; }
+.sum-section { margin-bottom: 24px; }
+.sum-head { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+.sum-head h2 { font-size: 22px; line-height: 28px; letter-spacing: -0.01em; }
+.sum-head button { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--link); font: inherit; font-size: 17px; cursor: pointer; }
+.sum-card, .sum-list, .sum-all { display: block; width: 100%; background: var(--sum-card); border: 0; border-radius: 16px; color: var(--text-primary); text-decoration: none; }
+.sum-card { padding: 16px; }
+.sum-card + .sum-card, .sum-card + .sum-all, .sum-list + .sum-all { margin-top: 12px; }
+.sum-top { display: flex; align-items: center; gap: 8px; color: var(--sum-sub); font-size: 15px; line-height: 20px; }
+.sum-name { display: inline-flex; align-items: center; gap: 6px; flex: 1; font-size: 15px; font-weight: 600; }
+.sum-when { font-size: 13px; }
+.sum-chevron { flex: none; opacity: .6; }
+.sum-main { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-top: 20px; }
+.sum-value { font: 600 32px/36px ui-rounded, "SF Pro Rounded", var(--font); letter-spacing: -0.01em; }
+.sum-value small { margin-left: 4px; font-size: 17px; font-weight: 600; color: var(--sum-sub); }
+.sum-text { margin-top: 8px; font-size: 17px; line-height: 24px; }
+.sum-main + .sum-text { font-size: 15px; line-height: 20px; color: var(--sum-sub); }
+.sum-none { font-size: 22px; line-height: 28px; color: var(--sum-sub); }
+.sum-note { color: var(--sum-sub); font-size: 15px; }
+.sum-log { width: 100%; min-height: 48px; margin-top: 16px; border: 0; border-radius: 24px; background: #0066c0; color: #fff; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer; }
+.sum-all { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 16px; font: inherit; font-size: 17px; text-align: left; cursor: pointer; }
+.sum-pin { display: flex; align-items: center; min-height: 44px; }
+.sum-pin input { width: 20px; height: 20px; accent-color: #0066c0; }
+.sum-list { overflow: hidden; }
+.sum-list > * { border: 0; border-radius: 0; background: none; }
+.sum-list > * + * { border-top: 1px solid var(--sum-line); }
+.browse-row { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 16px; color: inherit; font-size: 17px; text-decoration: none; }
+.browse-row span { margin-left: auto; color: var(--sum-sub); font-size: 20px; }
+
+/* --- Splash: the mark draws itself, the name rises, then it gives way --- */
+.splash { position: fixed; inset: 0; z-index: 200; display: grid; place-content: center; justify-items: center; gap: 20px; background: var(--bg); transition: opacity .35s ease; }
+.splash-out { opacity: 0; pointer-events: none; }
+.splash-mark { width: 112px; height: 112px; border-radius: 25px; background: #0074D9; color: #fff; animation: splash-pop .5s cubic-bezier(.2,.9,.3,1.2) both; }
+.splash-mark * { stroke-dasharray: 1; animation: splash-draw .8s .15s ease-in-out both; }
+.splash-name { font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: -0.02em; animation: fadeUp .45s .5s ease both; }
+@keyframes splash-pop { from { transform: scale(.8); opacity: 0; } }
+@keyframes splash-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .splash *, .splash { animation: none; transition: none; } }
+
 /* --- Sharing: printable summary --- */
 .print-only { display: none; }
 @media print {
@@ -1627,12 +1681,14 @@ button { user-select: none; font-family: inherit; }
   .nav, .theme-toggle, .btn-primary { display: none !important; }
 }
 
-/* --- Profile button beside the theme toggle; keep the Summary ring clear of both --- */
-.profile-link { right: 56px; }
-.summary-head { padding-right: 84px; }
-.browse-row + .browse-row { border-top: 1px solid var(--border); }
+/* --- Profile button, top right on every page; keep titles clear of it --- */
+.profile-link { width: 44px; height: 44px; background: var(--bg); color: var(--accent); }
+.profile-link svg { width: 20px; height: 20px; }
+.summary-head { padding-right: 56px; }
 
-/* Light theme is white, not the portfolio cream. Dark keeps the shared tokens. */
+/* Light theme is white, not the portfolio cream. Dark is the brand kit's black and cool grey, not the portfolio's warm brown. */
+:root[data-theme="dark"] { --bg: #000; --bg2: #1c1c1e; --color-code-bg: #2c2c2e; --text: #f5f5f7; --border: #38383a; --border2: #2c2c2e; --glass-bg: rgba(28, 28, 30, 0.94); }
+.page p a { color: var(--link); }
 :root:not([data-theme="dark"]) { --bg: #ffffff; --bg2: #f5f5f7; --color-code-bg: #ececef; --border: #e5e5ea; --border2: #ededf0; }
 
 /* clrs.cc blue, the icon's accent (brand/tokens.css). */

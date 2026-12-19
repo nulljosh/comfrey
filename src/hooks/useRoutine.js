@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { dayKey } from '../utils/date';
 
 const STORAGE_KEY = 'dose:routine:checked';
 
@@ -13,7 +14,7 @@ function load() {
 export function useRoutine() {
   const [checked, setChecked] = useState(load);
 
-  const todayKey = new Date().toISOString().slice(0, 10);
+  const todayKey = dayKey();
   const todayChecks = checked[todayKey] || {};
 
   function toggle(id) {
@@ -37,7 +38,7 @@ export function useRoutine() {
     let count = 0;
     const d = new Date();
     while (true) {
-      const k = d.toISOString().slice(0, 10);
+      const k = dayKey(d);
       if (!checked[k] || Object.values(checked[k]).filter(Boolean).length === 0) break;
       count++;
       d.setDate(d.getDate() - 1);

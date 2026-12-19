@@ -7,7 +7,7 @@ import LocalAuthentication
 /// The five destinations, in order. `selectedTab` indexes into this.
 /// Shared by the iOS TabView, and the macOS sidebar.
 private let doseTabs: [(icon: String, fill: String, label: String)] = [
-    ("house", "house.fill", "Home"),
+    ("heart", "heart.fill", "Summary"),
     ("books.vertical", "books.vertical.fill", "Library"),
     ("chart.line.uptrend.xyaxis.circle", "chart.line.uptrend.xyaxis.circle.fill", "Insights"),
     ("figure.mind.and.body", "figure.mind.and.body", "Body"),
@@ -173,7 +173,7 @@ struct HealstackApp: App {
     private func destination(for index: Int) -> some View {
         switch index {
         case 0:
-            DashboardView(dataStore: dataStore, notificationService: notificationService, syncService: syncService, authService: authService)
+            DashboardView(dataStore: dataStore, notificationService: notificationService, syncService: syncService, authService: authService, healthKitService: healthKitService)
         case 1:
             LibraryView(dataStore: dataStore)
         case 2:
@@ -208,7 +208,7 @@ struct HealstackApp: App {
 
         let context = LAContext()
         do {
-            try await context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: "Unlock Healstack")
+            try await context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: "Unlock Machaon")
             isUnlocked = true
         } catch let error as LAError where error.code == .userCancel || error.code == .systemCancel || error.code == .appCancel {
             unlockError = nil
@@ -243,7 +243,7 @@ private struct HealstackLockView: View {
                     .font(.system(size: 42))
                     .foregroundStyle(.primary)
 
-                Text("Healstack is locked")
+                Text("Machaon is locked")
                     .font(.title2.weight(.semibold))
 
                 Text("Authenticate with \(biometricLabel) to access your health data.")

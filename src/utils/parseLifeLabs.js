@@ -1,5 +1,6 @@
 // Client-side LifeLabs PDF parser using PDF.js loaded from CDN.
 // Extracts lab panels and marker values from LifeLabs result PDFs.
+import { dayKey } from './date';
 
 const PDFJS_VERSION = '3.11.174';
 const PDFJS_CDN = `https://cdn.jsdelivr.net/npm/pdfjs-dist@${PDFJS_VERSION}/build`;
@@ -51,7 +52,7 @@ function parseDate(text) {
       if (!isNaN(d)) return d.toISOString().slice(0, 10);
     }
   }
-  return new Date().toISOString().slice(0, 10);
+  return dayKey();
 }
 
 // Panel heading patterns in LifeLabs PDFs

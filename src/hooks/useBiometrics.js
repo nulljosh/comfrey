@@ -1,4 +1,5 @@
 import { useState, useCallback } from 'react';
+import { dayKey } from '../utils/date';
 
 const STORAGE_KEY = 'dose:biometrics';
 
@@ -100,7 +101,7 @@ export function useBiometrics() {
   const addEntry = useCallback((data) => {
     const entry = {
       id: generateId(),
-      date: data.date || new Date().toISOString().slice(0, 10),
+      date: data.date || dayKey(),
       metrics: data.metrics || {},
       screenshots: data.screenshots || [],
       notes: data.notes?.trim() || '',

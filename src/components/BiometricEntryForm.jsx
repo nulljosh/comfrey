@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { dayKey } from '../utils/date';
 
 const METRIC_KEYS = [
   'sleep', 'steps', 'heartRate', 'activeEnergy', 'exerciseMin', 'standHours',
@@ -19,7 +20,7 @@ const METRIC_PLACEHOLDERS = {
 };
 
 export default function BiometricEntryForm({ onSubmit, initial }) {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = dayKey();
   const [date, setDate] = useState(initial?.date || today);
   const [metrics, setMetrics] = useState(initial?.metrics || {});
   const [notes, setNotes] = useState(initial?.notes || '');

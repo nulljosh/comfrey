@@ -17,7 +17,7 @@ Data syncs via `functions/api/sync.js` only for Pro users; free users stay local
 | `src/App.jsx` (116L) | React router, theme toggle (light/dark, persisted), tab/nav shell, auth gate, SessionProvider + AuthProvider wrappers |
 | `src/main.jsx` (12L) | React entry point, mounts App to root, StrictMode wrapper |
 | `src/design-tokens.css` | Token reference comment block (extracted from heyitsmejosh.com portfolio vibe): dark/light palette (--bg, --text-primary, --text-secondary), accent color |
-| `src/pages/Dashboard.jsx` | Home view: renders active pill ring (circular progress of today's dose stack), health metrics radar, recent log entries, and insight cards (trends + correlations from insightEngine) |
+| `src/pages/Dashboard.jsx` | Summary, laid out like Apple Health: doses in the last 24 hours, pinned metrics, health score, highlights from insightEngine, recent doses |
 | `src/pages/Landing.jsx` (295L) | Marketing landing page: hero section with reveal-on-scroll animations, feature cards, install prompt, call-to-action buttons, dark mode compatible |
 | `src/pages/Substances.jsx` | Substance database browser, categorized (psychedelics, stimulants, depressants, cannabinoids, etc), tap to view detail with personal log history and interaction warnings |
 | `src/pages/SubstanceDetail.jsx` | Substance detail panel with effects, dosage range, harm-reduction notes, personal log entries filtered by substance, "add dose" button |
@@ -30,7 +30,6 @@ Data syncs via `functions/api/sync.js` only for Pro users; free users stay local
 | `src/pages/Routine.jsx` | Daily checklist (medications, supplements, self-care tasks), progress bar per category, cumulative streak counter |
 | `src/pages/Meridians.jsx` | Acupuncture meridian browser, selects meridian from list, displays 12+ points per meridian with indications and technique notes, logs session when point is tapped |
 | `src/pages/Feet.jsx` + `Hands.jsx` + `Abdomen.jsx` | Reflexology zone maps (SVG or canvas), labeled zones highlight on hover, zone detail panel with organ/system/technique, logs session when zone is tapped |
-| `src/pages/Bodywork.jsx` | Hub for reflexology (feet/hands/abdomen) and acupuncture, links to Meridians |
 | `src/pages/Body.jsx` | Another hub page listing bodywork options (reflexology, acupuncture) with session counts |
 | `src/pages/SymptomFinder.jsx` | Search symptoms (headache, nausea, etc), cross-references to reflex zones and acupuncture points, lists techniques for each |
 | `src/pages/Facemaxxing.jsx` | Skincare routine tracker, shows today's completed protocols and remaining, expandable step-by-step guides per protocol, persist checked state |

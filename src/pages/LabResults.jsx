@@ -9,6 +9,7 @@ import { parseLifeLabsPDF, parseGenericLabPDF } from '../utils/parseLifeLabs';
 
 import ProCard from '../components/ProCard';
 import { usePro } from '../hooks/usePro';
+import { dayKey } from '../utils/date';
 
 ChartJS.register(LineElement, PointElement, LinearScale, CategoryScale, Tooltip, Legend, Filler);
 
@@ -196,7 +197,7 @@ function MarkerChart({ data, name }) {
 }
 
 function AddResultModal({ onClose, onSave, prefill }) {
-  const [date, setDate] = useState(prefill?.date || new Date().toISOString().slice(0, 10));
+  const [date, setDate] = useState(prefill?.date || dayKey());
   const [lab, setLab] = useState(prefill?.lab || 'LifeLabs');
   const [panel, setPanel] = useState(prefill?.panel || 'Thyroid');
   const [markers, setMarkers] = useState(prefill?.markers || []);

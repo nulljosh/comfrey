@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import { dayKey } from '../utils/date';
+
+export { dayKey };
 
 const KEY = 'dose:supplements';
 export const SUPPLEMENT_CATEGORIES = ['supplement', 'vitamin', 'mineral', 'herb', 'nootropic'];
@@ -10,10 +13,6 @@ function load() {
   } catch {
     return { stack: [], taken: {} };
   }
-}
-
-export function dayKey(d = new Date()) {
-  return d.toISOString().slice(0, 10);
 }
 
 // Reusable day-level adherence: fraction of stack taken over the last `days` days.

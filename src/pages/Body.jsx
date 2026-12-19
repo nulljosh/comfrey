@@ -1,8 +1,6 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useSessions } from '../context/SessionContext';
 import { shortDate } from '../utils/date';
-import Health from './Health';
 
 const bodyworkCards = [
   { to: '/feet', title: 'Foot Reflexology', desc: '16 zones', icon: 'M12 21c-3 0-5-2-6-5s-1-7 1-9 5-3 5-3 3 1 5 3 2 6 1 9-3 5-6 5z' },
@@ -14,57 +12,42 @@ const bodyworkCards = [
 ];
 
 export default function Body() {
-  const [tab, setTab] = useState('bodywork');
   const { sessions } = useSessions();
 
   return (
     <main className="page">
       <h1 className="page-title" style={{ marginBottom: 6 }}>Body</h1>
-      <p className="page-subtitle">Bodywork, biometrics, and health tracking</p>
+      <p className="page-subtitle">Reflexology maps, acupuncture points, and pain referral areas</p>
 
-      <div className="filter-row" style={{ marginBottom: 20 }}>
-        <button className={`filter-pill${tab === 'bodywork' ? ' active' : ''}`} onClick={() => setTab('bodywork')}>Bodywork</button>
-        <button className={`filter-pill${tab === 'biometrics' ? ' active' : ''}`} onClick={() => setTab('biometrics')}>Biometrics</button>
-        <button className={`filter-pill${tab === 'health' ? ' active' : ''}`} onClick={() => setTab('health')}>Health</button>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: 8 }}>
+        {bodyworkCards.map(c => (
+          <Link key={c.to} to={c.to} className="substance-card" style={{ textDecoration: 'none' }}>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginBottom: 6 }}>
+              <path d={c.icon} />
+            </svg>
+            <div className="card-name" style={{ fontSize: '0.9rem' }}>{c.title}</div>
+            <div className="card-effects" style={{ fontSize: '0.75rem' }}>{c.desc}</div>
+          </Link>
+        ))}
       </div>
 
-      {tab === 'bodywork' && (
-        <>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: 8 }}>
-            {bodyworkCards.map(c => (
-              <Link key={c.to} to={c.to} className="substance-card" style={{ textDecoration: 'none' }}>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginBottom: 6 }}>
-                  <path d={c.icon} />
-                </svg>
-                <div className="card-name" style={{ fontSize: '0.9rem' }}>{c.title}</div>
-                <div className="card-effects" style={{ fontSize: '0.75rem' }}>{c.desc}</div>
-              </Link>
-            ))}
+      {sessions.length > 0 && (
+        <section style={{ marginTop: 20 }}>
+          <div className="flex-between" style={{ marginBottom: 8 }}>
+            <div className="section-label" style={{ marginBottom: 0 }}>Recent Sessions</div>
+            <Link to="/sessions" className="btn-link">View all</Link>
           </div>
-
-          {sessions.length > 0 && (
-            <section style={{ marginTop: 20 }}>
-              <div className="flex-between" style={{ marginBottom: 8 }}>
-                <div className="section-label" style={{ marginBottom: 0 }}>Recent Sessions</div>
-                <Link to="/sessions" className="btn-link">View all</Link>
+          {sessions.slice(0, 3).map(s => (
+            <div key={s.id} className="log-entry" style={{ marginBottom: 6 }}>
+              <div className="log-dot" style={{ background: 'var(--accent)' }} />
+              <div style={{ flex: 1 }}>
+                <div className="log-name">{s.type === 'reflexology' ? s.zone : s.point}</div>
+                <div className="log-meta">{s.type}</div>
               </div>
-              {sessions.slice(0, 3).map(s => (
-                <div key={s.id} className="log-entry" style={{ marginBottom: 6 }}>
-                  <div className="log-dot" style={{ background: 'var(--accent)' }} />
-                  <div style={{ flex: 1 }}>
-                    <div className="log-name">{s.type === 'reflexology' ? s.zone : s.point}</div>
-                    <div className="log-meta">{s.type}</div>
-                  </div>
-                  <div className="log-time">{shortDate(s.date)}</div>
-                </div>
-              ))}
-            </section>
-          )}
-        </>
-      )}
-
-      {(tab === 'biometrics' || tab === 'health') && (
-        <Health embedded />
+              <div className="log-time">{shortDate(s.date)}</div>
+            </div>
+          ))}
+        </section>
       )}
     </main>
   );
