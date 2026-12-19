@@ -1,3 +1,4 @@
+import { dayKey } from './date';
 // Insight engine -- pure computed analysis, no LLM needed.
 // Correlates dose log against biometrics and lab results.
 
@@ -8,7 +9,7 @@ const METRIC_LABELS = {
 };
 
 function dateOf(iso) {
-  return iso.slice(0, 10);
+  return iso.length > 10 ? dayKey(new Date(iso)) : iso; // the reader's own day, as health entries are filed
 }
 
 function mean(arr) {
