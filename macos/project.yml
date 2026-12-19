@@ -44,6 +44,8 @@ targets:
         group: Shared
       - path: ../ios/Services/MachaonPro.swift
         group: Shared
+      - path: ../ios/Views/SummaryCard.swift
+        group: Shared
       - path: ../ios/Assets.xcassets
         group: Shared
     info:

@@ -106,7 +106,7 @@ Data syncs via `functions/api/sync.js` only for Pro users; free users stay local
 | `macos/Views/AuthView.swift` | macOS login and signup form with email/password fields, tab toggle, GitHub OAuth button |
 | `macos/Views/BodyMapView.swift` | Interactive SVG renderer for reflexology zone maps, scales to viewport, highlights selected zone, renders outlines and zone paths |
 | `macos/Views/MacAbdomenView.swift` | Abdominal reflexology zones in 3x3 grid layout, tap to select and show zone details, log-session button |
-| `macos/Views/MacDashboardView.swift` | macOS home view showing active pills from past 24 hours, recent dose log entries, top health insight, greeting header |
+| `macos/Views/MacDashboardView.swift` | macOS Summary: the iPhone's cards (`ios/Views/SummaryCard.swift`) for doses, heart rate, sleep and steps, then the top insight and recent doses |
 | `macos/Views/MacFacemaxxingView.swift` | Skincare and fitness protocol tracker with sidebar protocol list and detail pane showing steps and progress count |
 | `macos/Views/MacLabResultsView.swift` | Lab result panel viewer with marker entry form, date picker, lab name input, flag badges for abnormal values |
 | `macos/Views/MacMeridianListView.swift` | Expandable acupuncture meridian list showing 12 meridians, each with 10-14 points, point details on expand, log-session button |

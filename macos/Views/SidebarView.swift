@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum SidebarItem: String, CaseIterable, Identifiable {
-    case dashboard = "Dashboard"
+    case dashboard = "Summary"
     case labs = "Lab Results"
     case feet = "Feet"
     case hands = "Hands"
@@ -41,6 +41,6 @@ struct SidebarView: View {
             }
         }
         .navigationSplitViewColumnWidth(min: 180, ideal: 220)
-        .navigationTitle("Healstack")
+        .navigationTitle("Machaon")
     }
 }
