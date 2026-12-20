@@ -18,3 +18,9 @@
 
 ## Ingested 2026-12-17
 - [ ] (Note "Machaeon") Add health age.
+
+## Ingested 2026-12-19
+- [ ] (Note "Machaeon") Rename. Asked again, same as the 2026-11-29 and 2026-12-14 items (#36).
+- [ ] (Note "Machaeon") Refresh readme.
+- [ ] (Note "Machaeon") "Landing labs". (Question: refresh the landing page, or something in the labs repo?)
+- [ ] (Note "Machaeon") Screenshots.
