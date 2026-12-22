@@ -17,7 +17,7 @@
 - [ ] (Machaon) Simplify overall app (#37)
 
 ## Ingested 2026-12-17
-- [ ] (Note "Machaeon") Add health age.
+- [x] (Note "Machaeon") Add health age.
 
 ## Ingested 2026-12-19
 - [ ] (Note "Machaeon") Rename. Asked again, same as the 2026-11-29 and 2026-12-14 items (#36).
