@@ -1,30 +1,12 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useDoseLog } from '../hooks/useDoseLog';
 import { useSubstances } from '../hooks/useSubstances';
 import ProCard from '../components/ProCard';
 import { usePro } from '../hooks/usePro';
 import ToleranceTracker from '../components/ToleranceTracker';
-import LabResults from './LabResults';
-import Biometrics from './Biometrics';
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const HOURS = Array.from({ length: 24 }, (_, i) => i);
-
-function SubTabBar({ active, onChange }) {
-  return (
-    <div className="sub-tab-bar">
-      {SUB_TABS.map(t => (
-        <button
-          key={t}
-          onClick={() => onChange(t)}
-          className={`sub-tab-pill${active === t ? ' active' : ''}`}
-        >
-          {t}
-        </button>
-      ))}
-    </div>
-  );
-}
 
 function buildHeatmap(entries) {
   const grid = {};
@@ -36,36 +18,10 @@ function buildHeatmap(entries) {
   return grid;
 }
 
-const SUB_TABS = ['Insights', 'Labs', 'Biometrics'];
-
 export default function Insights() {
-  const [subTab, setSubTab] = useState('Insights');
   const { getEntries } = useDoseLog();
   const { getById } = useSubstances();
   const pro = usePro();
-
-  if (subTab === 'Labs') {
-    return (
-      <>
-        <div className="sub-tab-header">
-          <SubTabBar active={subTab} onChange={setSubTab} />
-        </div>
-        <LabResults />
-      </>
-    );
-  }
-
-  if (subTab === 'Biometrics') {
-    return (
-      <>
-        <div className="sub-tab-header">
-          <SubTabBar active={subTab} onChange={setSubTab} />
-        </div>
-        <Biometrics />
-      </>
-    );
-  }
-
 
   // Try last 30 days; if empty, fall back to all-time so users see something
   // as soon as they have any log history at all.
@@ -90,7 +46,6 @@ export default function Insights() {
 
   return (
     <main className="page">
-      <SubTabBar active={subTab} onChange={setSubTab} />
       <div className="flex-center" style={{ gap: 12, marginBottom: 6 }}>
         <h1 className="page-title">Insights</h1>
       </div>
