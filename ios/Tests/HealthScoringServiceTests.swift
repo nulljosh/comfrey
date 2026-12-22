@@ -93,6 +93,33 @@ final class HealthScoringServiceTests: XCTestCase {
         XCTAssertEqual(breakdown.total, 100)
     }
 
+    func testHealthAgeYoungerWhenOptimal() {
+        // Missing metrics are left out, not scored as zero: 100% of what was logged = 7 years off
+        let breakdown = HealthScoringService.scoreBreakdown(metrics: [
+            "sleepHours": 8.0,
+            "steps": 10000,
+            "heartRate": 70,
+        ])
+        XCTAssertEqual(HealthScoringService.healthAge(age: 40, breakdown: breakdown), 33)
+        XCTAssertEqual(HealthScoringService.healthAge(age: 20, breakdown: breakdown), 18)
+        XCTAssertNil(HealthScoringService.healthAge(age: 17, breakdown: breakdown))
+    }
+
+    func testHealthAgeOlderWhenPoor() {
+        // 9 + 3 + 7 = 19 of 74 points, 26%
+        let breakdown = HealthScoringService.scoreBreakdown(metrics: [
+            "sleepHours": 3.0,
+            "steps": 1000,
+            "heartRate": 100,
+        ])
+        XCTAssertEqual(HealthScoringService.healthAge(age: 40, breakdown: breakdown), 52)
+    }
+
+    func testHealthAgeNeedsEnoughData() {
+        let breakdown = HealthScoringService.scoreBreakdown(metrics: ["sleepHours": 8.0, "steps": 10000])
+        XCTAssertNil(HealthScoringService.healthAge(age: 40, breakdown: breakdown))
+    }
+
     func testAnomalySleepDip() {
         let avg = ["sleepHours": 8.0]
         let latest = ["sleepHours": 5.0] // 3h drop > 1.5h threshold

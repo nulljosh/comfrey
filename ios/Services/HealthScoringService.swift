@@ -150,6 +150,29 @@ enum HealthScoringService {
         return ScoreBreakdown(total: total, confidence: confidence, parts: parts)
     }
 
+    /// A rough wellness estimate, not a clinical one: the start of the Healthy rank (72) is neutral, and every
+    /// 4 points above or below it takes off or adds a year. Scored only on the metrics present, so an
+    /// unlogged one does not age anybody. Nil for minors and below 60% data.
+    static func healthAge(age: Int, breakdown: ScoreBreakdown) -> Int? {
+        guard age >= 18, breakdown.confidence >= 60 else { return nil }
+
+        var earned = 0
+        var possible = 0
+        for key in allKeys {
+            guard let points = breakdown.parts[key] ?? nil else { continue }
+            earned += points
+            possible += maxPoints(for: key)
+        }
+        guard possible > 0 else { return nil }
+
+        let percent = Double(earned) * 100.0 / Double(possible)
+        return max(18, age + Int(((72.0 - percent) / 4.0).rounded()))
+    }
+
+    private static func maxPoints(for key: String) -> Int {
+        rangeMetrics[key]?.maxPoints ?? thresholdMetrics[key]?.maxPoints ?? scaleMetrics[key]?.maxPoints ?? 0
+    }
+
     static func metricAnomalies(last7Avg: [String: Double], latest: [String: Double]) -> [String] {
         var anomalies: [String] = []
 
