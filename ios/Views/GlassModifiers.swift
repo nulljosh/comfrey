@@ -1,19 +1,5 @@
 import SwiftUI
 
-struct GlassCard: ViewModifier {
-    func body(content: Content) -> some View {
-        content
-            .background {
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(.ultraThinMaterial)
-            }
-            .overlay {
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .stroke(Color.white.opacity(0.08), lineWidth: 1)
-            }
-    }
-}
-
 struct GlowText: ViewModifier {
     func body(content: Content) -> some View {
         content
@@ -23,18 +9,14 @@ struct GlowText: ViewModifier {
 }
 
 extension View {
-    func glassCard() -> some View {
-        modifier(GlassCard())
-    }
-
     func glowText() -> some View {
         modifier(GlowText())
     }
 }
 
 // ponytail: one helper, not a glass design system.
-// Liquid Glass on 26+; the pre-26 material is the fallback. Floating controls only —
-// glassCard() above stays material on purpose.
+// Liquid Glass on 26+; the pre-26 material is the fallback. Floating controls only;
+// cards use summarySurface() in SummaryCard.swift.
 extension View {
     @ViewBuilder
     func liquidGlass(in shape: some Shape,

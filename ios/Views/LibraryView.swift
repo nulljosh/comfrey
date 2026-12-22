@@ -79,7 +79,7 @@ struct LibraryView: View {
                                 }
                                 .frame(maxWidth: .infinity, minHeight: 110, alignment: .topLeading)
                                 .padding(12)
-                                .glassCard()
+                                .summarySurface()
                             }
                             .buttonStyle(.plain)
                         }
@@ -88,6 +88,7 @@ struct LibraryView: View {
                     .padding(.bottom)
                 }
             }
+            .background(Color.groupedBackground)
             .navigationTitle("Library")
             .searchable(text: $searchText)
             .toolbar {
