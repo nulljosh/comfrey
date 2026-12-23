@@ -8,7 +8,8 @@ enum SidebarItem: String, CaseIterable, Identifiable {
     case abdomen = "Abdomen"
     case meridians = "Meridians"
     case symptoms = "Symptoms"
-    case facemaxxing = "Facemaxxing"
+    case looksmaxxing = "Looksmaxxing"
+    case lifemaxxing = "Lifemaxxing"
     case sessions = "Sessions"
     case settings = "Settings"
 
@@ -23,7 +24,8 @@ enum SidebarItem: String, CaseIterable, Identifiable {
         case .abdomen: return "figure.stand"
         case .meridians: return "target"
         case .symptoms: return "cross.circle"
-        case .facemaxxing: return "face.smiling"
+        case .looksmaxxing: return "face.smiling"
+        case .lifemaxxing: return "sun.max"
         case .sessions: return "clock.arrow.trianglehead.counterclockwise.rotate.90"
         case .settings: return "gearshape"
         }

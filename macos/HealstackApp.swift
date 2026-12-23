@@ -34,7 +34,8 @@ struct HealstackApp: App {
                         case .abdomen: MacAbdomenView()
                         case .meridians: MacMeridianListView()
                         case .symptoms: MacSymptomFinderView()
-                        case .facemaxxing: MacFacemaxxingView()
+                        case .looksmaxxing: MacMaxxingView(track: .looks)
+                        case .lifemaxxing: MacMaxxingView(track: .life)
                         case .sessions: MacSessionHistoryView()
                         case .settings: MacSettingsView()
                         }
