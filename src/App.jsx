@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { HashRouter, Routes, Route, Link } from 'react-router-dom';
+import { HashRouter, Routes, Route, Link, Navigate } from 'react-router-dom';
 import { SessionProvider } from './context/SessionContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { syncNow } from './lib/cloudSync';
@@ -7,7 +7,8 @@ import Auth from './pages/Auth';
 import Landing from './pages/Landing';
 import ResetPassword from './pages/ResetPassword';
 import Nav from './components/Nav';
-import Dashboard from './pages/Dashboard';
+import Today from './pages/Today';
+import HealthSummary from './pages/HealthSummary';
 import Substances from './pages/Substances';
 import SubstanceDetail from './pages/SubstanceDetail';
 import Insights from './pages/Insights';
@@ -19,7 +20,7 @@ import Abdomen from './pages/Abdomen';
 import Meridians from './pages/Meridians';
 import SymptomFinder from './pages/SymptomFinder';
 import Sessions from './pages/Sessions';
-import Facemaxxing from './pages/Facemaxxing';
+import Maxxing from './pages/Maxxing';
 import LabResults from './pages/LabResults';
 import Routine from './pages/Routine';
 import Supplements from './pages/Supplements';
@@ -76,7 +77,8 @@ function AppShell({ theme, setTheme }) {
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         </Link>
         <Routes>
-          <Route path="/" element={<Dashboard />} />
+          <Route path="/" element={<Today />} />
+          <Route path="/summary" element={<HealthSummary />} />
           <Route path="/browse" element={<Browse />} />
           <Route path="/sharing" element={<Sharing />} />
           <Route path="/substances" element={<Substances />} />
@@ -93,12 +95,14 @@ function AppShell({ theme, setTheme }) {
           <Route path="/meridians" element={<Meridians />} />
           <Route path="/symptom-finder" element={<SymptomFinder />} />
           <Route path="/sessions" element={<Sessions />} />
-          <Route path="/facemaxxing" element={<Facemaxxing />} />
+          <Route path="/looksmaxxing" element={<Maxxing key="looks" track="looks" />} />
+          <Route path="/lifemaxxing" element={<Maxxing key="life" track="life" />} />
+          <Route path="/facemaxxing" element={<Navigate to="/looksmaxxing" replace />} />
           <Route path="/routine" element={<Routine />} />
           <Route path="/supplements" element={<Supplements />} />
           <Route path="/lab-results" element={<LabResults />} />
           <Route path="/profile" element={<Profile themeToggle={<ThemeToggle theme={theme} setTheme={setTheme} style={{ position: 'static' }} />} />} />
-          <Route path="*" element={<Dashboard />} />
+          <Route path="*" element={<Today />} />
         </Routes>
         <Nav />
         <WhatsNew />

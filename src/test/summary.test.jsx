@@ -1,11 +1,11 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { render, screen, fireEvent, act } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import Dashboard from '../pages/Dashboard';
+import HealthSummary from '../pages/HealthSummary';
 import { dayKey, minuteKey } from '../utils/date';
 import Splash, { SPLASH_MS } from '../components/Splash';
 
-const show = () => render(<MemoryRouter><Dashboard /></MemoryRouter>);
+const show = () => render(<MemoryRouter><HealthSummary /></MemoryRouter>);
 const dose = i => ({ id: `d${i}`, substanceId: 'caffeine', dose: 100 + i, unit: 'mg', route: 'oral', timestamp: new Date(Date.now() - i * 3600e3).toISOString(), notes: '' });
 
 describe('Summary', () => {

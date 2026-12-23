@@ -1696,3 +1696,46 @@ body:has(.summary) { background: #f2f2f7; }
 :root[data-theme="dark"] { --clay: #4da3ec; --clay-deep: #4da3ec; --link: #4da3ec; --accent: #4da3ec; }
 
 :root { --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif; --font-heading: var(--font); }
+
+/* --- Looksmaxxing and Lifemaxxing --- */
+.cat-looks { color: #c2185b; } .cat-life { color: #b83200; }
+[data-theme="dark"] .cat-looks { color: #ff7aa8; } [data-theme="dark"] .cat-life { color: #ffb340; }
+.sum-title.mx-title { margin-bottom: 4px; }
+.mx-intro { margin-bottom: 16px; color: var(--sum-sub); font-size: 17px; line-height: 24px; }
+.mx-week { display: flex; gap: 8px; }
+.mx-week span { display: grid; justify-items: center; gap: 4px; color: var(--sum-sub); font-size: 12px; line-height: 16px; }
+.mx-week i { width: 14px; height: 14px; border-radius: 50%; background: var(--sum-line); }
+.mx-week.cat-looks .on i { background: #c2185b; } .mx-week.cat-life .on i { background: #b83200; }
+[data-theme="dark"] .mx-week.cat-looks .on i { background: #ff7aa8; } [data-theme="dark"] .mx-week.cat-life .on i { background: #ffb340; }
+.mx-today { margin-top: 12px; list-style: none; }
+.mx-today li + li { border-top: 1px solid var(--sum-line); }
+.mx-today button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 0; border: 0; background: none; color: inherit; font-size: 17px; text-align: left; cursor: pointer; }
+.mx-today small { margin-left: auto; color: var(--sum-sub); font-size: 13px; text-align: right; }
+.mx-check { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border: 2px solid currentColor; border-radius: 50%; }
+[aria-checked="true"] .mx-check { box-shadow: inset 0 0 0 13px currentColor; }
+.mx-check svg { position: relative; color: var(--sum-card); }
+.mx-count { color: var(--sum-sub); font-size: 15px; }
+.mx-chips { display: flex; gap: 8px; margin: 0 -16px 12px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
+.mx-chips::-webkit-scrollbar { display: none; }
+.mx-chips button { flex: none; min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: var(--sum-card); color: inherit; font-size: 15px; cursor: pointer; }
+.mx-chips [aria-pressed="true"] { background: #0066c0; color: #fff; font-weight: 600; }
+.mx-habit summary { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 16px; cursor: pointer; list-style: none; }
+.mx-habit summary::-webkit-details-marker { display: none; }
+.mx-habit summary::after { content: ""; flex: none; width: 8px; height: 8px; margin: -4px 4px 0 0; border: solid var(--sum-sub); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.mx-habit[open] summary::after { margin-top: 4px; transform: rotate(-135deg); }
+.mx-habit summary > span { flex: 1; min-width: 0; }
+.mx-habit b { display: block; font-size: 17px; line-height: 22px; font-weight: 600; }
+.mx-habit summary small { display: block; color: var(--sum-sub); font-size: 15px; line-height: 20px; }
+.mx-habit em { color: var(--link); font-size: 13px; font-style: normal; font-weight: 600; }
+.mx-habit > :not(summary) { margin: 0 16px 12px; font-size: 15px; line-height: 22px; }
+.mx-habit ol { padding-left: 20px; }
+.mx-habit li + li { margin-top: 4px; }
+.mx-habit .mx-meta, .mx-habit .mx-note { color: var(--sum-sub); }
+.mx-habit .mx-pick { width: calc(100% - 32px); min-height: 48px; margin-bottom: 16px; border: 0; border-radius: 24px; background: var(--accent-muted); color: var(--link); font-size: 17px; font-weight: 600; cursor: pointer; }
+.mx-habit .mx-pick:disabled { background: var(--sum-line); color: var(--sum-sub); cursor: default; }
+.mx-skip div + div { margin-top: 12px; }
+.mx-skip dt { font-size: 17px; line-height: 22px; font-weight: 600; }
+.mx-skip dd { color: var(--sum-sub); font-size: 15px; line-height: 20px; }
+.mx-fine { color: var(--text-secondary); font-size: 13px; text-align: center; }
+.body-row { min-height: 64px; } .body-row small { display: block; color: var(--sum-sub); font-size: 15px; line-height: 20px; }
+.browse-row span.body-when { font-size: 15px; }

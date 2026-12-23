@@ -21,7 +21,7 @@ function InsightCard({ insight, getName }) {
   );
 }
 
-export default function Dashboard() {
+export default function HealthSummary() {
   const { addEntry, deleteEntry, getEntries, getActive } = useDoseLog();
   const { getById } = useSubstances();
   const { entries: bioEntries, getLatest, getRadarData } = useBiometrics();
@@ -52,7 +52,7 @@ export default function Dashboard() {
 
   return (
     <main className="page summary">
-      <h1 className="sum-title">Summary</h1>
+      <h1 className="sum-title">Health</h1>
 
       <section className="sum-section">
         <SummaryCard cat="meds" label="Doses" when="Last 24 hours" value={active.length} unit={active.length === 1 ? 'dose' : 'doses'}>

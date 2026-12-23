@@ -2,9 +2,7 @@
 // `cat` picks the colour (.cat-* in index.css) and the glyph (components/CatIcon.jsx). One colour per category, as in Apple Health.
 export const BROWSE = [
   { title: 'Medications', cat: 'meds', items: [['Library', '/substances'], ['Interactions', '/interactions'], ['Supplements', '/supplements'], ['Routine', '/routine']] },
-  { title: 'Vitals', cat: 'heart', items: [['Biometrics', '/biometrics'], ['Insights', '/insights']] },
-  { title: 'Health records', cat: 'labs', items: [['Lab results', '/lab-results']] },
-  { title: 'Body', cat: 'body', items: [['Body maps and points', '/body'], ['Symptom finder', '/symptom-finder'], ['Sessions', '/sessions']] },
+  { title: 'Health', cat: 'heart', items: [['Summary', '/summary'], ['Biometrics', '/biometrics'], ['Insights', '/insights'], ['Lab results', '/lab-results'], ['Sharing', '/sharing']] },
 ];
 
 // key: [label, unit, link, category]

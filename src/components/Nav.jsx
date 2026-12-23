@@ -4,9 +4,9 @@ const icon = d => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{d}</svg>
 );
 const links = [
-  { to: '/', label: 'Summary', icon: icon(<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>) },
-  { to: '/sharing', label: 'Sharing', icon: icon(<><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v1"/><path d="M17 4.5a3.5 3.5 0 0 1 0 7M21.5 20v-1a5 5 0 0 0-3-4.6"/></>) },
-  { to: '/browse', label: 'Browse', icon: icon(<><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></>) },
+  { to: '/', label: 'Today', icon: icon(<><circle cx="12" cy="12" r="9"/><path d="M8 12.2l2.8 2.8L16 9.5"/></>) },
+  { to: '/body', label: 'Body', icon: icon(<><circle cx="12" cy="4.5" r="2.5"/><path d="M5 9.5c4.7 1.2 9.3 1.2 14 0M9 10.3V21M15 10.3V21M9 15h6"/></>) },
+  { to: '/browse', label: 'More', icon: icon(<><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></>) },
 ];
 
 export default function Nav() {
