@@ -1,4 +1,4 @@
-const ALLOWED_ORIGIN = 'https://machaon.jaybulb.com';
+const ALLOWED_ORIGIN = 'https://comfrey.jaybulb.com';
 
 function timingSafeEqual(a, b) {
   if (a.length !== b.length) return false;

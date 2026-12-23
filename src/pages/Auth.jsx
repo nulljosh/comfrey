@@ -26,7 +26,7 @@ export default function Auth() {
       if (error) setError(error.message);
     } else {
       const { error } = await spark.auth.resetPasswordForEmail(email, {
-        redirectTo: 'https://machaon.jaybulb.com/',
+        redirectTo: 'https://comfrey.jaybulb.com/',
       });
       if (error) setError(error.message);
       else setMessage('Check your email for a reset link');
