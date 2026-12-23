@@ -1,19 +1,19 @@
-# Machaon
+# Comfrey
 
-Renamed from Dose 2026-07-01 to Healstack, then Intake (2026-10-04), then Machaon (2026-10-21, because the App Store name Intake belongs to another developer). GitHub repo is nulljosh/machaon, domain machaon.jaybulb.com. Bundle IDs, App Group, and URL scheme (dose://) intentionally left as `dose` to avoid re-provisioning/App Store relinking.
+Dose, then Healstack, Intake, Machaon, and since 3.0 (2026-12-23) Comfrey. Repo nulljosh/comfrey, web at comfrey.jaybulb.com.
 
-Machaon everywhere: app, store listing, web, machaon.jaybulb.com, repo, font. Old names kept on purpose: Pages project `healstack`, bundle id and App Group `dose`, URL schemes, the `Healstack` Xcode project and scheme, all storage keys. intake.jaybulb.com keeps serving.
+Still Machaon until their next version: the iPhone, Watch and Mac apps, the App Store listing, Machaon Pro. machaon.jaybulb.com and intake.jaybulb.com keep serving.
+
+Old names kept on purpose, never rename: Pages project `healstack`, bundle id, App Group and URL scheme `dose`, the `Healstack` Xcode project and scheme, `/pro/machaon` on the shared API, every `dose:` storage key.
+
+Docs live in `docs/`, open work in `roadmap.md`, `SECURITY.md` in `.github/`, old notes in `docs/roadmap-archive.md`. Keep the root to what tools need.
 
 ## Rules
-- System font (SF Pro, Helvetica elsewhere), no custom face, clrs.cc blue `#0074D9`, flat, no shadows or gradients. Brand kit: `brand/BRAND.md`
+- Web: Comfrey Sans, clrs.cc blue `#0074D9`. Native apps: system font. Brand kit: `brand/BRAND.md`
 - Mobile-first, bottom nav, safe-area-inset support
 - Supabase auth: login, register, password reset (PASSWORD_RECOVERY event flow)
 - Interaction checker must warn when logging substance that interacts with active stack
 - No emojis
-
-## The loop
-
-Current handoff: `docs/LOOP-HANDOFF.md`. QA the landing and app until spotless.
 
 ## Run
 ```bash
@@ -21,6 +21,8 @@ npm run dev       # Dev server
 npm test          # Run tests
 npm run build     # Production build
 ./deploy.sh       # Deploy to Cloudflare Pages (direct-upload)
+uv run --with playwright python3 scripts/shots.py   # README pictures
+gh workflow run test.yml   # iPhone pictures, in the `shots` artifact
 ```
 
 ## Deploy

@@ -9,4 +9,4 @@ Comfrey is a wild plant people wrapped around sprains. They called it knitbone. 
 - **Voice**: plain and kind. No face ratings, no streaks, no cures.
 
 Rebuild: `scripts/gen_font.py` (`--check` tests it), `scripts/gen_brand.py`, then `scripts/gen_png.py`. All output is committed.
-The iPhone and Mac icon (`../Machaon.icon`) still has the old stethoscope. It changes with those apps.
+The iPhone and Mac icon (`../ios/Healstack.icon`) still has the old stethoscope. It changes with those apps.

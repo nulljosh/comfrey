@@ -6,6 +6,3 @@ pages_build_output_dir = "dist"
 binding = "DOSE_KV"
 id = "933180aeff6b45e58e39b258b2fbe25b"
 preview_id = "933180aeff6b45e58e39b258b2fbe25b"
-
-[vars]
-ALLOWED_ORIGIN = "https://machaon.jaybulb.com"

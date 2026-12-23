@@ -5,26 +5,26 @@ Reusable listing for one-time directory submissions. Same facts everywhere.
 Name: Machaon
 One-liner: Know what you took, when, and what it's still doing
 Description: A dose log, a harm reduction library, and a health dashboard. Log a dose in two taps, see what's still active in your body, and get warned before you combine two things that interact. 200 substances with hand-written notes. Your data stays on your device. Free. CSV export is $1 once, on the web.
-Links: https://machaon.jaybulb.com · https://github.com/nulljosh/machaon
+Links: https://comfrey.jaybulb.com · https://github.com/nulljosh/comfrey
 
 ## Indie Hackers (product)
 
 Name: Machaon
 One-liner: Know what you took, when, and what it's still doing
 Description: A dose log, a harm reduction library, and a health dashboard. Log a dose in two taps, see what's still active in your body, and get warned before you combine two things that interact. 200 substances with hand-written notes. Your data stays on your device. Free. CSV export is $1 once, on the web.
-Links: https://machaon.jaybulb.com · https://github.com/nulljosh/machaon
+Links: https://comfrey.jaybulb.com · https://github.com/nulljosh/comfrey
 
 ## Uneed
 
 Name: Machaon
 One-liner: Know what you took, when, and what it's still doing
 Description: A dose log, a harm reduction library, and a health dashboard. Log a dose in two taps, see what's still active in your body, and get warned before you combine two things that interact. 200 substances with hand-written notes. Your data stays on your device. Free. CSV export is $1 once, on the web.
-Links: https://machaon.jaybulb.com · https://github.com/nulljosh/machaon
+Links: https://comfrey.jaybulb.com · https://github.com/nulljosh/comfrey
 
 ## SaaSHub
 
 Name: Machaon
 One-liner: Know what you took, when, and what it's still doing
 Description: A dose log, a harm reduction library, and a health dashboard. Log a dose in two taps, see what's still active in your body, and get warned before you combine two things that interact. 200 substances with hand-written notes. Your data stays on your device. Free. CSV export is $1 once, on the web.
-Links: https://machaon.jaybulb.com · https://github.com/nulljosh/machaon
+Links: https://comfrey.jaybulb.com · https://github.com/nulljosh/comfrey
 

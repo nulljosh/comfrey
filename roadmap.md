@@ -9,18 +9,18 @@
   - Screenshots (not yet read): `notes/attachments/2026-11-23/22930-1.png`
 
 ## Ingested 2026-11-29
-- [ ] Needs a better name and a general bump
-- [ ] UI simplification
+- [x] Needs a better name and a general bump
+- [x] UI simplification
 
 ## Ingested 2026-12-14
-- [ ] (Note "Machaeon") Needs better name (#36)
-- [ ] (Machaon) Simplify overall app (#37)
+- [x] (Note "Machaeon") Needs better name (#36)
+- [x] (Machaon) Simplify overall app (#37)
 
 ## Ingested 2026-12-17
 - [ ] (Note "Machaeon") Add health age.
 
 ## Ingested 2026-12-19
-- [ ] (Note "Machaeon") Rename. Asked again, same as the 2026-11-29 and 2026-12-14 items (#36).
-- [ ] (Note "Machaeon") Refresh readme.
-- [ ] (Note "Machaeon") "Landing labs". (Question: refresh the landing page, or something in the labs repo?)
+- [x] (Note "Machaeon") Rename. Asked again, same as the 2026-11-29 and 2026-12-14 items (#36).
+- [x] (Note "Machaeon") Refresh readme.
+- [x] (Note "Machaeon") "Landing labs". (Question: refresh the landing page, or something in the labs repo?)
 - [ ] (Note "Machaeon") Screenshots.

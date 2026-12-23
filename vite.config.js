@@ -21,9 +21,9 @@ export default defineConfig({
         cacheId: 'dose',
       },
       manifest: {
-        name: 'Machaon',
-        short_name: 'Machaon',
-        description: 'Supplement & symptom tracker',
+        name: 'Comfrey',
+        short_name: 'Comfrey',
+        description: 'Reflexology maps, small daily habits, and a log for your medications',
         theme_color: '#0074D9',
         background_color: '#fdfdfd',
         display: 'standalone',

@@ -10,7 +10,7 @@ import { SUBSTANCES } from '../data/substances';
 import './landing.css';
 
 const APP_STORE = 'https://apps.apple.com/app/id6785764864';
-const REPO = 'https://github.com/nulljosh/machaon';
+const REPO = 'https://github.com/nulljosh/comfrey';
 const SPECS = [
   ['Habits', `${TRACKS.looks.habits.length} for looks, ${TRACKS.life.habits.length} for life`],
   ['Maps', 'Feet, hands, belly and acupuncture points'],
