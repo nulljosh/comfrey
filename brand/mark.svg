@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill="currentColor" color="inherit"><g transform="translate(7 24)" stroke="currentColor" fill="none" stroke-width="72" stroke-linecap="round" stroke-linejoin="round">
-<path d="M246 226 Q290 252 290 310 V400 A110 110 0 0 0 510 400 V310 Q510 252 554 226"/>
-<path d="M400 510 V600 A150 150 0 0 0 700 600 V540"/>
-<circle cx="700" cy="450" r="64"/>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><g transform="translate(12 14.6) scale(.0245)"><path d="M0,0C-190,-110 -300,-220 -300,-350C-300,-455 -225,-520 -145,-520C-70,-520 -18,-470 0,-400z"/><path d="M0,0C-190,-110 -300,-220 -300,-350C-300,-455 -225,-520 -145,-520C-70,-520 -18,-470 0,-400z" transform="scale(-1 1)"/></g><path d="M11.2,13.5h1.6V23h-1.6z"/><path d="M12.4,21.6C13.4,18.6 16,17.4 19.4,17.8C18.4,20.8 15.6,22.2 12.4,21.6z"/></svg>

@@ -24,6 +24,9 @@ struct SettingsView: View {
                 Section("Machaon Pro") { MachaonProRow() }
 
                 Section("Account") {
+                    TextField("Your name", text: $nameField)
+                        .textContentType(.givenName)
+                        .autocorrectionDisabled()
                     Text(authService.user?.email ?? "")
                         .foregroundStyle(.secondary)
                     Button("Sign out", role: .destructive) {
@@ -33,12 +36,6 @@ struct SettingsView: View {
                         confirmingDelete = true
                     }
                     .disabled(deletingAccount)
-                }
-
-                Section("Profile") {
-                    TextField("Your name", text: $nameField)
-                        .textContentType(.givenName)
-                        .autocorrectionDisabled()
                 }
 
                 Section {
@@ -79,23 +76,16 @@ struct SettingsView: View {
                     Toggle("Sync with your Machaon account", isOn: $syncService.syncEnabled)
 
                     if syncService.syncEnabled {
-                        HStack {
-                            Button {
-                                Task { await syncService.push(dataStore: dataStore) }
-                            } label: {
-                                Label("Push", systemImage: "arrow.up.circle")
+                        Button("Sync Now") {
+                            Task {
+                                // Push first: a pull replaces the medication list, so one just added here would be lost.
+                                await syncService.push(dataStore: dataStore)
+                                guard syncService.lastError == nil else { return }
+                                await syncService.pull(dataStore: dataStore)
+                                refreshExport()
                             }
-                            .disabled(syncService.isSyncing)
-
-                            Spacer()
-
-                            Button {
-                                Task { await syncService.pull(dataStore: dataStore) }
-                            } label: {
-                                Label("Pull", systemImage: "arrow.down.circle")
-                            }
-                            .disabled(syncService.isSyncing)
                         }
+                        .disabled(syncService.isSyncing)
 
                         if syncService.isSyncing {
                             HStack {
@@ -122,16 +112,9 @@ struct SettingsView: View {
                     Text("Sync")
                 }
 
-                Section("Data") {
-                    if !dataStore.doseEntries.isEmpty || !dataStore.healthEntries.isEmpty {
-                        Button {
-                            if let data = dataStore.exportData() {
-                                let url = exportURL(data: data)
-                                exportFileURL = url
-                            }
-                        } label: {
-                            Label("Export Data", systemImage: "square.and.arrow.up")
-                        }
+                if let exportFileURL {
+                    Section("Data") {
+                        ShareLink("Export Data", item: exportFileURL)
                     }
                 }
 
@@ -155,6 +138,10 @@ struct SettingsView: View {
             }
             .onAppear {
                 nameField = dataStore.userName
+                refreshExport()
+            }
+            .onDisappear {
+                if let exportFileURL { try? FileManager.default.removeItem(at: exportFileURL) }
             }
             .sheet(isPresented: $showAddMedication) {
                 AddMedicationSheet { med in
@@ -191,10 +178,13 @@ struct SettingsView: View {
         }
     }
 
-    private func exportURL(data: Data) -> URL {
+    /// Writes the backup file the share button hands over. No data, no button.
+    private func refreshExport() {
+        guard !dataStore.doseEntries.isEmpty || !dataStore.healthEntries.isEmpty,
+              let data = dataStore.exportData() else { return }
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("dose-backup.json")
-        try? data.write(to: url)
-        return url
+        guard (try? data.write(to: url)) != nil else { return }
+        exportFileURL = url
     }
 }
 

@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { HashRouter, Routes, Route, Link } from 'react-router-dom';
+import { useState, useEffect, lazy, Suspense } from 'react';
+import { HashRouter, Routes, Route, Link, Navigate } from 'react-router-dom';
 import { SessionProvider } from './context/SessionContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { syncNow } from './lib/cloudSync';
@@ -7,19 +7,19 @@ import Auth from './pages/Auth';
 import Landing from './pages/Landing';
 import ResetPassword from './pages/ResetPassword';
 import Nav from './components/Nav';
-import Dashboard from './pages/Dashboard';
+import Today from './pages/Today';
+import HealthSummary from './pages/HealthSummary';
 import Substances from './pages/Substances';
 import SubstanceDetail from './pages/SubstanceDetail';
 import Insights from './pages/Insights';
 import Biometrics from './pages/Biometrics';
 import Body from './pages/Body';
-import Feet from './pages/Feet';
-import Hands from './pages/Hands';
+import Reflexology from './pages/Reflexology';
 import Abdomen from './pages/Abdomen';
 import Meridians from './pages/Meridians';
 import SymptomFinder from './pages/SymptomFinder';
 import Sessions from './pages/Sessions';
-import Facemaxxing from './pages/Facemaxxing';
+import Maxxing from './pages/Maxxing';
 import LabResults from './pages/LabResults';
 import Routine from './pages/Routine';
 import Supplements from './pages/Supplements';
@@ -28,7 +28,10 @@ import Browse from './pages/Browse';
 import Sharing from './pages/Sharing';
 import Splash from './components/Splash';
 import WhatsNew from './components/WhatsNew';
+import Welcome, { isNew } from './components/Welcome';
 import { WebMCP } from './lib/webmcp';
+
+const FaceScan = lazy(() => import('./pages/FaceScan')); // the face model is big, so only this page loads it
 
 function ThemeToggle({ theme, setTheme, style }) {
   return (
@@ -56,6 +59,8 @@ function AppShell({ theme, setTheme }) {
   // Pull the account's log from the phone on sign-in and on coming back to the tab; push it when the tab is hidden.
   // A new arrival bumps syncRev, which remounts the pages so they re-read localStorage.
   const [syncRev, setSyncRev] = useState(0);
+  const [opening] = useState(() => !!localStorage.getItem('spark.session')); // already signed in: the splash opens the app
+  const [welcome, setWelcome] = useState(isNew);
   useEffect(() => {
     if (!user) return;
     const pull = () => syncNow().then(changed => changed && setSyncRev(r => r + 1)).catch(() => {});
@@ -70,13 +75,17 @@ function AppShell({ theme, setTheme }) {
   if (!user) return showAuth ? <><Auth /><Splash /></> : <Landing onGetStarted={() => setShowAuth(true)} toggle={<ThemeToggle theme={theme} setTheme={setTheme} style={{ position: 'static' }} />} />;
 
   return (
+    <>
+    {opening && <Splash />}
+    {welcome && <Welcome onDone={() => setWelcome(false)} />}
     <SessionProvider key={syncRev}>
       <main style={{ minHeight: '100dvh' }}>
         <Link to="/profile" className="theme-toggle profile-link" aria-label="Profile">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         </Link>
         <Routes>
-          <Route path="/" element={<Dashboard />} />
+          <Route path="/" element={<Today />} />
+          <Route path="/summary" element={<HealthSummary />} />
           <Route path="/browse" element={<Browse />} />
           <Route path="/sharing" element={<Sharing />} />
           <Route path="/substances" element={<Substances />} />
@@ -87,24 +96,28 @@ function AppShell({ theme, setTheme }) {
           <Route path="/biometrics" element={<Biometrics />} />
           <Route path="/health" element={<Biometrics key="health" defaultTab="health" />} />
           <Route path="/bodywork" element={<Body />} />
-          <Route path="/feet" element={<Feet />} />
-          <Route path="/hands" element={<Hands />} />
+          <Route path="/feet" element={<Reflexology key="foot" part="foot" />} />
+          <Route path="/hands" element={<Reflexology key="hand" part="hand" />} />
           <Route path="/abdomen" element={<Abdomen />} />
           <Route path="/meridians" element={<Meridians />} />
           <Route path="/symptom-finder" element={<SymptomFinder />} />
           <Route path="/sessions" element={<Sessions />} />
-          <Route path="/facemaxxing" element={<Facemaxxing />} />
+          <Route path="/looksmaxxing" element={<Maxxing key="looks" track="looks" />} />
+          <Route path="/lifemaxxing" element={<Maxxing key="life" track="life" />} />
+          <Route path="/face-scan" element={<Suspense fallback={null}><FaceScan /></Suspense>} />
+          <Route path="/facemaxxing" element={<Navigate to="/looksmaxxing" replace />} />
           <Route path="/routine" element={<Routine />} />
           <Route path="/supplements" element={<Supplements />} />
           <Route path="/lab-results" element={<LabResults />} />
           <Route path="/profile" element={<Profile themeToggle={<ThemeToggle theme={theme} setTheme={setTheme} style={{ position: 'static' }} />} />} />
-          <Route path="*" element={<Dashboard />} />
+          <Route path="*" element={<Today />} />
         </Routes>
         <Nav />
-        <WhatsNew />
+        {!welcome && <WhatsNew />}
         <WebMCP />
       </main>
     </SessionProvider>
+    </>
   );
 }
 

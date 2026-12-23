@@ -19,11 +19,12 @@ export default defineConfig({
         clientsClaim: true,
         cleanupOutdatedCaches: true,
         cacheId: 'dose',
+        globIgnores: ['**/vision_wasm*', '**/FaceScan*'], // fetched when someone opens the face scan
       },
       manifest: {
-        name: 'Machaon',
-        short_name: 'Machaon',
-        description: 'Supplement & symptom tracker',
+        name: 'Comfrey',
+        short_name: 'Comfrey',
+        description: 'Reflexology maps, small daily habits, and a log for your medications',
         theme_color: '#0074D9',
         background_color: '#fdfdfd',
         display: 'standalone',

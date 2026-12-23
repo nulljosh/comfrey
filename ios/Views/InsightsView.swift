@@ -109,16 +109,16 @@ struct InsightsView: View {
                     }
                     toleranceSection
                 }
-                .padding()
+                .padding(16)
             }
+            .background(Color.groupedBackground)
             .navigationTitle("Insights")
         }
     }
 
     private var insightCardsSection: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("Smart Insights")
-                .font(.headline)
+        VStack(alignment: .leading, spacing: 12) {
+            SectionTitle("Smart Insights")
             ForEach(smartInsights) { insight in
                 HStack(spacing: 10) {
                     Image(systemName: iconFor(insight.type))
@@ -133,10 +133,8 @@ struct InsightsView: View {
                     }
                     Spacer()
                 }
-                .padding(12)
-                .background(colorFor(insight.severity).opacity(0.07))
-                .overlay(RoundedRectangle(cornerRadius: 12).stroke(colorFor(insight.severity).opacity(0.2)))
-                .clipShape(RoundedRectangle(cornerRadius: 12))
+                .padding(16)
+                .summarySurface()
             }
         }
     }
@@ -166,17 +164,18 @@ struct InsightsView: View {
     }
 
     private func statCard(value: String, label: String) -> some View {
-        VStack(spacing: 4) {
-            Text(value)
-                .font(.title)
-                .fontWeight(.bold)
+        VStack(alignment: .leading, spacing: 8) {
             Text(label)
-                .font(.caption)
+                .font(.subheadline.weight(.semibold))
                 .foregroundStyle(.secondary)
+            Text(value)
+                .font(.system(.title, design: .rounded).weight(.semibold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
         }
-        .frame(maxWidth: .infinity)
-        .padding()
-        .glassCard()
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .summarySurface()
     }
 
     private var top5Section: some View {
@@ -211,7 +210,8 @@ struct InsightsView: View {
             }
         }
         .padding(16)
-        .glassCard()
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .summarySurface()
     }
 
     private var heatmapSection: some View {
@@ -237,7 +237,7 @@ struct InsightsView: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .glassCard()
+        .summarySurface()
     }
 
     private func heatmapColor(count: Int) -> Color {
@@ -283,6 +283,9 @@ struct InsightsView: View {
                 }
             }
         }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .summarySurface()
     }
 }
 

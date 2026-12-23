@@ -116,7 +116,7 @@ export default function Profile({ themeToggle }) {
       <ProCard pro={pro} />
       {pro.isPro && (
         <div className="card" style={{ marginBottom: 20, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
-          <span>You have Machaon Pro</span>
+          <span>You have Comfrey Pro</span>
           {pro.source === 'stripe' && <button className="btn-ghost" disabled={pro.busy} onClick={pro.manage}>Manage plan</button>}
         </div>
       )}

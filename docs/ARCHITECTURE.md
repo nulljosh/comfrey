@@ -116,12 +116,11 @@ Data syncs via `functions/api/sync.js` only for Pro users; free users stay local
 | `macos/Views/MacSymptomFinderView.swift` | Symptom search with grid layout and filtering, selected symptom shows reflex zones and acupuncture points that address it |
 | `macos/Views/SidebarView.swift` | NavigationSplitView sidebar with navigation links to all main views (dashboard, labs, bodywork, symptoms, settings), labeled with SF icons |
 | `macos/Views/ZoneDetailView.swift` | Reflexology zone detail card showing organ, body system, location, technique, duration, benefits list, log-session button |
-| `public/onboarding.js` | Shared first-run carousel UI component, vanilla JS with CSS animations, auto-detects signed-in state, customizable slides, fires onDone callback |
+| `src/components/Welcome.jsx` | First-run welcome for a new account, then the Pro offer with a free way past it |
 | `public/privacy.html` | Privacy policy page describing data collection (email, health logs), storage in Supabase with RLS, no advertising or selling |
 | `public/tos.html` | Terms of Service page with health disclaimer, data ownership rights, account security responsibility, abuse policy |
 | `scripts/check-auth-live.sh` | Validates Supabase anon key liveness by testing health endpoint and demo account auth, guards against review rejection via auth 500 errors |
 | `scripts/check-signin-config.sh` | Verifies Sign in with Apple/Google configuration in built app binaries (bundle ID, URL scheme, entitlements match Supabase config) |
-| `scripts/simplify.sh` | Ensures standard project folder structure (docs/, scripts/, src/, tests/, assets/) exists |
 | `functions/api/sync.js` (125L) | Cloudflare Worker: authenticated data sync endpoint for Pro users, rate-limited (10 req/min per token), token verified via timing-safe SHA-256 hash comparison against stored hash, accepts POST with dose log JSON, stores/retrieves from DOSE_KV namespace |
 | `supabase/migrations/20260527000000_dose_profiles.sql` | RLS-protected dose_profiles table, one row per user (references auth.users on delete cascade), stores custom profile data as jsonb (substances list, conditions, notes), auto-populated on user signup |
 | `src/index.css` | Full design system: the system font (SF Pro, Helvetica), flat, clrs.cc blue accent, CSS custom properties (--bg, --border, --accent, etc), light/dark mode variables |
@@ -136,7 +135,7 @@ Data syncs via `functions/api/sync.js` only for Pro users; free users stay local
 | `_lp.html` + `_lp.jsx` | Landing page entry point, includes demo tour and features callout |
 | `_lpframe.html` + `_lpshot.html` | Frame testing: renders landing at multiple widths (375px + 414px) and both themes side-by-side |
 | `deploy.sh` | Bash script: runs build, then deploys dist/ to Cloudflare Pages via wrangler |
-| `project.yml` | xcodegen config for iOS app (generates Machaon.xcodeproj), defines schemes, build settings, entitlements, team ID, signing |
+| `project.yml` | xcodegen config for iOS app (generates Healstack.xcodeproj), defines schemes, build settings, entitlements, team ID, signing |
 
 ## Data flow
 

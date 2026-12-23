@@ -3,7 +3,7 @@
 ## Setup
 
 ```
-git clone https://github.com/nulljosh/machaon.git
+git clone https://github.com/nulljosh/comfrey.git
 cd healstack
 npm install
 ```

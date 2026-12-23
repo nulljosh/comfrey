@@ -1,32 +1,25 @@
-<img src="icon.svg" width="80" height="80" alt="Machaon icon">
+<img src="icon.svg" width="80" height="80" alt="Comfrey icon">
 
-![version](https://img.shields.io/badge/version-v2.4.0-0074D9) [![tests](https://github.com/nulljosh/machaon/actions/workflows/test.yml/badge.svg)](https://github.com/nulljosh/machaon/actions/workflows/test.yml) [![App Store](https://img.shields.io/badge/App%20Store-iPhone-0074D9?logo=apple&logoColor=white)](https://apps.apple.com/app/id6785764864) ![license](https://img.shields.io/badge/license-Apache%202.0-0074D9)
+![version](https://img.shields.io/badge/version-v3.1.0-0074D9) [![tests](https://github.com/nulljosh/comfrey/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/nulljosh/comfrey/actions/workflows/test.yml) [![App Store](https://img.shields.io/badge/App%20Store-iPhone%20%26%20Mac-0074D9?logo=apple&logoColor=white)](https://apps.apple.com/app/id6785764864) ![license](https://img.shields.io/badge/license-Apache%202.0-0074D9)
 
-Track what you take, and what it does. Formerly Intake and Healstack. A dose log, a harm reduction library and a health dashboard. Your data is stored on your device, and the web and iPhone apps can sync it to your account.
+Small habits, maps of the points to press when something's sore, and a log for your medications.
 
-<p>
-<img src="screenshots/ios/home.png" width="200" alt="Home">
-<img src="screenshots/ios/library.png" width="200" alt="Library">
-<img src="screenshots/ios/insights.png" width="200" alt="Insights">
-<img src="screenshots/ios/body.png" width="200" alt="Body">
-</p>
+**[comfrey.jaybulb.com](https://comfrey.jaybulb.com)**
+
+<img src="screenshots/demo.gif" width="320" alt="A walk through Comfrey: habits, face scan, foot map and medications">
 
 ## Features
-- Log a dose in two taps, with an interaction check against what you're already on.
-- 200 substances with harm reduction notes, written by hand.
-- Tolerance, check-ins, biometrics and lab results, with anything out of range flagged.
-- Bodywork maps and a symptom finder, lab PDF import and CSV export on the web.
-- Web, iPhone and Mac apps, with an Apple Watch app in the source. The web app works offline.
+- Up to five looksmaxxing and five lifemaxxing habits, each marked with how good the evidence is.
+- A five-second face scan that says what to work on, never a score. It runs on your device.
+- Foot, hand, belly and acupuncture maps. Tap a zone to see how to press it.
+- A dose log with interaction checks across 200 substances.
+- Biometrics and lab results, with anything out of range flagged.
 
 ## Run
 ```bash
-npm install
-npm run dev   # dev server
-npm test      # tests
+npm install && npm run dev
 ```
 
-Native apps: `ios/`, `ios/watchos/` and `macos/`, each with an xcodegen `project.yml`. Docs: [whitepaper](docs/WHITEPAPER.md), [architecture](docs/ARCHITECTURE.md), [API](docs/API.md), [roadmap](roadmap.md), [brand](brand/BRAND.md).
-
-<img src="architecture.svg" width="600" alt="Architecture">
+[Architecture](docs/ARCHITECTURE.md) · [Whitepaper](docs/WHITEPAPER.md) · [API](docs/API.md) · [Brand](brand/BRAND.md) · [Roadmap](roadmap.md)
 
 Apache 2.0, 2026 Joshua Trommel.

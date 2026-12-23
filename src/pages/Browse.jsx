@@ -5,7 +5,7 @@ import { BROWSE } from '../data/browse';
 export default function Browse() {
   return (
     <main className="page summary">
-      <h1 className="sum-title">Browse</h1>
+      <h1 className="sum-title">More</h1>
       {BROWSE.map(({ title, cat, items }) => (
         <section key={title} className="sum-section">
           <div className="sum-head"><h2>{title}</h2></div>

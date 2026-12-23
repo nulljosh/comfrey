@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://machaon.jaybulb.com/sitemap.xml
+Sitemap: https://comfrey.jaybulb.com/sitemap.xml
