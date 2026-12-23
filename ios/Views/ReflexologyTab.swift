@@ -5,7 +5,8 @@ struct ReflexologyTab: View {
     @State private var selectedZone: ReflexZone?
 
     var body: some View {
-        NavigationStack {
+        // Pushed from Body, which owns the navigation stack.
+        Group {
             ScrollView {
                 VStack(spacing: 16) {
                     Picker("Area", selection: $selectedArea) {

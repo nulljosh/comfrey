@@ -5,7 +5,8 @@ struct AbdomenView: View {
     @State private var selected: AbdomenZone?
 
     var body: some View {
-        NavigationStack {
+        // Pushed from Body, which owns the navigation stack.
+        Group {
             ScrollView {
                 VStack(spacing: 16) {
                     abdomenGrid

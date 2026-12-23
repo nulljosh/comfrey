@@ -6,7 +6,8 @@ struct MeridianListView: View {
     @Environment(BodyworkSessionStore.self) private var store
 
     var body: some View {
-        NavigationStack {
+        // Pushed from Body, which owns the navigation stack.
+        Group {
             List {
                 ForEach(meridians) { m in
                     Section {
