@@ -9,7 +9,7 @@
   - Screenshots (not yet read): `notes/attachments/2026-11-23/22930-1.png`
 
 ## Ingested 2026-12-17
-- [ ] (Note "Machaeon") Add health age.
+- [x] (Note "Machaeon") Add health age.
 
 ## Next, 2026-12-23
 - [ ] Mac app: bring over Comfrey 3.1 (name, icon, looksmaxxing and lifemaxxing, face scan, welcome), then submit it with the web already live. Same for iPhone.

@@ -48,7 +48,7 @@ export default function Biometrics({ defaultTab = 'biometrics' }) {
 
   return (
     <div className="page" style={{ maxWidth: 600 }}>
-      <h1 className="page-title">Body</h1>
+      <h1 className="page-title">Biometrics</h1>
 
       <div className="filter-row" style={{ marginBottom: 16 }}>
         <button onClick={() => setTab('biometrics')} className={`filter-pill${tab === 'biometrics' ? ' active' : ''}`}>Biometrics</button>

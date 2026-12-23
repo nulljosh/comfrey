@@ -4,6 +4,7 @@ struct HealthGradeView: View {
     @Bindable var dataStore: DataStore
     var healthKitService: HealthKitService
     @State private var result: HealthScoreResult = .empty
+    @AppStorage("dose.birthYear") private var birthYear = 0
 
     private func recompute() {
         result = HealthScoringService.computeFullScore(dataStore: dataStore, healthKit: healthKitService)
@@ -13,6 +14,7 @@ struct HealthGradeView: View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 24) {
                 scoreHero
+                healthAgeSection
                 if !result.anomalies.isEmpty {
                     anomalySection
                 }
@@ -58,6 +60,53 @@ struct HealthGradeView: View {
             }
         }
         .frame(maxWidth: .infinity)
+    }
+
+    // MARK: - Health Age
+
+    private var healthAgeSection: some View {
+        let currentYear = Calendar(identifier: .gregorian).component(.year, from: Date())
+        let healthAge = birthYear == 0
+            ? nil
+            : HealthScoringService.healthAge(age: currentYear - birthYear, breakdown: result.breakdown)
+
+        return VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Text("Health age")
+                    .font(.headline)
+                Spacer()
+                Text(healthAge.map { "\($0)" } ?? "--")
+                    .font(.title2.weight(.semibold))
+            }
+
+            HStack {
+                Text("Birth year")
+                    .font(.subheadline)
+                Spacer()
+                Picker("Birth year", selection: $birthYear) {
+                    Text("Not set").tag(0)
+                    ForEach(Array(((currentYear - 100)...(currentYear - 18)).reversed()), id: \.self) { year in
+                        Text(String(year)).tag(year)
+                    }
+                }
+                .labelsHidden()
+                .pickerStyle(.menu)
+            }
+
+            if birthYear == 0 {
+                Text("Set your birth year to see your health age")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            } else if healthAge == nil {
+                Text("Log at least 3 of today's metrics to see your health age")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+
+            Text("A rough estimate from today's score, not medical advice.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
     }
 
     // MARK: - Anomaly Alerts

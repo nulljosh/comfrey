@@ -143,6 +143,21 @@ final class HealthScoringServiceTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(breakdown.total, 70, "All-optimal-ish data should score well")
     }
 
+    func testHealthAgeFollowsScore() {
+        // 3 of 5 metrics, all optimal: missing ones must not add years
+        let good = HealthScoringService.scoreBreakdown(metrics: ["sleepHours": 8, "steps": 10000, "heartRate": 70])
+        XCTAssertEqual(HealthScoringService.healthAge(age: 40, breakdown: good), 31) // round((72 - 100) / 3) = -9
+        XCTAssertEqual(HealthScoringService.healthAge(age: 20, breakdown: good), 18, "Never below 18")
+
+        let poor = HealthScoringService.scoreBreakdown(metrics: ["sleepHours": 3, "steps": 0, "heartRate": 100])
+        XCTAssertEqual(HealthScoringService.healthAge(age: 40, breakdown: poor), 50, "Capped at 10 years older")
+    }
+
+    func testHealthAgeNeedsEnoughData() {
+        let sparse = HealthScoringService.scoreBreakdown(metrics: ["sleepHours": 8, "steps": 10000])
+        XCTAssertNil(HealthScoringService.healthAge(age: 40, breakdown: sparse))
+    }
+
     func testFlattenTodayMergesAllSources() {
         let bio = BiometricEntry(weight: 175, heartRate: 72, sleepHours: 7.0, steps: 5000)
         let health = HealthEntry(mood: 4, energy: 4, sleepHours: 7.5, notes: "")
