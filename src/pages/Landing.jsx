@@ -2,6 +2,7 @@ import { useState } from 'react';
 import HabitCard from '../components/HabitCard';
 import BodyMap from '../components/BodyMap';
 import ZoneDetail from '../components/ZoneDetail';
+import FooterFlowers from '../components/FooterFlowers';
 import { TRACKS } from '../data/maxxing';
 import { FOOT } from '../data/bodyShapes';
 import { footZones } from '../data/reflexology';
@@ -17,6 +18,11 @@ const SPECS = [
   ['Price', 'Free. Pro adds patterns and lab charts'],
   ['Runs on', 'Any browser. iPhone, iPad and Mac from the App Store'],
   ['Source', 'Open, under Apache 2.0'],
+];
+const LINKS = [
+  ['Use it', [['Try it here', '#press'], ['App Store', APP_STORE], ['Specs', '#specs']]],
+  ['Project', [['Source', REPO], ['Brand kit', '/brand/'], ['More apps', 'https://jaybulb.com']]],
+  ['Help', [['Email', 'mailto:info@jaybulb.com'], ['Privacy', '/privacy'], ['Terms', '/tos']]],
 ];
 
 // Joshua Tree's page plan: a full-screen scene with the real thing in it, then one headline and one big picture at a time.
@@ -81,10 +87,15 @@ export default function Landing({ onGetStarted, toggle }) {
       </main>
 
       <footer className="lp-foot">
-        <h2>Named after a weed.</h2>
-        <p>Comfrey grows in ditches and gardens. People wrapped it around sprains for centuries and called it knitbone. Please don&rsquo;t eat it, though. It&rsquo;s hard on the liver.</p>
-        <nav aria-label="Footer"><a href="/privacy">Privacy</a><a href="/tos">Terms</a><a href="/brand/">Brand</a><a href={REPO}>GitHub</a><a href="mailto:info@jaybulb.com">Email</a><a href="https://jaybulb.com">More apps</a></nav>
-        <small>&copy; 2026 Joshua Trommel{typeof __APP_VERSION__ !== 'undefined' ? ` · v${__APP_VERSION__}` : ''}</small>
+        <section className="lp-story" aria-label="About Comfrey">
+          <img src="/icon.svg" alt="" width="72" height="72" loading="lazy" />
+          <div><h2>Named after a weed.</h2><p>Comfrey grows in ditches and gardens. People wrapped it around sprains for centuries and called it knitbone. Please don&rsquo;t eat it, though. It&rsquo;s hard on the liver.</p></div>
+        </section>
+        <nav className="lp-dir" aria-label="Footer">
+          {LINKS.map(([title, links]) => <div key={title}><h3>{title}</h3><ul>{links.map(([name, href]) => <li key={name}><a href={href}>{name}</a></li>)}</ul></div>)}
+        </nav>
+        <p className="lp-meta"><span>Comfrey{typeof __APP_VERSION__ !== 'undefined' ? ` v${__APP_VERSION__}` : ''} &middot; Apache License 2.0</span> <span>&copy; 2026 Joshua Trommel</span> <span>Made in Vancouver, BC</span></p>
+        <FooterFlowers />
       </footer>
     </div>
   );

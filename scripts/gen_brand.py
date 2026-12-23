@@ -55,8 +55,15 @@ def meadow():
             f'<rect width="1600" height="760" fill="url(#air)"/>' + "".join(f'<path d="{d}" fill="{c}"/>' for d, c in hills) + front + "</svg>\n")
 
 
+
+def row():
+    """Comfrey in a line, for the dotted picture that closes the landing page (src/components/FooterFlowers.jsx)."""
+    stems = "".join(f'<g transform="translate({x} {y}) scale({k})">{SPRIG}</g>' for x, y, k in ((40, 150, .36), (330, 60, .45), (690, 0, .51), (1110, 80, .43), (1420, 170, .34)))
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="500" viewBox="0 0 1800 500"><defs>{DEFS}</defs>{stems}</svg>\n'
+
+
 for path, body in {"icon.svg": icon(True), "favicon.svg": icon(True), "brand/icon-tile.svg": icon(False), "brand/mark.svg": mark(), "public/icon.svg": icon(True),
-                   "public/favicon.svg": icon(True), "public/brand/icon.svg": icon(True), "public/brand/mark.svg": mark(), "public/brand-mark.svg": mark(), "public/meadow.svg": meadow()}.items():
+                   "public/favicon.svg": icon(True), "public/brand/icon.svg": icon(True), "public/brand/mark.svg": mark(), "public/brand-mark.svg": mark(), "public/meadow.svg": meadow(), "public/footer.svg": row()}.items():
     with open(os.path.join(ROOT, path), "w") as f:
         f.write(body)
 print("drawn")
