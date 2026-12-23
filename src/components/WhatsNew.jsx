@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-const VERSION = '2.4.0';
+const VERSION = '3.0.0';
 const KEY = 'dose_whats_new_seen';
 
 export default function WhatsNew() {
@@ -12,9 +12,10 @@ export default function WhatsNew() {
       <div className="modal-content" onClick={e => e.stopPropagation()} style={{ maxWidth: 380 }}>
         <h2 style={{ marginBottom: 12 }}>What's New in v{VERSION}</h2>
         <ul style={{ paddingLeft: 18, lineHeight: 1.7, marginBottom: 20 }}>
-          <li>New Summary with pinned metrics you choose</li>
-          <li>Browse: every tool in one list</li>
-          <li>Sharing: send, print or export a summary</li>
+          <li>Machaon is now Comfrey. Your account and data are the same</li>
+          <li>Looksmaxxing and Lifemaxxing: pick up to five habits in each</li>
+          <li>New foot and hand maps</li>
+          <li>Medications, labs and vitals moved to More</li>
         </ul>
         <button className="btn-primary" onClick={dismiss} style={{ width: '100%' }}>Got it</button>
       </div>

@@ -1,6 +1,10 @@
 @import url("https://jaybulb.com/tokens.css");
-/* Machaon: system font (SF Pro), flat, clrs.cc blue accent */
-:root{--bulb:var(--clay);--bulb-deep:var(--clay-deep);--accent:var(--clay);--accent-dot:var(--clay);--bg-secondary:var(--bg2);--bg-tertiary:var(--color-code-bg);--text-primary:var(--text);--text-secondary:#555555;--text-tertiary:var(--text3);--border-muted:var(--border2);--link:#a33d19;--accent-muted:color-mix(in srgb,var(--clay) 12%,transparent);--accent-border:color-mix(in srgb,var(--clay) 30%,transparent);--modal-bg:var(--bg);--glass-bg:var(--bg);--spring:cubic-bezier(0.34,1.56,0.64,1);--font:var(--font-body);--font-heading:var(--font-body);
+@font-face { font-family: "Comfrey Sans"; src: url("/fonts/ComfreySans-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Comfrey Sans"; src: url("/fonts/ComfreySans-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Comfrey Sans"; src: url("/fonts/ComfreySans-Semibold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Comfrey Sans"; src: url("/fonts/ComfreySans-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+/* Comfrey: system font (SF Pro), flat, clrs.cc blue accent */
+:root{--bulb:var(--clay);--bulb-deep:var(--clay-deep);--accent:var(--clay);--accent-dot:var(--clay);--bg-secondary:var(--bg2);--bg-tertiary:var(--color-code-bg);--text-primary:var(--text);--text-secondary:#555555;--text-tertiary:var(--text3);--border-muted:var(--border2);--link:#a33d19;--accent-muted:color-mix(in srgb,var(--clay) 12%,transparent);--accent-border:color-mix(in srgb,var(--clay) 30%,transparent);--modal-bg:var(--bg);--glass-bg:var(--bg);--spring:cubic-bezier(0.34,1.56,0.64,1);--font:"Comfrey Sans",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;--font-heading:var(--font);
   --danger: #dc2626;
   --danger-muted: rgba(220, 38, 38, 0.08);
   --danger-border: rgba(220, 38, 38, 0.18);
@@ -1648,7 +1652,7 @@ body:has(.summary) { background: #f2f2f7; }
 .sum-when { font-size: 13px; }
 .sum-chevron { flex: none; opacity: .6; }
 .sum-main { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-top: 20px; }
-.sum-value { font: 600 32px/36px ui-rounded, "SF Pro Rounded", var(--font); letter-spacing: -0.01em; }
+.sum-value { font: 600 32px/36px var(--font); letter-spacing: -0.01em; }
 .sum-value small { margin-left: 4px; font-size: 17px; font-weight: 600; color: var(--sum-sub); }
 .sum-text { margin-top: 8px; font-size: 17px; line-height: 24px; }
 .sum-main + .sum-text { font-size: 15px; line-height: 20px; color: var(--sum-sub); }
@@ -1695,7 +1699,7 @@ body:has(.summary) { background: #f2f2f7; }
 :root { --clay: #0074D9; --clay-deep: #005fb3; --link: #0066c0; }
 :root[data-theme="dark"] { --clay: #4da3ec; --clay-deep: #4da3ec; --link: #4da3ec; --accent: #4da3ec; }
 
-:root { --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif; --font-heading: var(--font); }
+:root { --font-heading: var(--font); }
 
 /* --- Looksmaxxing and Lifemaxxing --- */
 .cat-looks { color: #c2185b; } .cat-life { color: #b83200; }
@@ -1739,3 +1743,23 @@ body:has(.summary) { background: #f2f2f7; }
 .mx-fine { color: var(--text-secondary); font-size: 13px; text-align: center; }
 .body-row { min-height: 64px; } .body-row small { display: block; color: var(--sum-sub); font-size: 15px; line-height: 20px; }
 .browse-row span.body-when { font-size: 15px; }
+
+/* --- Reflexology --- */
+.seg { display: flex; gap: 4px; margin-bottom: 16px; padding: 4px; border-radius: 24px; background: var(--sum-line); }
+.seg a { flex: 1; display: grid; place-items: center; min-height: 44px; border-radius: 22px; color: inherit; font-size: 15px; font-weight: 600; text-decoration: none; }
+.seg a.active { background: var(--sum-card); }
+.body-map { display: block; width: 100%; height: auto; max-width: 400px; margin: 0 auto; user-select: none; }
+.bm-skin { fill: #ececf1; stroke: #d1d1d8; stroke-width: 1.5; } [data-theme="dark"] .bm-skin { fill: #2c2c2e; stroke: #48484a; }
+.bm-zone { fill-opacity: .38; cursor: pointer; transition: fill-opacity .2s ease; }
+.bm-zone:hover { fill-opacity: .6; } .bm-zone.on { fill-opacity: 1; }
+.bm-zone:focus-visible { outline: none; stroke: var(--link); stroke-width: 3; }
+.bm-name { cursor: pointer; } .bm-name line { stroke: var(--sum-sub); stroke-width: .8; }
+.bm-name text { font: 600 8px var(--font); fill: var(--text-primary); }
+.bm-hint { margin-top: 12px; color: var(--sum-sub); font-size: 15px; text-align: center; }
+.bm-detail { margin-top: 12px; scroll-margin-bottom: 120px; }
+.zone-card h2 { display: flex; align-items: center; gap: 10px; font-size: 22px; line-height: 28px; } .zone-card h2 i { width: 14px; height: 14px; border-radius: 50%; }
+.zone-card dl div { margin-top: 12px; } .zone-card dt { color: var(--sum-sub); font-size: 15px; line-height: 20px; } .zone-card dd { font-size: 17px; line-height: 24px; }
+.zone-warn { margin-top: 12px; padding: 12px 16px; border-radius: 12px; background: var(--warning-muted); font-size: 15px; line-height: 20px; }
+.zone-card .sum-log:disabled { background: var(--sum-line); color: var(--sum-sub); }
+.body-hero { display: flex !important; align-items: center; gap: 8px; margin-bottom: 12px; } .body-hero svg { width: 72px; margin: 0; flex: none; }
+.body-hero h2 { font-size: 22px; line-height: 28px; } .body-hero p { margin-top: 4px; color: var(--sum-sub); font-size: 15px; line-height: 20px; }

@@ -2,8 +2,8 @@
 export default function ProCard({ pro }) {
   if (pro.loading || pro.isPro) return null;
   return (
-    <section className="card" style={{ marginBottom: 28 }} aria-label="Machaon Pro">
-      <div style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: 6 }}>See your patterns with Machaon Pro</div>
+    <section className="card" style={{ marginBottom: 28 }} aria-label="Comfrey Pro">
+      <div style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: 6 }}>See your patterns with Comfrey Pro</div>
       <p style={{ color: 'var(--text-secondary)', margin: '0 0 16px' }}>
         When you log, what you take most, and a chart for every lab marker.
         Logging, the interaction checker, tolerance and flagged results stay free.

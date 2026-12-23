@@ -14,8 +14,7 @@ import SubstanceDetail from './pages/SubstanceDetail';
 import Insights from './pages/Insights';
 import Biometrics from './pages/Biometrics';
 import Body from './pages/Body';
-import Feet from './pages/Feet';
-import Hands from './pages/Hands';
+import Reflexology from './pages/Reflexology';
 import Abdomen from './pages/Abdomen';
 import Meridians from './pages/Meridians';
 import SymptomFinder from './pages/SymptomFinder';
@@ -89,8 +88,8 @@ function AppShell({ theme, setTheme }) {
           <Route path="/biometrics" element={<Biometrics />} />
           <Route path="/health" element={<Biometrics key="health" defaultTab="health" />} />
           <Route path="/bodywork" element={<Body />} />
-          <Route path="/feet" element={<Feet />} />
-          <Route path="/hands" element={<Hands />} />
+          <Route path="/feet" element={<Reflexology key="foot" part="foot" />} />
+          <Route path="/hands" element={<Reflexology key="hand" part="hand" />} />
           <Route path="/abdomen" element={<Abdomen />} />
           <Route path="/meridians" element={<Meridians />} />
           <Route path="/symptom-finder" element={<SymptomFinder />} />

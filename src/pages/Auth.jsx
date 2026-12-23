@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { spark } from '../lib/spark';
 import './landing.css';
-import './auth.css';
 
 export default function Auth() {
   const [tab, setTab] = useState('login');
@@ -38,14 +37,11 @@ export default function Auth() {
 
   const switchTo = (t) => { setTab(t); setError(''); setMessage(''); };
 
-  // Dressed like the landing (landing.css, .hl scope): the halftone band beside the form, thin caps, square controls.
   return (
-    <div className="hl auth">
-      <div className="art auth-art" style={{ '--img': 'url(/art/ricci.png)' }} aria-hidden="true" />
+    <div className="lp auth">
       <div className="auth-panel">
-        <a className="nav-brand" href="/"><img src="/icon.svg" alt="" width="28" height="28" /><span>Machaon</span></a>
-        <p className="label">{tab === 'register' ? 'Start your log' : tab === 'reset' ? 'Reset your password' : 'Welcome back'}</p>
-        <h1>{tab === 'register' ? 'Register' : tab === 'reset' ? 'Reset' : 'Sign in'}</h1>
+        <a className="lp-logo" href="/"><img src="/icon.svg" alt="" width="28" height="28" /><span>Comfrey</span></a>
+        <h1>{tab === 'register' ? 'Create your account' : tab === 'reset' ? 'Reset your password' : 'Welcome back'}</h1>
 
         {tab !== 'reset' && (
           <div className="auth-tabs" role="tablist">
@@ -72,7 +68,7 @@ export default function Auth() {
           )}
           {error && <p className="auth-error" role="alert">{error}</p>}
           {message && <p className="auth-ok" role="status">{message}</p>}
-          <button type="submit" className="btn btn-solid auth-submit" disabled={loading}>
+          <button type="submit" className="lp-btn auth-submit" disabled={loading}>
             {loading ? 'One moment' : tab === 'login' ? 'Sign in' : tab === 'register' ? 'Create account' : 'Send reset email'}
           </button>
         </form>

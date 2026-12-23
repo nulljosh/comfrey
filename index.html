@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffffff" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="description" content="Personal substance tracker and educational wiki. Log doses, browse harm reduction info, and track patterns over time." />
+  <meta name="description" content="Reflexology maps, looksmaxxing and lifemaxxing habits, and a log for your medications. Free on the web." />
   <script>
     // ponytail: App.jsx sets data-theme on mount, which is one frame too late, so the sticky
     // landing nav paints white on a dark-mode device. Same key and fallback as App.jsx.
@@ -16,21 +16,21 @@
         (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'));
     } catch (e) {}
   </script>
-  <title>Machaon</title>
+  <title>Comfrey</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Machaon">
-    <meta property="og:title" content="Machaon">
-    <meta property="og:description" content="Personal substance tracker and educational wiki. Log doses, browse harm reduction info, and track patterns over time.">
+    <meta property="og:site_name" content="Comfrey">
+    <meta property="og:title" content="Comfrey">
+    <meta property="og:description" content="Reflexology maps, looksmaxxing and lifemaxxing habits, and a log for your medications. Free on the web.">
     <meta property="og:url" content="https://machaon.jaybulb.com/">
     <meta property="og:image" content="https://machaon.jaybulb.com/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Machaon">
-    <meta name="twitter:description" content="Personal substance tracker and educational wiki. Log doses, browse harm reduction info, and track patterns over time.">
+    <meta name="twitter:title" content="Comfrey">
+    <meta name="twitter:description" content="Reflexology maps, looksmaxxing and lifemaxxing habits, and a log for your medications. Free on the web.">
     <meta name="twitter:image" content="https://machaon.jaybulb.com/og.png">
     <link rel="canonical" href="https://machaon.jaybulb.com/">
   </head>
@@ -44,15 +44,9 @@
         key: "healstack",
         finishLabel: "Get started",
         slides: [
-                { title: "Track what you take",
-                  body: "Log supplements and medications with the dose and timing you actually follow, not an idealised version.",
-                  art: "<svg width=\"120\" height=\"120\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10.5 20.5a5 5 0 0 1-7-7l6-6a5 5 0 0 1 7 7zM8 8l8 8\"/></svg>" },
-                { title: "Tick it off daily",
-                  body: "A single daily list keeps the routine honest, and the streak shows where it slipped.",
-                  art: "<svg width=\"120\" height=\"120\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg>" },
-                { title: "See what is working",
-                  body: "Stack your notes and symptoms against the schedule to find out which additions earned their place.",
-                  art: "<svg width=\"120\" height=\"120\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19 5.6a5 5 0 0 0-7 0l-.9.9-1-.9A5 5 0 0 0 3 12.7l8 8 8-8a5 5 0 0 0 0-7z\"/></svg>" }
+                { title: "Pick a few habits", body: "Three to start. Tick them off when you do them. A missed day is just a missed day.", art: "<svg width=\"120\" height=\"120\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg>" },
+                { title: "Find the point", body: "Tap a zone on the foot or the hand to see where and how to press.", art: "<svg width=\"120\" height=\"120\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><circle cx=\"12\" cy=\"12\" r=\"2.5\"/></svg>" },
+                { title: "Keep your health in one place", body: "Medications, lab results and vitals are under More when you want them.", art: "<svg width=\"120\" height=\"120\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19 5.6a5 5 0 0 0-7 0l-.9.9-1-.9A5 5 0 0 0 3 12.7l8 8 8-8a5 5 0 0 0 0-7z\"/></svg>" }
         ]
     });
 </script>

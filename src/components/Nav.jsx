@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 const icon = d => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{d}</svg>
@@ -9,17 +9,23 @@ const links = [
   { to: '/browse', label: 'More', icon: icon(<><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></>) },
 ];
 
+// Inner pages light up the tab they live under.
+const BODY = ['/body', '/bodywork', '/feet', '/hands', '/abdomen', '/meridians', '/symptom-finder', '/sessions'];
+const TODAY = ['/', '/looksmaxxing', '/lifemaxxing'];
+const tabFor = (path) => (TODAY.includes(path) ? '/' : BODY.includes(path) ? '/body' : '/browse');
+
 export default function Nav() {
+  const tab = tabFor(useLocation().pathname);
   return (
     <nav className="nav" aria-label="Main">
       {['nav-mobile', 'nav-desktop'].map(cls => (
         <div key={cls} className={cls}>
           {links.map(link => (
-            <NavLink key={link.to} to={link.to} end={link.to === '/'} className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
+            <Link key={link.to} to={link.to} aria-current={tab === link.to ? 'page' : undefined} className={`nav-link${tab === link.to ? ' active' : ''}`}>
               {link.icon}
               <span className="nav-label">{link.label}</span>
               <span className="nav-dot" />
-            </NavLink>
+            </Link>
           ))}
         </div>
       ))}

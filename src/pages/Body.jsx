@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom';
+import BodyMap from '../components/BodyMap';
+import { FOOT, HAND } from '../data/bodyShapes';
 import CatIcon from '../components/CatIcon';
 import SummaryCard, { ShowAll } from '../components/SummaryCard';
 import { useSessions } from '../context/SessionContext';
 import { shortDate } from '../utils/date';
 
 const MAPS = [
-  ['Feet', 'Reflexology zones', '/feet'],
-  ['Hands', 'Reflexology zones', '/hands'],
   ['Belly', 'Where organ pain shows up', '/abdomen'],
   ['Acupuncture', 'Points along each meridian', '/meridians'],
 ];
@@ -17,10 +17,14 @@ export default function Body() {
     <main className="page summary">
       <h1 className="sum-title">Body</h1>
       <section className="sum-section">
+        <Link to="/feet" className="sum-card body-hero">
+          <BodyMap shape={FOOT} zones={[]} label="" /><BodyMap shape={HAND} zones={[]} label="" />
+          <div><h2>Reflexology</h2><p>Find a point on your foot or hand, and learn how to press it.</p></div>
+        </Link>
         <SummaryCard cat="body" label="What hurts?" to="/symptom-finder"><p className="sum-text">Pick a symptom and see which points to press.</p></SummaryCard>
       </section>
       <section className="sum-section">
-        <div className="sum-head"><h2>Maps</h2></div>
+        <div className="sum-head"><h2>More maps</h2></div>
         <div className="sum-list">
           {MAPS.map(([name, about, to]) => (
             <Link key={to} to={to} className="browse-row body-row"><CatIcon cat="body" size={22} /><div>{name}<small>{about}</small></div><span aria-hidden="true">&rsaquo;</span></Link>
