@@ -6,11 +6,12 @@ struct BodyView: View {
     @State private var selectedTab = 0
 
     var body: some View {
-        NavigationStack {
+        // Pushed from Summary or Body, which own the navigation stack.
+        Group {
             VStack(spacing: 0) {
                 Picker("Section", selection: $selectedTab) {
                     Text("Biometrics").tag(0)
-                    Text("Health").tag(1)
+                    Text("Check-In").tag(1)
                     Text("Grade").tag(2)
                 }
                 .pickerStyle(.segmented)
@@ -24,7 +25,7 @@ struct BodyView: View {
                     HealthGradeView(dataStore: dataStore, healthKitService: healthKitService)
                 }
             }
-            .navigationTitle("Body")
+            .navigationTitle("Health & Metrics")
             .alert("Save Error", isPresented: .init(
                 get: { dataStore.lastError != nil },
                 set: { if !$0 { dataStore.lastError = nil } }

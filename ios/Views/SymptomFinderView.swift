@@ -28,7 +28,8 @@ struct SymptomFinderView: View {
     }
 
     var body: some View {
-        NavigationStack {
+        // Pushed from Body, which owns the navigation stack.
+        Group {
             ScrollView {
                 VStack(spacing: 16) {
                     HStack(spacing: 10) {
@@ -135,7 +136,7 @@ struct SymptomFinderView: View {
                 }
                 .padding(.vertical)
             }
-            .navigationTitle(placeholders[placeholderIndex])
+            .navigationTitle("Symptom Finder")
             .onChange(of: query) { selected = nil }
             .task {
                 while !Task.isCancelled {
