@@ -135,7 +135,7 @@ export default function Landing({ onGetStarted, toggle }) {
               <button className="btn btn-solid" onClick={onGetStarted}>Start tracking</button>
               <a className="btn btn-ghost" href="#features">See what it does</a>
             </div>
-            <p className="fine">Free on the web. iPhone and iPad on the App Store.</p>
+            <p className="fine">Free on the web. iPhone, iPad and Mac on the App Store.</p>
           </div>
         </section>
 
@@ -177,7 +177,7 @@ export default function Landing({ onGetStarted, toggle }) {
               </article>
               <article className="prod reveal">
                 <div className="art prod-art" style={{ '--img': 'url(/art/hygieia.png)' }} aria-hidden="true" />
-                <p className="label">iOS 17 and up</p><h3>iPhone and iPad</h3><p>A native app with Health, widgets and Face ID.</p>
+                <p className="label">Apple devices</p><h3>iPhone, iPad and Mac</h3><p>A native app with widgets, on the App Store.</p>
                 <a href={APP_STORE}>App Store &rarr;</a>
               </article>
               <article className="prod reveal">
