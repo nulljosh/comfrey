@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import HabitCard from '../components/HabitCard';
+import SummaryCard from '../components/SummaryCard';
 import { useMaxxing } from '../hooks/useMaxxing';
 import { TRACKS, EVIDENCE, MAX_PLAN, areasOf } from '../data/maxxing';
 
@@ -13,7 +14,9 @@ export default function Maxxing({ track }) {
     <main className="page summary">
       <h1 className="sum-title mx-title">{title}</h1>
       <p className="mx-intro">{intro}</p>
-      <section className="sum-section"><HabitCard track={track} m={m} /></section>
+      <section className="sum-section"><HabitCard track={track} m={m} />
+        {track === 'looks' && <SummaryCard cat="looks" label="Face scan" to="/face-scan"><p className="sum-text">Five seconds, then what to work on.</p></SummaryCard>}
+      </section>
 
       <section className="sum-section">
         <div className="sum-head"><h2>Habits</h2><span className="mx-count">{m.plan.length} of {MAX_PLAN} picked</span></div>

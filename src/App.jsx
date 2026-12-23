@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { HashRouter, Routes, Route, Link, Navigate } from 'react-router-dom';
 import { SessionProvider } from './context/SessionContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
@@ -28,7 +28,10 @@ import Browse from './pages/Browse';
 import Sharing from './pages/Sharing';
 import Splash from './components/Splash';
 import WhatsNew from './components/WhatsNew';
+import Welcome, { isNew } from './components/Welcome';
 import { WebMCP } from './lib/webmcp';
+
+const FaceScan = lazy(() => import('./pages/FaceScan')); // the face model is big, so only this page loads it
 
 function ThemeToggle({ theme, setTheme, style }) {
   return (
@@ -56,6 +59,8 @@ function AppShell({ theme, setTheme }) {
   // Pull the account's log from the phone on sign-in and on coming back to the tab; push it when the tab is hidden.
   // A new arrival bumps syncRev, which remounts the pages so they re-read localStorage.
   const [syncRev, setSyncRev] = useState(0);
+  const [opening] = useState(() => !!localStorage.getItem('spark.session')); // already signed in: the splash opens the app
+  const [welcome, setWelcome] = useState(isNew);
   useEffect(() => {
     if (!user) return;
     const pull = () => syncNow().then(changed => changed && setSyncRev(r => r + 1)).catch(() => {});
@@ -70,6 +75,9 @@ function AppShell({ theme, setTheme }) {
   if (!user) return showAuth ? <><Auth /><Splash /></> : <Landing onGetStarted={() => setShowAuth(true)} toggle={<ThemeToggle theme={theme} setTheme={setTheme} style={{ position: 'static' }} />} />;
 
   return (
+    <>
+    {opening && <Splash />}
+    {welcome && <Welcome onDone={() => setWelcome(false)} />}
     <SessionProvider key={syncRev}>
       <main style={{ minHeight: '100dvh' }}>
         <Link to="/profile" className="theme-toggle profile-link" aria-label="Profile">
@@ -96,6 +104,7 @@ function AppShell({ theme, setTheme }) {
           <Route path="/sessions" element={<Sessions />} />
           <Route path="/looksmaxxing" element={<Maxxing key="looks" track="looks" />} />
           <Route path="/lifemaxxing" element={<Maxxing key="life" track="life" />} />
+          <Route path="/face-scan" element={<Suspense fallback={null}><FaceScan /></Suspense>} />
           <Route path="/facemaxxing" element={<Navigate to="/looksmaxxing" replace />} />
           <Route path="/routine" element={<Routine />} />
           <Route path="/supplements" element={<Supplements />} />
@@ -104,10 +113,11 @@ function AppShell({ theme, setTheme }) {
           <Route path="*" element={<Today />} />
         </Routes>
         <Nav />
-        <WhatsNew />
+        {!welcome && <WhatsNew />}
         <WebMCP />
       </main>
     </SessionProvider>
+    </>
   );
 }
 

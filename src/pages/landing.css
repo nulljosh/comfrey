@@ -11,8 +11,11 @@
 .lp-bar nav a:hover { text-decoration: underline; }
 .lp-bar .theme-toggle { border: 0; background: none; box-shadow: none; }
 .lp-open { flex: none; white-space: nowrap; min-height: 32px; padding: 0 16px; border: 0; border-radius: 16px; background: #0066c0; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }
-.lp-hero { display: grid; grid-template-columns: 1.1fr minmax(320px, 400px); align-items: center; gap: 48px; min-height: calc(100svh - 48px); padding: 48px max(24px, calc((100vw - 1200px) / 2)) 96px; background: #379a63 url(/meadow.svg) center bottom / cover; }
-.lp-copy { align-self: start; padding-top: clamp(16px, 9vh, 96px); color: #fff; text-shadow: 0 1px 24px rgba(10, 30, 80, .45); }
+.lp-hero { display: grid; grid-template-columns: 1.1fr minmax(320px, 400px); align-items: center; gap: 48px; min-height: calc(100svh - 48px); padding: 48px max(24px, calc((100vw - 1200px) / 2)) 96px; position: relative; overflow: clip; background: linear-gradient(#1c5fc4, #ffd9e4 76%); }
+.lp-scene { position: absolute; inset: 0; } .lp-scene i { position: absolute; inset: 0; background-position: center bottom; background-size: cover; }
+.lp-far { background-image: url(/meadow-far.svg); --y: 42vh; } .lp-mid-hill { background-image: url(/meadow-mid.svg); --y: 28vh; } .lp-near { background-image: url(/meadow-near.svg); --y: 14vh; } .lp-front { background-image: url(/meadow-front.svg); --y: 0vh; }
+.lp-live { position: relative; }
+.lp-copy { position: relative; --y: 20vh; align-self: start; padding-top: clamp(16px, 9vh, 96px); color: #fff; text-shadow: 0 1px 24px rgba(10, 30, 80, .45); }
 .lp h1 { color: #fff; font-size: clamp(44px, 6.4vw, 92px); } .lp h1 em { display: block; color: #ffd0de; font-style: normal; }
 .lp-copy p { max-width: 24em; margin: 20px 0 28px; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.45; font-weight: 500; }
 .lp-cta { display: flex; flex-wrap: wrap; gap: 12px; } .lp-mid { justify-content: center; margin-top: 40px; }
@@ -42,12 +45,21 @@
 .lp-dir h3 { margin-bottom: 8px; color: var(--text-primary); font-size: 14px; font-weight: 600; } .lp-dir ul { margin: 0; padding: 0; list-style: none; }
 .lp-dir a { display: inline-block; min-width: 44px; min-height: 44px; padding: 12px 0; color: inherit; font-size: 15px; line-height: 20px; text-decoration: none; } .lp-dir a:hover { color: var(--text-primary); text-decoration: underline; }
 .lp-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; max-width: 1056px; margin: 0 auto; padding: 32px 24px 0; border-top: 1px solid var(--sum-line); font-size: 14px; line-height: 20px; }
-.lp-flowers { display: block; width: 100%; height: clamp(240px, 30vw, 420px); margin-top: 40px; color: #1f7a43; } [data-theme="dark"] .lp-flowers { color: #6fcf97; }
+.lp-pulse { display: block; width: 100%; height: clamp(240px, 30vw, 420px); margin-top: 40px; color: #1f7a43; } [data-theme="dark"] .lp-pulse { color: #6fcf97; }
 @media (max-width: 860px) {
   .lp-bar { gap: 8px; } .lp-bar nav { display: none; } .lp-logo { flex: 1; } .lp-hero { grid-template-columns: 1fr; gap: 40px; padding: 24px 20px 64px; } .lp-copy { padding-top: 24px; } .lp-live { width: 100%; max-width: 420px; margin: 0 auto; }
   .lp-press, .lp-field, .lp-skip { grid-template-columns: 1fr; } .lp-press { gap: 24px; } .lp-field { gap: 32px; }
   .lp-foot { padding-top: 72px; } .lp-story { grid-template-columns: 1fr; gap: 24px; padding: 0 24px 40px; } .lp-story img { width: 56px; height: 56px; } .lp-dir { gap: 28px 12px; padding: 0 24px 40px; } .lp-meta { margin: 0 24px; padding-inline: 0; }
 }
+
+/* Parallax: the page scrolls, the far hills hardly move. Browsers without scroll timelines get the still picture. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lp-scene i { animation: lp-drift linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
+    @media (min-width: 861px) { .lp-copy { animation: lp-drift linear both; animation-timeline: scroll(root); animation-range: 0 100svh; } }
+  }
+}
+@keyframes lp-drift { to { translate: 0 var(--y); } }
 
 /* Sign-in: a card on the same meadow. */
 .auth { display: grid; place-items: center; min-height: 100dvh; padding: 24px; background: #379a63 url(/meadow.svg) center bottom / cover; }

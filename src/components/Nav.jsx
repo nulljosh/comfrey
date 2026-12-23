@@ -11,7 +11,7 @@ const links = [
 
 // Inner pages light up the tab they live under.
 const BODY = ['/body', '/bodywork', '/feet', '/hands', '/abdomen', '/meridians', '/symptom-finder', '/sessions'];
-const TODAY = ['/', '/looksmaxxing', '/lifemaxxing'];
+const TODAY = ['/', '/looksmaxxing', '/lifemaxxing', '/face-scan'];
 const tabFor = (path) => (TODAY.includes(path) ? '/' : BODY.includes(path) ? '/body' : '/browse');
 
 export default function Nav() {

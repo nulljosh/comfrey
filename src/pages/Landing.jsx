@@ -2,7 +2,7 @@ import { useState } from 'react';
 import HabitCard from '../components/HabitCard';
 import BodyMap from '../components/BodyMap';
 import ZoneDetail from '../components/ZoneDetail';
-import FooterFlowers from '../components/FooterFlowers';
+import FooterPulse from '../components/FooterPulse';
 import { TRACKS } from '../data/maxxing';
 import { FOOT } from '../data/bodyShapes';
 import { footZones } from '../data/reflexology';
@@ -14,6 +14,7 @@ const REPO = 'https://github.com/nulljosh/comfrey';
 const SPECS = [
   ['Habits', `${TRACKS.looks.habits.length} for looks, ${TRACKS.life.habits.length} for life`],
   ['Maps', 'Feet, hands, belly and acupuncture points'],
+  ['Face scan', 'Five seconds on your own device. Tells you what to work on, never a score'],
   ['Medications', `${SUBSTANCES.length} in the library, with interaction checks`],
   ['Price', 'Free. Pro adds patterns and lab charts'],
   ['Runs on', 'Any browser. iPhone, iPad and Mac from the App Store'],
@@ -41,6 +42,7 @@ export default function Landing({ onGetStarted, toggle }) {
 
       <main>
         <section className="lp-hero">
+          <div className="lp-scene" aria-hidden="true">{['far', 'mid-hill', 'near', 'front'].map((k) => <i key={k} className={`lp-${k}`} />)}</div>
           <div className="lp-copy">
             <h1>Feel better, <em>bit by bit.</em></h1>
             <p>Small habits for how you look and live, and maps of the points to press when something&rsquo;s sore.</p>
@@ -95,7 +97,7 @@ export default function Landing({ onGetStarted, toggle }) {
           {LINKS.map(([title, links]) => <div key={title}><h3>{title}</h3><ul>{links.map(([name, href]) => <li key={name}><a href={href}>{name}</a></li>)}</ul></div>)}
         </nav>
         <p className="lp-meta"><span>Comfrey{typeof __APP_VERSION__ !== 'undefined' ? ` v${__APP_VERSION__}` : ''} &middot; Apache License 2.0</span> <span>&copy; 2026 Joshua Trommel</span> <span>Made in Vancouver, BC</span></p>
-        <FooterFlowers />
+        <FooterPulse />
       </footer>
     </div>
   );

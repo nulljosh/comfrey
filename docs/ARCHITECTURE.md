@@ -116,7 +116,7 @@ Data syncs via `functions/api/sync.js` only for Pro users; free users stay local
 | `macos/Views/MacSymptomFinderView.swift` | Symptom search with grid layout and filtering, selected symptom shows reflex zones and acupuncture points that address it |
 | `macos/Views/SidebarView.swift` | NavigationSplitView sidebar with navigation links to all main views (dashboard, labs, bodywork, symptoms, settings), labeled with SF icons |
 | `macos/Views/ZoneDetailView.swift` | Reflexology zone detail card showing organ, body system, location, technique, duration, benefits list, log-session button |
-| `public/onboarding.js` | Shared first-run carousel UI component, vanilla JS with CSS animations, auto-detects signed-in state, customizable slides, fires onDone callback |
+| `src/components/Welcome.jsx` | First-run welcome for a new account, then the Pro offer with a free way past it |
 | `public/privacy.html` | Privacy policy page describing data collection (email, health logs), storage in Supabase with RLS, no advertising or selling |
 | `public/tos.html` | Terms of Service page with health disclaimer, data ownership rights, account security responsibility, abuse policy |
 | `scripts/check-auth-live.sh` | Validates Supabase anon key liveness by testing health endpoint and demo account auth, guards against review rejection via auth 500 errors |

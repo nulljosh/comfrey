@@ -1,7 +1,7 @@
 {
   "name": "healstack",
   "license": "Apache-2.0",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "A dose log, harm reduction library, and health dashboard. Your data stays on your device.",
   "keywords": [
     "harm-reduction",
@@ -19,6 +19,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@mediapipe/tasks-vision": "1.5.0",
     "chart.js": "^4.4.0",
     "react": "^19.0.0",
     "react-chartjs-2": "^5.2.0",

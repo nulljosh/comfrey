@@ -21,7 +21,7 @@ npm run dev       # Dev server
 npm test          # Run tests
 npm run build     # Production build
 ./deploy.sh       # Deploy to Cloudflare Pages (direct-upload)
-uv run --with playwright python3 scripts/shots.py   # README pictures
+uv run --with playwright python3 scripts/shots.py face.mjpeg   # README GIF
 gh workflow run apps.yml   # iPhone pictures, in the `shots` artifact
 ```
 

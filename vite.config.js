@@ -19,6 +19,7 @@ export default defineConfig({
         clientsClaim: true,
         cleanupOutdatedCaches: true,
         cacheId: 'dose',
+        globIgnores: ['**/vision_wasm*', '**/FaceScan*'], // fetched when someone opens the face scan
       },
       manifest: {
         name: 'Comfrey',
