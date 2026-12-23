@@ -65,6 +65,12 @@ struct DashboardView: View {
                 .padding(16)
                 .frame(maxWidth: .infinity)
             }
+            // The Health app's soft wash of colour behind the title.
+            .background(alignment: .top) {
+                LinearGradient(colors: [Color.accentColor.opacity(0.18), .clear], startPoint: .top, endPoint: .bottom)
+                    .frame(height: 320)
+                    .ignoresSafeArea()
+            }
             .background(Color.groupedBackground)
             .navigationTitle("Summary")
             .toolbar {
