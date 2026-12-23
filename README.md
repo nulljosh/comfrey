@@ -1,6 +1,6 @@
 <img src="icon.svg" width="80" height="80" alt="Comfrey icon">
 
-![version](https://img.shields.io/badge/version-v3.0.0-0074D9) [![tests](https://github.com/nulljosh/comfrey/actions/workflows/test.yml/badge.svg)](https://github.com/nulljosh/comfrey/actions/workflows/test.yml) [![App Store](https://img.shields.io/badge/App%20Store-iPhone%20%26%20Mac-0074D9?logo=apple&logoColor=white)](https://apps.apple.com/app/id6785764864) ![license](https://img.shields.io/badge/license-Apache%202.0-0074D9)
+![version](https://img.shields.io/badge/version-v3.0.0-0074D9) [![tests](https://github.com/nulljosh/comfrey/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/nulljosh/comfrey/actions/workflows/test.yml) [![App Store](https://img.shields.io/badge/App%20Store-iPhone%20%26%20Mac-0074D9?logo=apple&logoColor=white)](https://apps.apple.com/app/id6785764864) ![license](https://img.shields.io/badge/license-Apache%202.0-0074D9)
 
 Small habits, maps of the points to press when something's sore, and a log for your medications.
 

@@ -4,42 +4,12 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
-  workflow_dispatch:   # also takes the iPhone screenshots
-# Every push to main finishes on its own. Macs queue for an hour, so cancelling on the next push meant main never went green.
+# Only a pull request cancels its older runs. A cancelled run on main turns the README badge red.
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: true
 
 jobs:
-  # A change that only touches the website, the docs or their tests does not wait for a Mac: they are scarce, and no
-  # app is built from these files. Anything not listed, or a list that can't be read, gets the full Mac run.
-  changes:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions: {contents: read, pull-requests: read}
-    outputs:
-      app: ${{ steps.files.outputs.app }}
-    steps:
-      - id: files
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR: ${{ github.event.pull_request.number }}
-          BEFORE: ${{ github.event.before }}
-          WEB: '^[^/]+\.(md|svg)$|^(src|public|functions|docs|launch|screenshots|brand|fonts|scripts|supabase)/|^(index\.html|package(-lock)?\.json|vite\.config\.js|wrangler\.toml|deploy\.sh|NOTICE|LICENSE|\.gitignore)$|^\.github/SECURITY\.md$'
-        run: |
-          app=true files=
-          names='.filename, (.previous_filename // empty)'
-          if [ -n "$PR" ]; then
-            files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" -q ".[] | $names") || files=
-          elif [ -n "$BEFORE" ]; then
-            # The API lists at most 300 files, so a push that big gets the full run.
-            files=$(gh api "repos/$GITHUB_REPOSITORY/compare/$BEFORE...$GITHUB_SHA" -q "if (.files | length) < 300 then .files[] | $names else empty end") || files=
-          fi
-          if [ -n "$files" ]; then
-            if left=$(printf '%s\n' "$files" | grep -vE "$WEB"); then echo "$left"; elif [ $? = 1 ]; then app=false; fi
-          fi
-          echo "app=$app" | tee -a "$GITHUB_OUTPUT"
-
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -50,40 +20,6 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npm test
-
-  apps:
-    needs: changes
-    if: needs.changes.outputs.app == 'true'
-    runs-on: macos-26   # macos-15 has no iPhone simulator for its Xcode
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@v5
-      - run: brew install xcodegen && (cd ios && xcodegen generate) && (cd macos && xcodegen generate)
-      - name: iPhone tests and the Machaon Pro screen
-        run: |
-          # iOS 26.2: from 26.3 to 26.5 the simulator ignores test stores outside Xcode (developer.apple.com/forums/thread/826971)
-          SIM="iPhone 17 Pro Max,OS=26.2"; echo "simulator: $SIM"
-          run() { xcodebuild test -project ios/Healstack.xcodeproj -scheme "$1" -destination "platform=iOS Simulator,name=$SIM" -skipPackagePluginValidation -skipMacroValidation CODE_SIGN_IDENTITY=- "${@:2}" > build.log 2>&1 || { grep -E "error:|Test Case.*failed" build.log | sort -u | head -30; tail -20 build.log; return 1; }; grep -E "Executed" build.log | tail -2; }
-          run Healstack
-          run HealstackUITests -only-testing:HealstackUITests/PaywallTests -resultBundlePath pro.xcresult
-      - name: iPhone screenshots
-        if: github.event_name == 'workflow_dispatch'
-        run: |
-          SIM="iPhone 17 Pro Max"; OUT=~/Library/Caches/tools.fastlane/screenshots; mkdir -p "$OUT" shots
-          xcrun simctl boot "$SIM" 2>/dev/null || true; xcrun simctl bootstatus "$SIM"
-          xcrun simctl status_bar "$SIM" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
-          xcodebuild test -project ios/Healstack.xcodeproj -scheme HealstackUITests -destination "platform=iOS Simulator,name=$SIM,OS=26.2" -only-testing:HealstackUITests/PreviewScreenshot -skipPackagePluginValidation -skipMacroValidation CODE_SIGN_IDENTITY=- > snap.log 2>&1 || { tail -30 snap.log; exit 1; }
-          cp "$OUT"/*.png shots/ && ls shots
-      - name: Mac build
-        if: always()
-        run: xcodebuild build -quiet -project macos/HealstackMac.xcodeproj -scheme Healstack -destination 'generic/platform=macOS' CODE_SIGNING_ALLOWED=NO
-      - if: always()
-        run: xcrun xcresulttool export attachments --path pro.xcresult --output-path shots || true
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: shots
-          path: shots
 
   docs:
     runs-on: ubuntu-latest
