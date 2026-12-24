@@ -33,7 +33,7 @@ Catalogue. Free with Pro, the same as the other apps; under Stage 2 it earns its
 
 ## Next
 
-Test one real payment from start to finish, then submit iOS 2.5.0 and Mac 2.4.0 with the two plans.
+Test one payment from start to finish in Stripe test mode, then submit iOS 2.5.0 and Mac 2.4.0 with the two plans.
 
 ## Million, billion, trillion
 
