@@ -142,7 +142,7 @@ struct ShowAllRow: View {
 
 extension View {
     func summarySurface() -> some View {
-        background(Color.groupedCard, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        background(Color.groupedCard, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
     }
 }
 

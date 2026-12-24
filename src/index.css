@@ -1590,14 +1590,14 @@ button { user-select: none; font-family: inherit; }
 .summary { --sum-card: #fff; --sum-sub: #636366; --sum-line: #e5e5ea; max-width: 680px; }
 [data-theme="dark"] .summary { --sum-card: #1c1c1e; --sum-sub: #98989d; --sum-line: #38383a; }
 /* The grouped grey behind the cards has to fill the window, not just the column. */
-body:has(.summary) { background: #f2f2f7; }
-[data-theme="dark"] body:has(.summary) { background: #000; }
+body:has(.summary) { background: linear-gradient(rgb(0 116 217 / .16), transparent) top / 100% 320px no-repeat #f2f2f7; }
+[data-theme="dark"] body:has(.summary) { background: linear-gradient(rgb(0 116 217 / .28), transparent) top / 100% 320px no-repeat #000; }
 .sum-title { font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: -0.01em; margin: 0 56px 16px 0; }
 .sum-section { margin-bottom: 24px; }
 .sum-head { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
 .sum-head h2 { font-size: 22px; line-height: 28px; letter-spacing: -0.01em; }
 .sum-head button { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--link); font: inherit; font-size: 17px; cursor: pointer; }
-.sum-card, .sum-list, .sum-all { display: block; width: 100%; background: var(--sum-card); border: 0; border-radius: 16px; color: var(--text-primary); text-decoration: none; }
+.sum-card, .sum-list, .sum-all { display: block; width: 100%; background: var(--sum-card); border: 0; border-radius: 26px; color: var(--text-primary); text-decoration: none; }
 .sum-card { padding: 16px; }
 .sum-card + .sum-card, .sum-card + .sum-all, .sum-list + .sum-all { margin-top: 12px; }
 .sum-top { display: flex; align-items: center; gap: 8px; color: var(--sum-sub); font-size: 15px; line-height: 20px; }
