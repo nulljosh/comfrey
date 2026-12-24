@@ -1,8 +1,16 @@
 import SwiftUI
 
-struct FacemaxxingView: View {
-    @State private var filter: String = "All"
+/// Looksmaxxing or Lifemaxxing: up to five picked habits to tick each day, then every habit to choose from.
+struct MaxxingView: View {
+    let track: MaxxingTrack
+    // Same keys as the Mac app. Ticks already saved by the old Facemaxxing screen stay.
     @AppStorage("facemaxxing.checked") private var checkedRaw: String = "{}"
+    @AppStorage private var planRaw: String
+
+    init(track: MaxxingTrack) {
+        self.track = track
+        _planRaw = AppStorage(wrappedValue: track.starter.joined(separator: ","), "maxxing.plan.\(track.rawValue)")
+    }
 
     private var todayKey: String {
         let f = DateFormatter()
@@ -18,104 +26,100 @@ struct FacemaxxingView: View {
     }
 
     private var todayChecks: [String: Bool] { checked[todayKey] ?? [:] }
-    private var completedToday: Int { todayChecks.values.filter { $0 }.count }
-    private var totalCount: Int { FacemaxxingData.protocols.count }
-    private var percent: Int { Int(Double(completedToday) / Double(totalCount) * 100) }
-
-    private var visible: [FacemaxxingProtocol] {
-        filter == "All" ? FacemaxxingData.protocols
-            : FacemaxxingData.protocols.filter { $0.category == filter }
-    }
+    private var plan: [String] { planRaw.split(separator: ",").map(String.init) }
+    private var picked: [MaxxingHabit] { plan.compactMap { id in track.habits.first { $0.id == id } } }
+    private var completedToday: Int { picked.filter { todayChecks[$0.id] == true }.count }
 
     var body: some View {
         List {
-            headerSection
-            chipsSection
-            protocolsSection
+            todaySection
+            habitsSection
+            skipSection
         }
-        .navigationTitle("Facemaxxing")
+        .navigationTitle(track.title)
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    private var headerSection: some View {
+    private var todaySection: some View {
         Section {
             HStack {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Today")
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
-                    Text("\(completedToday) of \(totalCount) logged")
-                        .font(.subheadline)
-                }
+                Text("Today")
                 Spacer()
-                Text("\(percent)%")
-                    .font(.title2.bold())
+                Text("\(completedToday) of \(picked.count)")
                     .foregroundStyle(.tint)
+                    .bold()
             }
+            if picked.isEmpty {
+                Text("Nothing picked yet. Choose one or two habits to start.")
+                    .foregroundStyle(.secondary)
+            }
+            ForEach(picked) { h in
+                tickRow(h)
+            }
+        } header: {
+            Text(track.intro).textCase(nil)
         }
     }
 
-    private var chipsSection: some View {
-        Section {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 6) {
-                    chip("All")
-                    ForEach(FacemaxxingData.categories, id: \.self) { cat in
-                        chip(cat)
-                    }
-                }
-                .padding(.vertical, 4)
-            }
-        }
-    }
-
-    private var protocolsSection: some View {
-        Section {
-            ForEach(visible) { p in
-                protocolRow(p)
-            }
-        }
-    }
-
-    private func protocolRow(_ p: FacemaxxingProtocol) -> some View {
-        NavigationLink {
-            FacemaxxingDetailView(item: p)
+    private func tickRow(_ h: MaxxingHabit) -> some View {
+        let isChecked = todayChecks[h.id] == true
+        return Button {
+            toggle(h.id)
         } label: {
             HStack(spacing: 12) {
-                let isChecked = todayChecks[p.id] == true
-                Button {
-                    toggle(p.id)
-                } label: {
-                    Image(systemName: isChecked ? "checkmark.circle.fill" : "circle")
-                        .font(.title3)
-                        .foregroundStyle(isChecked ? Color.accentColor : .secondary)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(isChecked ? "Done today, \(p.title)" : "Mark done today, \(p.title)")
+                Image(systemName: isChecked ? "checkmark.circle.fill" : "circle")
+                    .font(.title3)
+                    .foregroundStyle(isChecked ? Color.accentColor : .secondary)
+                Text(h.title)
+                Spacer()
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(isChecked ? "Done today, \(h.title)" : "Mark done today, \(h.title)")
+    }
 
+    // Every habit stays listed, picked or not, so picking one never removes the row its page was opened from.
+    private var habitsSection: some View {
+        Section("Habits") {
+            ForEach(track.habits) { h in
+                NavigationLink {
+                    MaxxingHabitView(habit: h, planRaw: $planRaw)
+                } label: {
+                    HStack {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(h.title)
+                            Text(h.area)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        if plan.contains(h.id) {
+                            Text("Picked")
+                                .font(.caption)
+                                .foregroundStyle(.tint)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private var skipSection: some View {
+        Section {
+            ForEach(track.skip, id: \.self) { item in
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(p.title).font(.body)
-                    Text("\(p.category) -- \(p.difficulty)")
+                    Text(item.what)
+                    Text(item.why)
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
             }
+        } header: {
+            Text("Skip these")
+        } footer: {
+            Text("General information, not medical advice.")
         }
-    }
-
-    private func chip(_ c: String) -> some View {
-        Button {
-            filter = c
-        } label: {
-            Text(c)
-                .font(.caption)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 6)
-                .background(filter == c ? Color.accentColor : Color.gray.opacity(0.15))
-                .foregroundStyle(filter == c ? Color.white : Color.primary)
-                .clipShape(Capsule())
-        }
-        .buttonStyle(.plain)
     }
 
     private func toggle(_ id: String) {
@@ -130,76 +134,50 @@ struct FacemaxxingView: View {
     }
 }
 
-struct FacemaxxingDetailView: View {
-    let item: FacemaxxingProtocol
+private struct MaxxingHabitView: View {
+    let habit: MaxxingHabit
+    @Binding var planRaw: String
+
+    private var plan: [String] { planRaw.split(separator: ",").map(String.init) }
 
     var body: some View {
         List {
-            summarySection
-            stepsSection
-            pslSection
-            notesSection
-            disclaimerSection
+            Section {
+                Text(habit.summary)
+                Label(habit.effort, systemImage: "clock")
+                Label(habit.evidence.rawValue, systemImage: "book")
+            }
+            Section("Steps") {
+                ForEach(Array(habit.steps.enumerated()), id: \.offset) { i, s in
+                    HStack(alignment: .top, spacing: 8) {
+                        Text("\(i + 1).")
+                            .foregroundStyle(.secondary)
+                            .monospacedDigit()
+                        Text(s)
+                    }
+                }
+            }
+            Section {
+                Text(habit.note).foregroundStyle(.secondary)
+            }
+            Section {
+                pickButton
+            } footer: {
+                Text("General information, not medical advice.")
+            }
         }
-        .navigationTitle(item.title)
+        .navigationTitle(habit.title)
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    private var summarySection: some View {
-        Section {
-            Text(item.summary).font(.body)
-            HStack {
-                Label(item.category, systemImage: "tag")
-                Spacer()
-                Label(item.difficulty, systemImage: "clock")
-            }
-            .font(.caption)
-            .foregroundStyle(.secondary)
+    private var pickButton: some View {
+        let isPicked = plan.contains(habit.id)
+        let isFull = plan.count >= MaxxingTrack.maxPlan
+        return Button(isPicked ? "Remove from my day"
+                      : isFull ? "You have \(MaxxingTrack.maxPlan). Remove one first" : "Add to my day") {
+            let next = isPicked ? plan.filter { $0 != habit.id } : plan + [habit.id]
+            planRaw = next.joined(separator: ",")
         }
-    }
-
-    private var stepsSection: some View {
-        Section("Protocol") {
-            ForEach(Array(item.steps.enumerated()), id: \.offset) { i, s in
-                HStack(alignment: .top, spacing: 8) {
-                    Text("\(i + 1).")
-                        .foregroundStyle(.secondary)
-                        .monospacedDigit()
-                    Text(s)
-                }
-                .font(.callout)
-            }
-        }
-    }
-
-    private var pslSection: some View {
-        Section("PSL Impact") {
-            HStack {
-                ForEach(item.psl, id: \.self) { dim in
-                    Text(dim)
-                        .font(.caption)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 4)
-                        .background(Color.accentColor.opacity(0.15))
-                        .clipShape(Capsule())
-                }
-            }
-        }
-    }
-
-    private var notesSection: some View {
-        Section("Notes") {
-            Text(item.notes)
-                .font(.callout)
-                .foregroundStyle(.secondary)
-        }
-    }
-
-    private var disclaimerSection: some View {
-        Section {
-            Text("Not medical advice.")
-                .font(.caption2)
-                .foregroundStyle(.tertiary)
-        }
+        .disabled(!isPicked && isFull)
     }
 }

@@ -90,7 +90,7 @@ Data syncs via `functions/api/sync.js` only for Pro users; free users stay local
 | `ios/Models/AcupunctureData.swift` | Meridian definitions: 12 meridians with abbreviation, color, 10-12 points each with indications and technique |
 | `ios/Models/ReflexologyData.swift` | Foot and hand reflexology zones: BodySystem enum (digestive/respiratory/nervous/etc), per-zone details with color mapping |
 | `ios/Models/SymptomData.swift` | Symptom reference: symptom name/icon, cross-indexed to reflex zones and acupuncture points, self-care recommendations |
-| `ios/Models/FacemaxxingData.swift` | Facemaxxing protocols: difficulty levels, category groups, step-by-step instructions, PSL advice notes |
+| `ios/Models/FacemaxxingData.swift` | Looksmaxxing and Lifemaxxing habits, matching `src/data/maxxing.js` and the Mac's copy. Shown by `ios/Views/FacemaxxingView.swift`, opened from Body |
 | `ios/Data/` | SubstanceDatabase.swift (complete built-in substance list, 2600+ lines, read-only), OnboardingSlides (first-run flow) |
 | `ios/DoseWidget/DoseWidget.swift` | iOS WidgetKit lock screen widget: displays active pills (count per substance), updates timeline hourly, shows most recent dose name |
 | `ios/DoseWidget/DoseWidgetBundle.swift` | WidgetKit bundle wrapper for DoseWidget |
@@ -102,7 +102,7 @@ Data syncs via `functions/api/sync.js` only for Pro users; free users stay local
 | `ios/OnboardingView.swift` | Shared first-run onboarding carousel (copy verbatim into any app that needs it), triggers signup flow on completion |
 | `ios/WhatsNewSheet.swift` | Release notes sheet, appears only when shipping version matches bundled notes version (avoids stale prompts) |
 | `ios/CrossPlatform.swift` | Haptics wrapper (iOS only, no-op on macOS), keyboard type and navigation bar style cross-platform shims |
-| `macos/OnboardingSlides.swift` | First-run carousel slides shared by macOS and iOS, hardcoded slide titles/body/symbols for app intro |
+| `macos/OnboardingSlides.swift` | First-run carousel slides for the Mac. The iPhone has its own in `ios/OnboardingSlides.swift` |
 | `macos/Views/AuthView.swift` | macOS login and signup form with email/password fields, tab toggle, GitHub OAuth button |
 | `macos/Views/BodyMapView.swift` | Interactive SVG renderer for reflexology zone maps, scales to viewport, highlights selected zone, renders outlines and zone paths |
 | `macos/Views/MacAbdomenView.swift` | Abdominal reflexology zones in 3x3 grid layout, tap to select and show zone details, log-session button |
