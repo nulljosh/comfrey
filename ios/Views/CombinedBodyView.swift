@@ -35,6 +35,19 @@ struct CombinedBodyView: View {
                     }
                 }
 
+                Section("Habits") {
+                    NavigationLink {
+                        MaxxingView(track: .looks)
+                    } label: {
+                        Label("Looksmaxxing", systemImage: "face.smiling")
+                    }
+                    NavigationLink {
+                        MaxxingView(track: .life)
+                    } label: {
+                        Label("Lifemaxxing", systemImage: "sun.max")
+                    }
+                }
+
                 Section("Biometrics") {
                     NavigationLink {
                         BodyView(dataStore: dataStore, healthKitService: healthKitService)
