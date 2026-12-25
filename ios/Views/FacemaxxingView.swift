@@ -33,6 +33,7 @@ struct MaxxingView: View {
     var body: some View {
         List {
             todaySection
+            if track == .looks { faceScanSection }
             habitsSection
             skipSection
         }
@@ -58,6 +59,17 @@ struct MaxxingView: View {
             }
         } header: {
             Text(track.intro).textCase(nil)
+        }
+    }
+
+    // The scan itself is not in the app yet, so this opens the web one.
+    private var faceScanSection: some View {
+        Section {
+            Link(destination: URL(string: "https://comfrey.jaybulb.com/#/face-scan")!) {
+                Label("Face scan on the web", systemImage: "faceid")
+            }
+        } footer: {
+            Text("Opens in your browser, where you may need to sign in.")
         }
     }
 
