@@ -1,7 +1,7 @@
 import Foundation
 
 // Looksmaxxing and Lifemaxxing, the same habits as the web's src/data/maxxing.js and the iPhone's
-// ios/Models/FacemaxxingData.swift. Change all three together.
+// ios/Models/FacemaxxingData.swift. Change all three together, and the Watch's short list in ios/watchos/Models.
 // `id` is what a tick is saved under, so never change or reuse one.
 struct MaxxingHabit: Identifiable, Hashable {
     let id: String
