@@ -1,6 +1,8 @@
 import SwiftUI
 
-struct FacemaxxingView: View {
+struct MaxxingView: View {
+    let track: MaxxingTrack
+    // Same key as the old Facemaxxing list, so ticks already saved there stay.
     @AppStorage("facemaxxing.checked") private var checkedRaw: String = "{}"
 
     private var todayKey: String {
@@ -15,35 +17,46 @@ struct FacemaxxingView: View {
     }
 
     private var todayChecks: [String: Bool] { checked[todayKey] ?? [:] }
-    private var completedToday: Int { todayChecks.values.filter { $0 }.count }
+    private var completedToday: Int { track.habits.filter { todayChecks[$0.id] == true }.count }
+    private var areas: [String] {
+        track.habits.reduce(into: []) { if !$0.contains($1.area) { $0.append($1.area) } }
+    }
 
     var body: some View {
         List {
             Section {
                 HStack {
-                    Text("Today").font(.caption2).foregroundStyle(.secondary)
+                    Text("Done today").font(.caption2).foregroundStyle(.secondary)
                     Spacer()
-                    Text("\(completedToday)/\(FacemaxxingData.protocols.count)")
+                    Text("\(completedToday)")
                         .font(.headline).foregroundStyle(.tint)
                 }
             }
-            ForEach(FacemaxxingData.protocols) { p in
-                Button {
-                    toggle(p.id)
-                } label: {
-                    HStack {
-                        Image(systemName: todayChecks[p.id] == true ? "checkmark.circle.fill" : "circle")
-                            .foregroundStyle(todayChecks[p.id] == true ? .green : .secondary)
-                        VStack(alignment: .leading, spacing: 1) {
-                            Text(p.title).font(.caption)
-                            Text(p.category).font(.caption2).foregroundStyle(.secondary)
-                        }
+            ForEach(areas, id: \.self) { area in
+                Section(area) {
+                    ForEach(track.habits.filter { $0.area == area }) { h in
+                        row(h)
                     }
                 }
-                .buttonStyle(.plain)
             }
         }
-        .navigationTitle("Facemaxx")
+        .navigationTitle(track.title)
+    }
+
+    private func row(_ h: MaxxingHabit) -> some View {
+        Button {
+            toggle(h.id)
+        } label: {
+            HStack {
+                Image(systemName: todayChecks[h.id] == true ? "checkmark.circle.fill" : "circle")
+                    .foregroundStyle(todayChecks[h.id] == true ? .green : .secondary)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(h.title).font(.caption)
+                    Text(h.evidence.rawValue).font(.caption2).foregroundStyle(.secondary)
+                }
+            }
+        }
+        .buttonStyle(.plain)
     }
 
     private func toggle(_ id: String) {
