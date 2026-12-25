@@ -36,6 +36,8 @@ struct LabResultsView: View {
                     markersTab
                 }
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            .background(Color.groupedBackground)
             .navigationTitle("Lab Results")
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
@@ -76,7 +78,6 @@ struct LabResultsView: View {
                     }
                 }
             }
-            .listStyle(.plain)
         }
     }
 
@@ -123,7 +124,6 @@ struct LabResultsView: View {
                             FlagLabel(flag: row.marker.flag)
                         }
                     }
-                    .listStyle(.plain)
                 }
             }
             .onAppear {
@@ -151,7 +151,7 @@ struct LabResultRow: View {
                             .font(.caption)
                             .foregroundStyle(.secondary)
                             .textCase(.uppercase)
-                        Text("\(result.lab) — \(result.panel)")
+                        Text("\(result.lab), \(result.panel)")
                             .fontWeight(.semibold)
                         Text("\(result.markers.count) marker\(result.markers.count == 1 ? "" : "s")")
                             .font(.caption)

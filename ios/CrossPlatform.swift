@@ -54,18 +54,6 @@ extension View {
 
 import SwiftUI
 
-extension Color {
-    /// `secondarySystemBackground` has no macOS twin; `underPageBackgroundColor`
-    /// is the closest AppKit equivalent.
-    static var secondaryBackground: Color {
-        #if os(macOS)
-        Color(nsColor: .underPageBackgroundColor)
-        #else
-        Color(.secondarySystemBackground)
-        #endif
-    }
-}
-
 extension View {
     /// macOS sheets size to their content, which clipped long labels. Give them room; no-op on iOS.
     @ViewBuilder func macSheetSize() -> some View {

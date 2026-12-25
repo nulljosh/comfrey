@@ -14,21 +14,28 @@ struct HealthGradeView: View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 24) {
                 scoreHero
-                healthAgeSection
+                card(healthAgeSection)
                 if !result.anomalies.isEmpty {
-                    anomalySection
+                    card(anomalySection)
                 }
                 if !result.adherence.isEmpty {
-                    adherenceSection
+                    card(adherenceSection)
                 }
-                breakdownSection
+                card(breakdownSection)
             }
-            .padding()
+            .padding(16)
         }
         .onAppear { recompute() }
         .onChange(of: dataStore.healthEntries.count) { recompute() }
         .onChange(of: dataStore.biometricEntries.count) { recompute() }
         .onChange(of: dataStore.doseEntries.count) { recompute() }
+    }
+
+    private func card(_ section: some View) -> some View {
+        section
+            .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .summarySurface()
     }
 
     // MARK: - Score Hero
