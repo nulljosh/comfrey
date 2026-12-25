@@ -21,6 +21,12 @@ final class PreviewScreenshot: XCTestCase {
 
             sleep(3)
             snapshot(screen.name)
+            if screen.tab == 3 {   // two pages one tap in, only for looking at this change
+                app.buttons["Health & Metrics"].firstMatch.tap(); sleep(3)
+                snapshot("3BodyMetrics")
+                app.buttons["Grade"].firstMatch.tap(); sleep(3)
+                snapshot("3BodyGrade")
+            }
 
             app.terminate()
         }
