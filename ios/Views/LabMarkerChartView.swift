@@ -79,9 +79,8 @@ struct LabMarkerChartView: View {
             .accessibilityLabel("\(markerName) history")
             .accessibilityValue(spokenSummary)
         }
-        .padding()
-        .background(Color.secondaryBackground)
-        .clipShape(RoundedRectangle(cornerRadius: 14))
+        .padding(16)
+        .summarySurface()
     }
 
     func pointColor(_ flag: MarkerFlag) -> Color {

@@ -25,6 +25,7 @@ struct BodyView: View {
                     HealthGradeView(dataStore: dataStore, healthKitService: healthKitService)
                 }
             }
+            .background(Color.groupedBackground)
             .navigationTitle("Health & Metrics")
             .alert("Save Error", isPresented: .init(
                 get: { dataStore.lastError != nil },
@@ -57,10 +58,9 @@ private struct BiometricsTab: View {
         Form {
             #if !os(macOS)
             // HealthKit has no macOS counterpart, so this section could only ever
-            // render fifteen empty cards there. Compile-time, not `isAvailable`:
-            // the iOS rendering must stay byte-for-byte what App Review is looking at.
-            Section {
-                if HealthKitService.isAvailable && !healthKitService.isAuthorized {
+            // render fifteen empty cards there.
+            if HealthKitService.isAvailable && !healthKitService.isAuthorized {
+                Section {
                     Button("Connect Apple Health") {
                         Task {
                             await healthKitService.requestAuthorization()
@@ -68,11 +68,30 @@ private struct BiometricsTab: View {
                         }
                     }
                 }
+            }
+            Section {
                 healthDataGrid
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
             } header: {
                 Label("Apple Health", systemImage: "heart.text.square.fill")
+            }
+            Section {
+                if let sys = healthKitService.systolicBP, let dia = healthKitService.diastolicBP {
+                    HStack {
+                        Image(systemName: "stethoscope")
+                            .foregroundStyle(.pink)
+                        Text("Blood Pressure")
+                        Spacer()
+                        Text("\(sys)/\(dia) mmHg")
+                            .fontWeight(.semibold)
+                    }
+                }
+                Button("Refresh") {
+                    Task { await healthKitService.fetchAll() }
+                }
             } footer: {
-                Text("Heart rate, sleep, steps, weight, and blood pressure below are read from Apple Health via HealthKit. Machaon never writes to Apple Health.")
+                Text("Heart rate, sleep, steps, weight, and blood pressure here are read from Apple Health via HealthKit. Machaon never writes to Apple Health.")
             }
             #endif
 
@@ -164,53 +183,42 @@ private struct BiometricsTab: View {
         }
     }
 
-    @ViewBuilder
     private var healthDataGrid: some View {
-        LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
+        LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
             healthCard("Heart Rate", value: healthKitService.heartRate.map { "\(Int($0)) bpm" }, icon: "heart.fill", color: .red)
             healthCard("Resting HR", value: healthKitService.restingHeartRate.map { "\(Int($0)) bpm" }, icon: "heart", color: .red)
             healthCard("HRV", value: healthKitService.hrv.map { "\(Int($0)) ms" }, icon: "waveform.path.ecg", color: .purple)
             healthCard("SpO2", value: healthKitService.bloodOxygen.map { "\(Int($0))%" }, icon: "lungs.fill", color: .blue)
             healthCard("Respiratory", value: healthKitService.respiratoryRate.map { "\(Int($0))/min" }, icon: "wind", color: .teal)
             healthCard("Sleep", value: healthKitService.sleepHours.map { String(format: "%.1fh", $0) }, icon: "bed.double.fill", color: .indigo)
-            healthCard("Steps", value: healthKitService.steps.map { "\($0)" }, icon: "figure.walk", color: .green)
+            healthCard("Steps", value: healthKitService.steps.map { "\($0)" }, icon: "figure.walk", color: .orange)
             healthCard("Energy", value: healthKitService.activeEnergy.map { "\(Int($0)) kcal" }, icon: "flame.fill", color: .orange)
             healthCard("Distance", value: healthKitService.walkingDistance.map { String(format: "%.1f mi", $0) }, icon: "map.fill", color: .cyan)
-            healthCard("Weight", value: healthKitService.bodyMass.map { String(format: "%.1f lbs", $0) }, icon: "scalemass.fill", color: .brown)
+            healthCard("Weight", value: healthKitService.bodyMass.map { String(format: "%.1f lbs", $0) }, icon: "scalemass.fill", color: .purple)
             healthCard("Water", value: healthKitService.dietaryWater.map { "\(Int($0)) mL" }, icon: "drop.fill", color: .blue)
-            healthCard("Caffeine", value: healthKitService.dietaryCaffeine.map { "\(Int($0)) mg" }, icon: "cup.and.saucer.fill", color: .brown)
+            healthCard("Caffeine", value: healthKitService.dietaryCaffeine.map { "\(Int($0)) mg" }, icon: "cup.and.saucer.fill", color: .green)
             healthCard("Body Temp", value: healthKitService.bodyTemperature.map { String(format: "%.1f F", $0) }, icon: "thermometer.medium", color: .orange)
             healthCard("Audio", value: healthKitService.environmentalAudioExposure.map { "\(Int($0)) dB" }, icon: "ear.fill", color: .purple)
             healthCard("Brushing", value: healthKitService.toothbrushingToday.map { $0 ? "Done" : "Not yet" }, icon: "mouth.fill", color: .mint)
         }
-        if let sys = healthKitService.systolicBP, let dia = healthKitService.diastolicBP {
-            HStack {
-                Image(systemName: "stethoscope")
-                    .foregroundStyle(.pink)
-                Text("Blood Pressure")
-                Spacer()
-                Text("\(sys)/\(dia) mmHg")
-                    .fontWeight(.semibold)
-            }
-        }
-        Button("Refresh") {
-            Task { await healthKitService.fetchAll() }
-        }
     }
 
+    /// SummaryCard at half width: name in colour, then the number.
     private func healthCard(_ title: String, value: String?, icon: String, color: Color) -> some View {
-        VStack(spacing: 4) {
-            Image(systemName: icon)
+        VStack(alignment: .leading, spacing: 8) {
+            Label(title, systemImage: icon)
+                .font(.subheadline.weight(.semibold))
                 .foregroundStyle(color)
-                .font(.title3)
-            Text(value ?? "--")
-                .font(.headline)
-            Text(title)
-                .font(.caption)
-                .foregroundStyle(.secondary)
+            Text(value ?? "No data")
+                .font(.system(.title2, design: .rounded).weight(.semibold))
+                .foregroundStyle(value == nil ? .secondary : .primary)
         }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 8)
+        .lineLimit(1)
+        .minimumScaleFactor(0.6)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .summarySurface()
+        .accessibilityElement(children: .combine)
     }
 
     private func clearForm() {
