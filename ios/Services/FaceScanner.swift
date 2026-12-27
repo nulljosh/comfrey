@@ -56,7 +56,11 @@ final class FaceScanner {
         let allowed = await AVCaptureDevice.requestAccess(for: .video)
         if Task.isCancelled { return }
         guard allowed else {
+            #if os(macOS)
+            fail("The camera is blocked. Allow it in System Settings, under Privacy & Security, then try again.")
+            #else
             fail("The camera is blocked. Allow it in the Settings app, then try again.")
+            #endif
             return
         }
         let camera = FaceCamera()
@@ -116,7 +120,7 @@ private struct FaceFrame: Sendable {
     let sample: FaceSample?
 }
 
-/// The front camera and Apple's face finder. Everything after `init` happens on `queue`, which is what makes it safe to share.
+/// The front camera (on a Mac, the default one) and Apple's face finder. Everything after `init` happens on `queue`, which is what makes it safe to share.
 private final class FaceCamera: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, @unchecked Sendable {
     let session = AVCaptureSession()
     private let queue = DispatchQueue(label: "face-scan")
@@ -145,9 +149,12 @@ private final class FaceCamera: NSObject, AVCaptureVideoDataOutputSampleBufferDe
     }
 
     private func connect() -> Bool {
-        guard let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .front),
-              let input = try? AVCaptureDeviceInput(device: device)
-        else { return false }
+        #if os(macOS)
+        let found = AVCaptureDevice.default(for: .video) // built in or plugged in
+        #else
+        let found = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .front)
+        #endif
+        guard let device = found, let input = try? AVCaptureDeviceInput(device: device) else { return false }
         let output = AVCaptureVideoDataOutput()
         output.videoSettings = [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA]
         output.alwaysDiscardsLateVideoFrames = true

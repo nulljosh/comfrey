@@ -7,26 +7,39 @@ struct FaceScanView: View {
     @State private var scanner = FaceScanner()
 
     var body: some View {
-        List {
-            if let result = scanner.result {
-                FaceScanResults(result: result) { scanner.start() }
-            } else {
-                scanSection
+        container
+            .navigationTitle("Face scan")
+            #if os(iOS)
+            .navigationBarTitleDisplayMode(.inline)
+            #endif
+            .onDisappear { scanner.stop() }
+            .onChange(of: scenePhase) { _, phase in
+                if phase == .background { scanner.stop() }
             }
-        }
-        .navigationTitle("Face scan")
-        .navigationBarTitleDisplayMode(.inline)
-        .onDisappear { scanner.stop() }
-        .onChange(of: scenePhase) { _, phase in
-            if phase == .background { scanner.stop() }
+    }
+
+    // A grouped form on the Mac, so long lines wrap.
+    private var container: some View {
+        #if os(macOS)
+        Form { content }.formStyle(.grouped)
+        #else
+        List { content }
+        #endif
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        if let result = scanner.result {
+            FaceScanResults(result: result) { scanner.start() }
+        } else {
+            scanSection
         }
     }
 
     private var scanSection: some View {
         Section {
             if let session = scanner.session {
-                CameraPreview(session: session)
-                    .aspectRatio(0.8, contentMode: .fit)
+                preview(session)
                     .overlay {
                         if scanner.phase == .count {
                             Text("\(scanner.countdown)")
@@ -60,6 +73,17 @@ struct FaceScanView: View {
         } footer: {
             Text("It runs on this device. No picture or video is saved or sent.")
         }
+    }
+
+    // A Mac camera is wide, an iPhone held upright is tall.
+    private func preview(_ session: AVCaptureSession) -> some View {
+        #if os(macOS)
+        CameraPreview(session: session, hasPicture: scanner.phase != .loading)
+            .aspectRatio(16.0 / 9, contentMode: .fit)
+        #else
+        CameraPreview(session: session)
+            .aspectRatio(0.8, contentMode: .fit)
+        #endif
     }
 }
 
@@ -132,6 +156,31 @@ private struct FaceScanResults: View {
     }
 }
 
+#if os(macOS)
+private struct CameraPreview: NSViewRepresentable {
+    let session: AVCaptureSession
+    /// The connection to mirror only exists once frames arrive, so this changing brings `updateNSView` back.
+    let hasPicture: Bool
+
+    func makeNSView(context: Context) -> NSView {
+        let view = NSView()
+        let preview = AVCaptureVideoPreviewLayer(session: session)
+        preview.videoGravity = .resizeAspectFill
+        view.layer = preview
+        view.wantsLayer = true
+        return view
+    }
+
+    func updateNSView(_ view: NSView, context: Context) {
+        guard let preview = view.layer as? AVCaptureVideoPreviewLayer else { return }
+        if preview.session !== session { preview.session = session }
+        // Like a mirror. Only the picture on screen: the frames that get read stay unmirrored.
+        guard hasPicture, let connection = preview.connection, connection.isVideoMirroringSupported else { return }
+        connection.automaticallyAdjustsVideoMirroring = false
+        connection.isVideoMirrored = true
+    }
+}
+#else
 private struct CameraPreview: UIViewRepresentable {
     let session: AVCaptureSession
 
@@ -151,3 +200,4 @@ private struct CameraPreview: UIViewRepresentable {
         var preview: AVCaptureVideoPreviewLayer? { layer as? AVCaptureVideoPreviewLayer }
     }
 }
+#endif

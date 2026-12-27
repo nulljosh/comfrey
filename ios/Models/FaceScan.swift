@@ -180,9 +180,14 @@ enum FaceScan {
         id: "shine", title: "Shine on your forehead and nose",
         why: "Normal, and worse by the afternoon. A gentle cleanser and a light, oil-free moisturizer help more than scrubbing.",
         habit: "skincare")
+    #if os(macOS)
+    private static let camera = "Mac"
+    #else
+    private static let camera = "phone"
+    #endif
     private static let tilt = FaceFinding(
         id: "tilt", title: "Your head leans",
-        why: "It tips to one side when you look straight ahead. Check the phone was level first. If it was, a posture reset helps.",
+        why: "It tips to one side when you look straight ahead. Check the \(camera) was level first. If it was, a posture reset helps.",
         habit: "face-pulls")
 
     private struct Lab {

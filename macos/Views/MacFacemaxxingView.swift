@@ -3,6 +3,7 @@ import SwiftUI
 /// Looksmaxxing or Lifemaxxing: up to five picked habits to tick each day, then the rest to choose from.
 struct MacMaxxingView: View {
     private static let skipTag = "skip-these"
+    private static let scanTag = "face-scan"
 
     let track: MaxxingTrack
     @State private var selection: String?
@@ -80,14 +81,9 @@ struct MacMaxxingView: View {
         }
     }
 
-    // The scan itself is not in the app yet, so this opens the web one.
     private var faceScanSection: some View {
         Section {
-            Link(destination: URL(string: "https://comfrey.jaybulb.com/#/face-scan")!) {
-                Label("Face scan on the web", systemImage: "face.dashed")
-            }
-        } footer: {
-            Text("Opens in your browser, where you may need to sign in.")
+            Label("Face scan", systemImage: "face.dashed").tag(Self.scanTag)
         }
     }
 
@@ -118,7 +114,9 @@ struct MacMaxxingView: View {
 
     @ViewBuilder
     private var detailPane: some View {
-        if selection == Self.skipTag {
+        if selection == Self.scanTag {
+            FaceScanView()
+        } else if selection == Self.skipTag {
             detailScroll { skipBlock }
         } else if let h = track.habits.first(where: { $0.id == selection }) {
             detailScroll {
