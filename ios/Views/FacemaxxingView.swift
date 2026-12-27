@@ -62,14 +62,15 @@ struct MaxxingView: View {
         }
     }
 
-    // The scan itself is not in the app yet, so this opens the web one.
     private var faceScanSection: some View {
         Section {
-            Link(destination: URL(string: "https://comfrey.jaybulb.com/#/face-scan")!) {
-                Label("Face scan on the web", systemImage: "face.dashed")
+            NavigationLink {
+                FaceScanView()
+            } label: {
+                Label("Face scan", systemImage: "face.dashed")
             }
         } footer: {
-            Text("Opens in your browser, where you may need to sign in.")
+            Text("Five seconds, then what to work on.")
         }
     }
 

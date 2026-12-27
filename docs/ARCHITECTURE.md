@@ -91,6 +91,7 @@ Data syncs via `functions/api/sync.js` only for Pro users; free users stay local
 | `ios/Models/ReflexologyData.swift` | Foot and hand reflexology zones: BodySystem enum (digestive/respiratory/nervous/etc), per-zone details with color mapping |
 | `ios/Models/SymptomData.swift` | Symptom reference: symptom name/icon, cross-indexed to reflex zones and acupuncture points, self-care recommendations |
 | `ios/Models/FacemaxxingData.swift` | Looksmaxxing and Lifemaxxing habits, matching `src/data/maxxing.js` and the Mac's copy. Shown by `ios/Views/FacemaxxingView.swift`, opened from Body |
+| `ios/Models/FaceScan.swift` | The face scan's rules, matching `src/lib/faceScan.js` without the face shape tip. `ios/Services/FaceScanner.swift` runs the camera and Apple's Vision, `ios/Views/FaceScanView.swift` shows it |
 | `ios/Data/` | SubstanceDatabase.swift (complete built-in substance list, 2600+ lines, read-only), OnboardingSlides (first-run flow) |
 | `ios/DoseWidget/DoseWidget.swift` | iOS WidgetKit lock screen widget: displays active pills (count per substance), updates timeline hourly, shows most recent dose name |
 | `ios/DoseWidget/DoseWidgetBundle.swift` | WidgetKit bundle wrapper for DoseWidget |

@@ -34,6 +34,8 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Machaon uses the camera for the face scan. No picture or video is saved or sent.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Unlock Machaon with Face ID</string>
 	<key>NSHealthShareUsageDescription</key>
