@@ -84,7 +84,7 @@ struct MacMaxxingView: View {
     private var faceScanSection: some View {
         Section {
             Link(destination: URL(string: "https://comfrey.jaybulb.com/#/face-scan")!) {
-                Label("Face scan on the web", systemImage: "faceid")
+                Label("Face scan on the web", systemImage: "face.dashed")
             }
         } footer: {
             Text("Opens in your browser, where you may need to sign in.")
