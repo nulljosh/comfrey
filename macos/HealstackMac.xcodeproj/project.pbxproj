@@ -43,6 +43,9 @@
 		ECB9F716C223A268947872D9 /* OnboardingSlides.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6CEFFB7F19ED0CBB384F1B /* OnboardingSlides.swift */; };
 		F8F6227087BD791519FDB8C0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4F02C9409A58DABDB2967D40 /* Assets.xcassets */; };
 		FC10B32A9E7D7C2B6EA1BEC5 /* BodyMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEF57B07B14C490418E6E5EC /* BodyMapView.swift */; };
+		FA5CA0000000000000000001 /* FaceScan.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA5CA0000000000000000011 /* FaceScan.swift */; };
+		FA5CA0000000000000000002 /* FaceScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA5CA0000000000000000012 /* FaceScanner.swift */; };
+		FA5CA0000000000000000003 /* FaceScanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA5CA0000000000000000013 /* FaceScanView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -83,6 +86,9 @@
 		ED426C4F55C06E07232ECB52 /* ReflexologyData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReflexologyData.swift; sourceTree = "<group>"; };
 		F73E58D618BDAACDC9CD751F /* SubstanceDatabase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SubstanceDatabase.swift; path = ../ios/Data/SubstanceDatabase.swift; sourceTree = "<group>"; };
 		FF00C920FB7B8F15E4A85723 /* SidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarView.swift; sourceTree = "<group>"; };
+		FA5CA0000000000000000011 /* FaceScan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = FaceScan.swift; path = ../ios/Models/FaceScan.swift; sourceTree = "<group>"; };
+		FA5CA0000000000000000012 /* FaceScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = FaceScanner.swift; path = ../ios/Services/FaceScanner.swift; sourceTree = "<group>"; };
+		FA5CA0000000000000000013 /* FaceScanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = FaceScanView.swift; path = ../ios/Views/FaceScanView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -95,6 +101,9 @@
 				E0B979CE71397D72946FC9E5 /* BiometricEntry.swift */,
 				1EF5783B0B00DC310DCCB1B2 /* DataStore.swift */,
 				065CAD354E3E867646295234 /* DoseEntry.swift */,
+				FA5CA0000000000000000011 /* FaceScan.swift */,
+				FA5CA0000000000000000012 /* FaceScanner.swift */,
+				FA5CA0000000000000000013 /* FaceScanView.swift */,
 				862C12615C05B9A72D1E2530 /* HealthEntry.swift */,
 				79798ECED32B20CCD4C64228 /* InsightEngine.swift */,
 				4C4C4114C295D6C30562C4CF /* LabResult.swift */,
@@ -243,6 +252,9 @@
 				0178B9A368F905615AB31C03 /* DataStore.swift in Sources */,
 				229A5ABB4BE62EF9EDAD0623 /* DoseEntry.swift in Sources */,
 				98B2290B4C1665C67760574A /* FacemaxxingData.swift in Sources */,
+				FA5CA0000000000000000001 /* FaceScan.swift in Sources */,
+				FA5CA0000000000000000002 /* FaceScanner.swift in Sources */,
+				FA5CA0000000000000000003 /* FaceScanView.swift in Sources */,
 				7628B5F4601C92577A458FA6 /* HealstackApp.swift in Sources */,
 				508DA6AEBF04E884FCD41B0E /* HealthEntry.swift in Sources */,
 				B73A0100A135B922E8BA9EBB /* InsightEngine.swift in Sources */,

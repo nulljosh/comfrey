@@ -38,6 +38,8 @@
 	<string>public.app-category.healthcare-fitness</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>$(MACOSX_DEPLOYMENT_TARGET)</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Machaon uses the camera for the face scan. No picture or video is saved or sent.</string>
 	<key>NSHumanReadableCopyright</key>
 	<string></string>
 	<key>SUPABASE_ANON_KEY</key>
