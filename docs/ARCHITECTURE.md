@@ -1,10 +1,10 @@
 # Architecture
 
-Machaon helps someone track what they take and how their body is doing. Users log doses and substances, biometrics, and lab results, and get a warning if two things they take are known to interact badly, plus track bodywork routines like acupuncture or reflexology. It runs as a web app and an iOS app, both built from the same code where possible. Sign-in is through Supabase (email/password or OAuth). Paying users get cross-device sync and other extras, handled by small Cloudflare-hosted functions and a key-value store.
+Comfrey helps someone track what they take and how their body is doing. Users log doses and substances, biometrics, and lab results, and get a warning if two things they take are known to interact badly, plus track bodywork routines like acupuncture or reflexology. It runs as a web app and an iOS app, both built from the same code where possible. Sign-in is through Supabase (email/password or OAuth). Paying users get cross-device sync and other extras, handled by small Cloudflare-hosted functions and a key-value store.
 
 ## How it runs
 
-**Web**: User opens the site, signs in with Supabase credentials. Dashboard lists active dose entries from localStorage, checks interactions, renders health metrics. Logging a dose checks the interaction database. Machaon Pro (patterns, lab charts) asks the shared API; `functions/api/sync.js` pushes and pulls data.
+**Web**: User opens the site, signs in with Supabase credentials. Dashboard lists active dose entries from localStorage, checks interactions, renders health metrics. Logging a dose checks the interaction database. Comfrey Pro (patterns, lab charts) asks the shared API; `functions/api/sync.js` pushes and pulls data.
 
 **iOS**: Launch `HealstackApp.swift`, which initializes Supabase client from Info.plist, prompts auth if needed. Same UI surfaces the five core tabs: Home (Dashboard), Substances, Journal, Insights, Profile. Dose logging, interaction checking, and biometric tracking work identically to web, using the same hooks/models, backed by device localStorage.
 
@@ -59,7 +59,7 @@ Data syncs via `functions/api/sync.js` only for Pro users; free users stay local
 | `src/hooks/useProfile.js` | User profile: custom substance list, diagnosed conditions, general notes, seeded with example data if new user |
 | `src/hooks/useRoutine.js` | Daily checklist: tracks completed routine items per day, persists to localStorage key `dose:routine:checked`, computes streak, checked-today count |
 | `src/hooks/useSupplements.js` | Supplement stack builder: add/remove/toggle taken-today state, compute adherence (% of stack taken today), SUPPLEMENT_CATEGORIES constant |
-| `src/hooks/usePro.js` | Machaon Pro status, checkout and plan management through `api.jaybulb.com/pro/machaon` |
+| `src/hooks/usePro.js` | Comfrey Pro status, checkout and plan management through `api.jaybulb.com/pro/machaon` |
 | `src/data/substances.js` (1800+L) | Complete substance database: psychedelics, stimulants, depressants, entactogens, cannabinoids, opioids, etc, each with effects, dosage, harm reduction, routes, known interaction pairs, category classification |
 | `src/data/reflexology.js` | Foot and hand zone maps: zone ID/name/organ/system/technique/benefits/referral info, 16 foot zones + 11 hand zones, used by Feet and Hands page components |
 | `src/data/abdomen.js` | Abdominal reflexology zones export: 9+ zones with location, organ, system, technique, duration, benefits, conditions, referral, and zone number |
@@ -148,7 +148,7 @@ Data syncs via `functions/api/sync.js` only for Pro users; free users stay local
 
 **Sync** (Pro): User enables cross-device sync → Browser calls `functions/api/sync.js` with current dose log + auth token → Worker verifies token hash against DOSE_KV store, rate-limits to 10 reqs/min, writes/retrieves JSON from KV → next device pulls the same data.
 
-**Stripe checkout** (Machaon Pro): tap a plan, the shared API opens Stripe Checkout, Stripe's webhook reaches Epiphany's Worker, which reports the subscription back to the shared API. The apps send App Store purchases to `/pro/machaon/apple`. Web and apps both ask `/pro/machaon`.
+**Stripe checkout** (Comfrey Pro): tap a plan, the shared API opens Stripe Checkout, Stripe's webhook reaches Epiphany's Worker, which reports the subscription back to the shared API. The apps send App Store purchases to `/pro/machaon/apple`. Web and apps both ask `/pro/machaon`.
 
 ## Data storage
 
@@ -164,7 +164,7 @@ Data syncs via `functions/api/sync.js` only for Pro users; free users stay local
 
 **Cloudflare**: Pages for hosting, Functions for API, KV for data store, custom domain managed via Pages API (not DNS alone).
 
-**Stripe**: Machaon Pro on the web, through the shared API. No Stripe key in this project.
+**Stripe**: Comfrey Pro on the web, through the shared API. No Stripe key in this project.
 
 **PDF.js CDN** (jsDelivr): Client-side LifeLabs PDF parsing, loaded on demand.
 
