@@ -7,11 +7,11 @@ final class DataStore {
     static let appGroupId = "group.com.heyitsmejosh.dose"
 
     var substances: [Substance] = [] {
-        didSet { guard !isLoading else { return }; saveSubstances() }
+        didSet { guard !isLoading else { return }; saveSubstances(); notifyWatch() }
     }
 
     var doseEntries: [DoseEntry] = [] {
-        didSet { guard !isLoading else { return }; saveDoseEntries(); syncWidgetData() }
+        didSet { guard !isLoading else { return }; saveDoseEntries(); syncWidgetData(); notifyWatch() }
     }
 
     var healthEntries: [HealthEntry] = [] {
@@ -242,6 +242,12 @@ final class DataStore {
         }
 
         WidgetCenter.shared.reloadAllTimelines()
+    }
+
+    private func notifyWatch() {
+        #if os(iOS)
+        Task { @MainActor in WatchLink.shared.send() }
+        #endif
     }
 
     // MARK: - Persistence

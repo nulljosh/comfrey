@@ -101,6 +101,9 @@ struct HealstackApp: App {
                     Haptics.impact(.light)
                 }
                 .task {
+                    #if os(iOS)
+                    WatchLink.shared.attach(dataStore)
+                    #endif
                     if HealthKitService.isAvailable && !isUITestSnapshot {
                         await healthKitService.requestAuthorization()
                     }
