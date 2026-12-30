@@ -41,22 +41,6 @@ jobs:
             ffmpeg -loglevel error -ss $skip -i shots/tour.mov -vf "fps=10,scale=300:-1:flags=lanczos,split[a][b];[a]palettegen[p];[b][p]paletteuse" -y shots/tour.gif
           fi
           exit $code
-      - name: Picture the iPhone app
-        if: always()
-        run: |
-          export DEVELOPER_DIR=$(ls -d /Applications/Xcode_2*.app | grep -vi beta | sort -V | tail -1)
-          P=$(ls -d ios/*.xcodeproj | head -1)
-          S=$(xcodebuild -list -json -project "$P" | python3 -c 'import json,re,sys; s=json.load(sys.stdin)["project"]["schemes"]; print(next(x for x in s if not re.search("(?i)watch|mac|uitests|pro$|widget|share|tour", x)))')
-          I=$(xcrun simctl list devices available | grep -m1 "iPhone 17 Pro Max" | grep -oE "[0-9A-F-]{36}")
-          xcodebuild build -quiet -project "$P" -scheme "$S" -destination "id=$I" -derivedDataPath "$RUNNER_TEMP/ios" -skipMacroValidation -skipPackagePluginValidation COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/ios.log" 2>&1 || { grep -E 'error:' "$RUNNER_TEMP/ios.log" | sort -u | head -20; exit 1; }
-          APP=$(ls -d "$RUNNER_TEMP"/ios/Build/Products/Debug-iphonesimulator/*.app | grep -v -- -Runner | head -1)
-          ls -d "$APP"/Watch/*.app
-          for k in CFBundleShortVersionString CFBundleVersion; do h=$(plutil -extract $k raw "$APP/Info.plist"); w=$(plutil -extract $k raw "$APP"/Watch/*.app/Info.plist); echo "$k phone=$h watch=$w"; [ "$h" = "$w" ]; done
-          xcrun simctl boot "$I"; xcrun simctl bootstatus "$I" -b > /dev/null
-          xcrun simctl status_bar "$I" override --time 9:41 --batteryState charged --batteryLevel 100 || true
-          xcrun simctl install "$I" "$APP"
-          xcrun simctl launch "$I" "$(plutil -extract CFBundleIdentifier raw "$APP/Info.plist")"; sleep 40
-          mkdir -p shots; xcrun simctl io "$I" screenshot shots/phone.png
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: watch, path: shots }
