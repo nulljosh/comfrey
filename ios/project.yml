@@ -15,6 +15,21 @@ settings:
   DEVELOPMENT_TEAM: QMM486NPYC
   CODE_SIGN_STYLE: Automatic
 targets:
+  WatchTour:
+    type: bundle.ui-testing
+    platform: watchOS
+    deploymentTarget: "10.0"
+    sources: [../watch-tour]
+    dependencies:
+      - target: DoseWatch
+    settings:
+      base:
+        SWIFT_VERSION: "5.9"
+        PRODUCT_BUNDLE_IDENTIFIER: com.jaybulb.watchtour.machaon
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: DoseWatch
+    scheme:
+      testTargets: [WatchTour]
   # The watch app, inside the iPhone app.
   DoseWatch:
     type: application
