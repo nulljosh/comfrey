@@ -1,5 +1,6 @@
 import SwiftUI
 
+@MainActor
 struct QuickLogView: View {
     var store: SharedDataStore
     @State private var loggedName: String?

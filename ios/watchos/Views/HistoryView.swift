@@ -1,5 +1,6 @@
 import SwiftUI
 
+@MainActor
 struct HistoryView: View {
     var store: SharedDataStore
 
