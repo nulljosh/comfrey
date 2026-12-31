@@ -14,7 +14,7 @@ byte-identical to any other app in the account, `ios/UITests/SnapshotHelper.swif
 fastlane helper, in the test target, not in the shipped binary. Zero shipped files are shared.
 The substance database is 2,688 hand-written lines / 200 entries. There is nothing to fix.
 
-The reply is drafted at `~/Documents/Code/notes/appeal-4-3-spam.md` under "Intake iOS". Filing
+The reply is drafted at `~/Documents/Code/brain/notes/appeal-4-3-spam.md` under "Intake iOS". Filing
 happens in Resolution Center, which is browser-only (`asc web review` is read-only).
 
 **HELD, deliberately, until the macOS verdict lands.** Decided 2026-08-28. Add the Mac outcome to
